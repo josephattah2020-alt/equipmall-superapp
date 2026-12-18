@@ -1,5 +1,3 @@
 User-agent: *
 Allow: /
-Disallow: /admin
-Disallow: /account
-Sitemap: https://horizonxpert-tg.netlify.app/sitemap.xml
+Sitemap: https://equipmall-horizonxpert.netlify.app/sitemap.xml
