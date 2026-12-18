@@ -1,0 +1,68 @@
+{
+  "video_url": "/assets/videos/equipmall-tuto.mp4",
+  "title": "Comment utiliser EQUIPMALL en 90 secondes",
+  "scenes": [
+    {
+      "time": "0:00",
+      "tag": "1. Pays & Langue",
+      "title": "Choisissez votre marche et votre langue",
+      "desc": "En haut, selectionnez votre pays (Togo XOF, Senegal XOF, Mali XOF). La langue et la devise s'adaptent automatiquement (12 langues)."
+    },
+    {
+      "time": "0:18",
+      "tag": "2. Explorer",
+      "title": "Parcourez Divisions, Secteurs et Marketplaces",
+      "desc": "Ouvrez Equipements & Machines (12 secteurs), Materiaux & Mobilier (8 secteurs), ou les 5 Marketplaces (Produits, Services, Emplois, Numerique, Entreprises)."
+    },
+    {
+      "time": "0:36",
+      "tag": "3. Fiche Produit",
+      "title": "Comparez, zoomez et verifiez le stock",
+      "desc": "Touchez un article pour zoomer sur les photos, voir le stock local ou l'import usine, et lire la fiche technique."
+    },
+    {
+      "time": "0:54",
+      "tag": "4. Panier / Devis",
+      "title": "Ajoutez au panier ou demandez un devis WhatsApp",
+      "desc": "Les articles a prix fixe vont au panier. Les machines affichent 'Sur devis · WhatsApp' pour un chiffrage direct avec un conseiller."
+    },
+    {
+      "time": "1:12",
+      "tag": "5. Paiement",
+      "title": "Reglez selon votre zone (COD, 10% Autocar, LOI)",
+      "desc": "Capitale : paiement a la livraison (COD). Province : acompte 10% par autocar. B2B/B2G : Proforma & Lettre d'Intention (LOI)."
+    }
+  ],
+  "faq": [
+    {
+      "cat": "Demarrage",
+      "q": "Comment changer de pays, de devise ou de langue ?",
+      "a": "Utilisez les deux selecteurs en haut du site (Marche/Pays et Langue). Le catalogue regional, les prix et les 12 langues basculent aussitot."
+    },
+    {
+      "cat": "Commandes",
+      "q": "Pourquoi certains produits affichent 'Sur devis · WhatsApp' ?",
+      "a": "Les machines lourdes et lignes industrielles dependent du voltage, de la capacite et du fret. Cliquez sur WhatsApp pour recevoir une proforma chiffree."
+    },
+    {
+      "cat": "Paiement",
+      "q": "Comment fonctionne le paiement a la livraison (COD) ?",
+      "a": "Le paiement a la livraison est disponible dans la capitale du pays choisi (ex: Lome pour le Togo) sur les articles eligibles en stock local."
+    },
+    {
+      "cat": "Livraison",
+      "q": "Comment recevoir une commande hors de la capitale ?",
+      "a": "En province, un acompte de 10% valide l'expedition securisee par autocar ou transporteur partenaire ; le solde est regle a reception."
+    },
+    {
+      "cat": "B2B & Pro",
+      "q": "Comment obtenir une proforma ou deposer une Lettre d'Intention (LOI) ?",
+      "a": "Depuis le panier ou 'Publier une demande', vous pouvez soumettre une Lettre d'Intention (LOI) pour vos achats d'entreprise et marches publics."
+    },
+    {
+      "cat": "Vendeurs",
+      "q": "Comment vendre mes produits ou services sur EQUIPMALL ?",
+      "a": "Ouvrez 'Devenir vendeur' ou 'Devenir partenaire' en bas de page pour soumettre votre catalogue et vos pieces justificatives."
+    }
+  ]
+}

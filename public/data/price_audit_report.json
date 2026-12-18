@@ -1,0 +1,339 @@
+{
+  "generatedAt": "2026-12-16T23:29:18.842Z",
+  "totalProducts": 893,
+  "stats": {
+    "overflowFixed": 0,
+    "roundingFixed": 53,
+    "quoteHarmonized": 129,
+    "pricedNormal": 764,
+    "highValueToReview": 1
+  },
+  "overflowChanges": [],
+  "roundingChanges": [
+    {
+      "id": "172227917383123",
+      "name": "COMPACTEUR A GAZOIL A 2 ROUES 48KG (CF186FAE) EUROPEC JAUNE NOIR",
+      "oldPrice": 14999985,
+      "newPrice": 15000000
+    },
+    {
+      "id": "176238343178753",
+      "name": "GROUPE ELECTROGENE 006,00KVA DIESEL MONOPHASE INSONORE SDMO BLEU",
+      "oldPrice": 3277980,
+      "newPrice": 3278000
+    },
+    {
+      "id": "195114286687535",
+      "name": "REGULATEUR DE TENSION 8000VA NUMERIQUE 140-260V (HDR 8000VA) KEBO NOIR",
+      "oldPrice": 149985,
+      "newPrice": 150000
+    },
+    {
+      "id": "86665424828288",
+      "name": "REGULATEUR DE TENSION 3000VA MODEL AVR WESTPOOL BLANC SALE",
+      "oldPrice": 85005,
+      "newPrice": 85000
+    },
+    {
+      "id": "144989504280188",
+      "name": "REGULATEUR DE TENSION 5000VA CENTURY BLEU",
+      "oldPrice": 160020,
+      "newPrice": 160000
+    },
+    {
+      "id": "107302677528506",
+      "name": "CHAISE PLASTIQUE REF.(GRAND TROU) MARRON CLAIR",
+      "oldPrice": 5490,
+      "newPrice": 5500
+    },
+    {
+      "id": "154534825330870",
+      "name": "ASPIRATEUR D'EAU+POUSSIERE 1300W 30L REF.(VC13301) INGCO JAUNE CHROME",
+      "oldPrice": 220005,
+      "newPrice": 220000
+    },
+    {
+      "id": "125634656225736",
+      "name": "BROSSE DISQUE KARCHER PROFESSIONNELLE REF.(4905022) ROUGE NOIR",
+      "oldPrice": 109980,
+      "newPrice": 110000
+    },
+    {
+      "id": "200899620082835",
+      "name": "BRULEUR A GAZ ORIGINAL ORGAZ CHROME",
+      "oldPrice": 5490,
+      "newPrice": 5500
+    },
+    {
+      "id": "9649437071596",
+      "name": "MINIBAR DELLWARE BLACK 40L AVEC SYS ABSORPTION SANS GAZ",
+      "oldPrice": 184995,
+      "newPrice": 185000
+    },
+    {
+      "id": "199328561045049",
+      "name": "DETECTEUR FAUX BILLET REF.(TK2028) NOIR",
+      "oldPrice": 9990,
+      "newPrice": 10000
+    },
+    {
+      "id": "151252203908997",
+      "name": "GROUPE ELECTROGENE 200,00KVA DIESEL (DT200 – DT220S) JOHN DEERE",
+      "oldPrice": 51200010,
+      "newPrice": 51200000
+    },
+    {
+      "id": "103938983134888",
+      "name": "GROUPE ELECTROGENE 200,00KVA DIESEL (MP220E) MARAPCO",
+      "oldPrice": 49000005,
+      "newPrice": 49000000
+    },
+    {
+      "id": "47667555042012",
+      "name": "BETONNIERE 510L AVEC MONTE CHARGE MOTEUR DIESEL HENZ ORANGE",
+      "oldPrice": 7799985,
+      "newPrice": 7800000
+    },
+    {
+      "id": "110558053022513",
+      "name": "BETONNIERE 510L AVEC MONTE CHARGE MOTEUR DIESEL SHAKTIMAN JAUNE",
+      "oldPrice": 5800005,
+      "newPrice": 5800000
+    },
+    {
+      "id": "105738315262996",
+      "name": "BÉTONNIÈRE 510L SANS MONTE CHARGE MOTEUR DIESEL SHAKTIMAN JAUNE",
+      "oldPrice": 4999995,
+      "newPrice": 5000000
+    },
+    {
+      "id": "142994468848545",
+      "name": "BETONNIERE 510L AVEC MONTE CHARGE MOTEUR DIESEL HENZ BLEU JAUNE",
+      "oldPrice": 7799985,
+      "newPrice": 7800000
+    },
+    {
+      "id": "182497014178913",
+      "name": "BETONNIERE 510L AVEC MONTE CHARGE MOTEUR DIESEL KIRLOSKAR JAUNE",
+      "oldPrice": 7799985,
+      "newPrice": 7800000
+    },
+    {
+      "id": "80027782649506",
+      "name": "FIBRO CIMENT 1520x1100x5MM SANS AMIANTE (1°CHOIX) IMBRALIT GRIS",
+      "oldPrice": 8505,
+      "newPrice": 8500
+    },
+    {
+      "id": "223873531320175",
+      "name": "REGULATEUR DE TENSION 1000VA AUTOMATIQUE A AIGUILLE VARO LINK BLEU",
+      "oldPrice": 49995,
+      "newPrice": 50000
+    },
+    {
+      "id": "74313075266242",
+      "name": "REGULATEUR DE TENSION 5000VA AUTOMATIQUE A AIGUILLE VAROLINK NOIR",
+      "oldPrice": 130005,
+      "newPrice": 130000
+    },
+    {
+      "id": "29199518512991",
+      "name": "Generic Écran De Porte De Fermeture Automatique De Rideaux Magnétiques Anti Moustiques D'été",
+      "oldPrice": 5990,
+      "newPrice": 6000
+    },
+    {
+      "id": "22569910643591",
+      "name": "Generic Marmite électrique avec revêtement antiadhésif, poêle à frire et gril électrique",
+      "oldPrice": 15999,
+      "newPrice": 16000
+    },
+    {
+      "id": "190130142934015",
+      "name": "Moustiquaire Pour Porte De Balcon, Aimant, Moustiquaire, Rideau Anti-mouches, Porte Magnétique, Rideau Magnétique, Porte De Balcon, Porte Anti-insectes, Porte Patio, Moustiquaire à Lamelles.",
+      "oldPrice": 5990,
+      "newPrice": 6000
+    },
+    {
+      "id": "153532177859682",
+      "name": "Midea 1.5HP R410a Split Air Conditioner - White",
+      "oldPrice": 6806,
+      "newPrice": 6800
+    },
+    {
+      "id": "265843828653525",
+      "name": "Ordinateur portable Acer Aspire 3 avec écran IPS FHD 15,6 pouces antireflet, Celeron® N4500, 8 Go de RAM, SSD 512 Go, carte graphique Intel UHD intégrée, Eng Arb, W11 Pro, Argent EXPZD0025",
+      "oldPrice": 210953,
+      "newPrice": 211000
+    },
+    {
+      "id": "209556317368598",
+      "name": "Ordinateur portable ASUS Vivobook 15, écran FHD de 15,6 pouces, processeur Intel Core i5-1335U, 8 Go de RAM, SSD de 512 Go, Win 11, carte graphique Intel Iris XE, Eng-Arb KB, Quiet Blue EXPZD0025",
+      "oldPrice": 346489,
+      "newPrice": 346500
+    },
+    {
+      "id": "8479658269892",
+      "name": "Station de travail Dell Precision 5530 FHD Ordinateur portable non tactile, processeur Intel Core i7-8850H, 32 Go de RAM, 1 To de disque SSD NVME, webcam, Thunderbolt, Nvidia Quadro P2000 4 Gb GDDR5, Windows 10 EXPZD0025",
+      "oldPrice": 421954,
+      "newPrice": 422000
+    },
+    {
+      "id": "73511747528390",
+      "name": "addigoes 2-in-1 Electric Mosquito Swatter & Lamp – Rechargeable Insect Repellent with Triple Safety Mesh, LED Indicator, Anti-Shock Design for Night Use",
+      "oldPrice": 9490,
+      "newPrice": 9500
+    },
+    {
+      "id": "115650306680028",
+      "name": "Aeon 4 Burner 50 x 50 Gas Cooker (AGC5040J) - Black + 1 Year Warranty",
+      "oldPrice": 109999,
+      "newPrice": 110000
+    },
+    {
+      "id": "28278585121455",
+      "name": "Generic Double Burners Table Top Gas Cooker-Auto Ignition",
+      "oldPrice": 17999,
+      "newPrice": 18000
+    },
+    {
+      "id": "11599500898370",
+      "name": "Cepsa Gas Cylinder 12.5kg With Meter Regulator, Hose & Clips.",
+      "oldPrice": 54690,
+      "newPrice": 54700
+    },
+    {
+      "id": "255397028448622",
+      "name": "Generic 3kg Gas Cylinder With Stainless Steel Burner",
+      "oldPrice": 16498,
+      "newPrice": 16500
+    },
+    {
+      "id": "129704394437564",
+      "name": "Generic Table Top Gas Cooker With Glass Top And 2 Burner free gift inside",
+      "oldPrice": 25490,
+      "newPrice": 25500
+    },
+    {
+      "id": "115544894304751",
+      "name": "Generic Mosquito Killer Lamp UV Light Insect Trap Silent Non-Toxic Mosquito Catcher Indoor Pest Control Light for Bedroom Home Office Portable Electric Bug Killer",
+      "oldPrice": 5399,
+      "newPrice": 5400
+    },
+    {
+      "id": "105467260063379",
+      "name": "Generic Table Top Gas Cooker Top And 2 Burner+ Free Gift",
+      "oldPrice": 17490,
+      "newPrice": 17500
+    },
+    {
+      "id": "164069621994501",
+      "name": "Maxi 4 Burner 50 x 50 Gas Cooker (4 + 0) With Oven",
+      "oldPrice": 169999,
+      "newPrice": 170000
+    },
+    {
+      "id": "235671237386056",
+      "name": "Maxi Glass, Stainless 4 Burner Gas Cooker (MAXIST50MG4G011) - Black & Grey",
+      "oldPrice": 129950,
+      "newPrice": 130000
+    },
+    {
+      "id": "40887741804753",
+      "name": "Mi+  4 Burner Gas Cooker 50x50cm – 55L Oven with Down Burner, Double Glass Oven Door, Stainless Steel Top, Glass Lid, Manual Ignition – Black",
+      "oldPrice": 129999,
+      "newPrice": 130000
+    },
+    {
+      "id": "252095448883587",
+      "name": "Nexus 4 Burner  (4 + 0) Gas Cooker (GCCR-NX-5055B)",
+      "oldPrice": 119999,
+      "newPrice": 120000
+    },
+    {
+      "id": "9115481998122",
+      "name": "Skyrun 4 Burners 50x50 Gas Cooker -GCS-4G/XDL-Black",
+      "oldPrice": 135990,
+      "newPrice": 136000
+    },
+    {
+      "id": "216381620235251",
+      "name": "Skyrun 4 Burners,60L Oven,50x50 Gas Cooker -GCS-4GMX-Grey",
+      "oldPrice": 159990,
+      "newPrice": 160000
+    },
+    {
+      "id": "28965639115016",
+      "name": "Skyrun Gas Cooker(3 Burners+1 Electric Hotplate)- GCS-3G1EMX Black",
+      "oldPrice": 175990,
+      "newPrice": 176000
+    },
+    {
+      "id": "54996080791448",
+      "name": "Skyrun Gas Cooker(3 Burners+1 Electric Hotplate)- GCS-3G1EX Black",
+      "oldPrice": 150990,
+      "newPrice": 151000
+    },
+    {
+      "id": "174237281647843",
+      "name": "Synzida  MoMosquito KAdopts physical mosquito capture technology, no irritating sprays or strange odors, safe for the whole family, kids and pets.",
+      "oldPrice": 6399,
+      "newPrice": 6400
+    },
+    {
+      "id": "204743949701620",
+      "name": "Synzida Rechargeable Electric Fly Swatter with Telescopic Handle, Mosquito Zapper Racket with Storage Base & Auto Mosquito Trap Light, Portable Bug Zapper for Indoor Outdoor Home Bedroom Camping",
+      "oldPrice": 11999,
+      "newPrice": 12000
+    },
+    {
+      "id": "39294117305315",
+      "name": "Table Top Gas Cooker With Glass Top - 2 Burner",
+      "oldPrice": 25390,
+      "newPrice": 25400
+    },
+    {
+      "id": "216116667275170",
+      "name": "WakeView Rechargeable Mosquito Killer Lamp, 3-in-1 UV Bug Zapper with LED Night Light Type-C for Indoor & Outdoor",
+      "oldPrice": 9999,
+      "newPrice": 10000
+    },
+    {
+      "id": "245873889916242",
+      "name": "Yinowo Flying Insect Trap, 2 in 1 Indoor Plug-in Fruit Fly Trap, 1 Trap White and 6 Glue Cards, Fruit Fly Traps for Gnat, Moth, Mosquito, Suitable for Every Part of The Home",
+      "oldPrice": 10292,
+      "newPrice": 10300
+    },
+    {
+      "id": "162567020343083",
+      "name": "Cac Cuisinière à Gaz 4 Feux - 50x50 - Inox - Gris - Full Option - CAC50F- Garantie 12 Mois",
+      "oldPrice": 74990,
+      "newPrice": 75000
+    },
+    {
+      "id": "23921623330438",
+      "name": "Blender Mixeur Multifonctions 4 en 1 - Moulinex - Hachoir - Grinder",
+      "oldPrice": 11691,
+      "newPrice": 11700
+    },
+    {
+      "id": "62625219971567",
+      "name": "YAKI Hachoir électrique Multifonctionnel 3L - 600w - Inox - Garantie 12 mois",
+      "oldPrice": 7490,
+      "newPrice": 7500
+    },
+    {
+      "id": 1000000046,
+      "name": "LIMARSUN groupe électrogène diesel 6 kVA",
+      "oldPrice": 23499,
+      "newPrice": 23500
+    }
+  ],
+  "highValueWatchlist": [
+    {
+      "id": "151252203908997",
+      "name": "GROUPE ELECTROGENE 200,00KVA DIESEL (DT200 – DT220S) JOHN DEERE",
+      "price": 51200000
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <linearGradient id="eqmIconBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3B0764"/>
+      <stop offset="50%" stop-color="#5B21B6"/>
+      <stop offset="100%" stop-color="#7C3AED"/>
+    </linearGradient>
+    <linearGradient id="eqmOrange" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F97316"/>
+      <stop offset="100%" stop-color="#EA580C"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="120" height="120" rx="28" fill="url(#eqmIconBg)"/>
+  <!-- Isometric 3D Cube -->
+  <polygon points="64,22 100,43 64,64 28,43" fill="url(#eqmOrange)"/>
+  <polygon points="28,43 64,64 64,100 28,79" fill="#FFFFFF"/>
+  <polygon points="100,43 64,64 64,100 100,79" fill="#DDD6FE"/>
+  <!-- Bold Orange Swoosh Arc -->
+  <path d="M 22 86 Q 64 114 106 86" fill="none" stroke="#EA580C" stroke-width="8" stroke-linecap="round"/>
+</svg>

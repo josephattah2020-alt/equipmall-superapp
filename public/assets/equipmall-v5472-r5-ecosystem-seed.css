@@ -1,0 +1,101 @@
+/* EQUIPMALL V5.4.7.2-R6 — editable modules and market controls. */
+/* EQUIPMALL V5.4.7.2-R5 — administration controls and editable ecosystem demo workspace. */
+.eqm-admin-topbar-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0}
+.eqm-admin-topbar-right .eqm-admin-select{min-width:0;max-width:190px;padding:10px 12px;border:1px solid #d9e2ec;border-radius:12px;background:#fff;color:#17304f;font-family:inherit;font-size:12px;font-weight:700}
+.eqm-admin-topbar-right .eqm-admin-market-select{width:174px}
+.eqm-admin-topbar-right .eqm-admin-currency-select{width:92px}
+.eqm-admin-topbar-right .eqm-admin-language-select{width:128px}
+.eqm-r5-login-market-controls{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(90px,.7fr) minmax(130px,1fr);gap:10px;margin:16px 0 22px;padding:14px;border:1px solid #dce5ef;border-radius:16px;background:#f7faff}
+.eqm-r5-login-market-controls label{display:grid;gap:6px;color:#536477;font-size:12px;font-weight:800}
+.eqm-r5-login-market-controls select{width:100%;min-width:0;border:1px solid #d9e2ec;border-radius:10px;background:#fff;padding:11px 9px;color:#17304f;font-family:inherit;font-size:12px;font-weight:700}
+.eqm-r5-demo-panel{margin:24px 0 36px;padding:clamp(16px,2.5vw,26px);border:1px solid #dce5ef;border-radius:22px;background:#fff;box-shadow:0 12px 34px rgba(15,35,65,.06);scroll-margin-top:18px}
+.eqm-r5-demo-head{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.eqm-r5-demo-eyebrow{color:#2c5ea5;font-size:11px;font-weight:900;letter-spacing:.14em}
+.eqm-r5-demo-head h2{margin:7px 0 8px;color:#102b4b;font-size:clamp(22px,3vw,30px);line-height:1.15}
+.eqm-r5-demo-head p{max-width:760px;margin:0;color:#65758a;line-height:1.6}
+.eqm-r5-demo-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.eqm-r5-import-label{display:inline-flex;align-items:center;justify-content:center;border:1px solid #d5dfeb;border-radius:9px;padding:9px 12px;color:#173b70;background:#fff;font-size:12px;font-weight:800;cursor:pointer}
+.eqm-r5-demo-notice{margin:18px 0;padding:13px 15px;border:1px solid #f1d6a8;border-radius:13px;background:#fff8eb;color:#78501c;font-size:13px;line-height:1.55}
+.eqm-r5-demo-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+.eqm-r5-demo-stats article{padding:13px;border:1px solid #e3eaf2;border-radius:13px;background:#f8fbff}
+.eqm-r5-demo-stats b{display:block;color:#16365e;font-size:25px;line-height:1.1}
+.eqm-r5-demo-stats span{display:block;margin-top:5px;color:#6c7a8d;font-size:11px}
+.eqm-r5-demo-toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:18px 0 12px}
+.eqm-r5-demo-toolbar input{width:min(100%,390px);border:1px solid #d8e2ed;border-radius:11px;padding:11px 13px;background:#fff;color:#162d49}
+.eqm-r5-demo-toolbar span{color:#738196;font-size:11px}
+.eqm-r5-demo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.eqm-r5-demo-module{min-width:0;border:1px solid #e0e7ef;border-radius:14px;background:#fff;overflow:hidden}
+.eqm-r5-demo-module[hidden]{display:none}
+.eqm-r5-demo-module>summary{display:flex;align-items:center;gap:10px;padding:13px;list-style:none;cursor:pointer;min-height:74px}
+.eqm-r5-demo-module>summary::-webkit-details-marker{display:none}
+.eqm-r5-demo-module>summary:after{content:"＋";margin-left:auto;color:#6d8097;font-weight:900}
+.eqm-r5-demo-module[open]>summary:after{content:"−"}
+.eqm-r5-demo-code{flex:0 0 auto;display:grid;place-items:center;width:40px;height:40px;border-radius:11px;background:#eaf1fc;color:#24569b;font-size:12px;font-weight:900}
+.eqm-r5-demo-module-name{display:flex;flex-direction:column;gap:4px;min-width:0}
+.eqm-r5-demo-module-name b{color:#172e4a;font-size:13px;line-height:1.3}
+.eqm-r5-demo-module-name small{color:#7b899b;font-size:10px}
+.eqm-r5-demo-status{display:inline-flex;align-items:center;max-width:145px;margin-left:auto;padding:5px 7px;border-radius:20px;font-size:9px;line-height:1.3;font-weight:800;text-align:center}
+.eqm-r5-demo-status.demo{background:#eaf6ef;color:#23714b}
+.eqm-r5-demo-status.partial{background:#edf3fb;color:#315b91}
+.eqm-r5-demo-status.gated{background:#fff3df;color:#96601a}
+.eqm-r5-demo-module-body{padding:0 13px 14px;border-top:1px solid #edf1f5}
+.eqm-r5-demo-module-body>p{color:#64748b;font-size:12px;line-height:1.55}
+.eqm-r5-demo-record{display:grid;gap:8px;margin:11px 0;padding:12px;border:1px solid #e8edf3;border-radius:11px;background:#f9fbfd}
+.eqm-r5-demo-record label{display:grid;gap:5px;color:#52647a;font-size:10px;font-weight:800}
+.eqm-r5-demo-record input,.eqm-r5-demo-record textarea{width:100%;min-width:0;border:1px solid #d8e1eb;border-radius:8px;background:#fff;padding:9px 10px;color:#1c304a;font-family:inherit;font-size:12px;font-weight:500;line-height:1.45}
+.eqm-r5-demo-record textarea{resize:vertical;min-height:65px}
+.eqm-r5-demo-record-grid{display:grid;grid-template-columns:minmax(0,1fr) 76px minmax(0,1fr);gap:8px}
+.eqm-r5-demo-module-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px}
+.eqm-r5-demo-module-actions span{color:#7b8798;font-size:10px}
+.eqm-r5-demo-footnote{margin:18px 0 0;padding-top:12px;border-top:1px solid #edf1f5;color:#728095;font-size:11px;line-height:1.55}
+.eqm-r5-demo-nav-group{border-color:rgba(255,255,255,.1)}
+@media(max-width:760px){
+ .eqm-admin-topbar-right{width:100%;display:grid;grid-template-columns:minmax(0,1.5fr) 82px minmax(0,1fr);gap:5px}
+ .eqm-admin-topbar-right .eqm-admin-market-select,.eqm-admin-topbar-right .eqm-admin-currency-select,.eqm-admin-topbar-right .eqm-admin-language-select{width:100%;max-width:none;padding:9px 6px;font-size:10px}
+ .eqm-r5-login-market-controls{grid-template-columns:minmax(0,1.3fr) 78px minmax(0,1fr);gap:6px;padding:10px}
+ .eqm-r5-login-market-controls select{padding:9px 5px;font-size:10px}
+ .eqm-r5-demo-grid{grid-template-columns:minmax(0,1fr)}
+ .eqm-r5-demo-stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+ .eqm-r5-demo-stats article{padding:10px 8px}
+ .eqm-r5-demo-stats b{font-size:20px}
+ .eqm-r5-demo-stats span{font-size:9px}
+ .eqm-r5-demo-module>summary{gap:7px;padding:10px}
+ .eqm-r5-demo-status{max-width:100px;font-size:8px}
+ .eqm-r5-demo-record-grid{grid-template-columns:minmax(0,1fr) 70px}
+ .eqm-r5-demo-record-grid label:first-child{grid-column:1/-1}
+}
+@media(max-width:380px){
+ .eqm-admin-topbar-right{grid-template-columns:minmax(0,1fr) 72px minmax(0,1fr)}
+ .eqm-r5-demo-head h2{font-size:21px}
+ .eqm-r5-demo-module-name b{font-size:12px}
+ .eqm-r5-demo-status{max-width:78px}
+}
+
+.eqm-r5-price-panel{margin-top:24px;padding:16px;border:1px solid #dce5ef;border-radius:16px;background:#f8fbff}
+.eqm-r5-price-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.eqm-r5-price-heading h3{margin:0 0 6px;color:#173455;font-size:17px}
+.eqm-r5-price-heading p{max-width:800px;margin:0;color:#6b7b8f;font-size:12px;line-height:1.5}
+.eqm-r5-price-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.eqm-r5-price-record{min-width:0;padding:13px;border:1px solid #e1e8f0;border-radius:12px;background:#fff}
+.eqm-r5-price-record-head{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.eqm-r5-price-record-head b{color:#1b3554;font-size:12px;line-height:1.4}
+.eqm-r5-price-record-head span{flex:0 0 auto;padding:4px 6px;border-radius:14px;background:#fff2df;color:#8a5b20;font-size:8px;font-weight:900}
+.eqm-r5-price-fields{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:11px 0}
+.eqm-r5-price-fields label{display:grid;gap:4px;color:#68788d;font-size:9px;font-weight:800}
+.eqm-r5-price-fields input{width:100%;min-width:0;padding:8px 6px;border:1px solid #dce4ee;border-radius:7px;color:#1d3552;font-size:11px}
+.eqm-r5-price-record>p{color:#6d7b8d;font-size:10px;line-height:1.5}
+.eqm-r5-price-source{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding-top:9px;border-top:1px solid #edf1f5;color:#718096;font-size:9px}
+.eqm-r5-price-source a{color:#24569b;font-weight:800;text-decoration:none}
+@media(max-width:760px){.eqm-r5-price-list{grid-template-columns:minmax(0,1fr)}.eqm-r5-price-fields{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.eqm-r5-coverage-panel{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:16px;padding:15px;border:1px solid #d9e5f1;border-radius:14px;background:#f2f7fd}
+.eqm-r5-coverage-panel h3{margin:5px 0;color:#173657;font-size:16px}
+.eqm-r5-coverage-panel p{margin:5px 0;color:#66788d;font-size:11px;line-height:1.55}
+
+.eqm-r5-price-record-head b small{display:block;margin-top:4px;color:#738298;font-size:9px;font-weight:600}
+
+.eqm-r5-module-config{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:12px 0 16px;padding:12px;border:1px solid #dfe7f1;border-radius:12px;background:#f7f9fc}
+.eqm-r5-module-config label{display:grid;gap:5px;min-width:0;color:#53657b;font-size:10px;font-weight:750}
+.eqm-r5-module-config label:last-child{grid-column:1/-1}
+.eqm-r5-module-config input,.eqm-r5-module-config textarea{width:100%;min-width:0;padding:9px;border:1px solid #d7e0eb;border-radius:8px;background:#fff;color:#1b2d44;font:inherit;font-size:12px}
+@media(max-width:600px){.eqm-r5-module-config{grid-template-columns:1fr}.eqm-r5-module-config label:last-child{grid-column:auto}.eqm-admin-topbar-right{display:flex;flex-wrap:wrap;gap:6px;max-width:100%;overflow-x:auto}.eqm-admin-market-select{min-width:132px!important}.eqm-admin-currency-select{min-width:76px!important}.eqm-admin-language-select{min-width:104px!important}}

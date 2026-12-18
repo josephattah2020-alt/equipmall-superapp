@@ -1,0 +1,33 @@
+{
+  "name": "EQUIPMALL — HorizonXpert Ecosystem",
+  "short_name": "EQUIPMALL",
+  "description": "SuperApp B2B & 10 Marketplaces Industrielles — Sourcing vérifié, Escrow MTCN, e-Livret, Transit Port de Lomé & SAV.",
+  "start_url": "/?source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#130D2E",
+  "theme_color": "#130D2E",
+  "lang": "fr",
+  "categories": ["business", "shopping", "finance", "productivity"],
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

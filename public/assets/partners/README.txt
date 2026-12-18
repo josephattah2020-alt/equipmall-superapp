@@ -1,0 +1,1 @@
+Déposer ici les fichiers des logos officiels des entreprises, institutions et organisations partenaires. Déclarer ensuite chaque entrée dans ../partners.json avec name, logo (ex. /assets/partners/logo.svg) et éventuellement url (HTTPS). Publier uniquement avec accord du partenaire.

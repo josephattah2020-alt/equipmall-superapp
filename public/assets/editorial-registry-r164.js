@@ -1,0 +1,1 @@
+window.EQM_EDITORIAL_REGISTRY = {};

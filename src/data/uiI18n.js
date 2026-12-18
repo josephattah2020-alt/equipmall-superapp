@@ -1,0 +1,7 @@
+const D={
+  fr:{eqm:'Catalogue EQUIPMALL',mkt:'Marketplace Produits',srv:'Services Pro',jobs:'Emplois',saas:'SaaS',cmp:'Annuaire',search:'Produit, division, secteur, catégorie, pays...',all:'Local + Import',loc:'Stock Local',imp:'Import / Usine',otherLoc:'Importer local (autres pays)',home:'Accueil',cats:'Catégories',msg:'Messages',cart:'Panier',acc:'Compte',quote:'Sur devis B2B'},
+  en:{eqm:'EQUIPMALL Catalog',mkt:'Products Marketplace',srv:'Pro Services',jobs:'Jobs',saas:'SaaS',cmp:'Directory',search:'Product, division, sector, category, country...',all:'Local + Import',loc:'Local Stock',imp:'Factory Import',otherLoc:'Import other local markets',home:'Home',cats:'Categories',msg:'Messages',cart:'Cart',acc:'Account',quote:'B2B Quote'},
+  es:{eqm:'Catálogo EQUIPMALL',mkt:'Marketplace Productos',srv:'Servicios Pro',jobs:'Empleos',saas:'SaaS',cmp:'Directorio',search:'Producto, división, sector, categoría...',all:'Local + Import',loc:'Stock Local',imp:'Importación',otherLoc:'Importar otros locales',home:'Inicio',cats:'Categorías',msg:'Mensajes',cart:'Carrito',acc:'Cuenta',quote:'Cotización B2B'},
+  ar:{eqm:'كتالوج إيكيبمول',mkt:'سوق المنتجات',srv:'خدمات مهنية',jobs:'وظائف',saas:'برمجيات',cmp:'دليل الشركات',search:'منتج، قطاع، فئة، بلد...',all:'محلي + استيراد',loc:'مخزون محلي',imp:'استيراد مصنع',otherLoc:'استيراد محلي آخر',home:'الرئيسية',cats:'الفئات',msg:'الرسائل',cart:'السلة',acc:'الحساب',quote:'طلب عرض سعر'}
+};
+export const tr=(lang,k)=>(D[lang]||D[lang?.split('-')[0]]||D.en)[k]||D.fr[k]||k;

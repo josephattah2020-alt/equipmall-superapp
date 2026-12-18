@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.env
+.env.local
+.env.*.local
+*.zip
+*.log
+.DS_Store
+.wrangler/

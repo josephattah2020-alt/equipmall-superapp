@@ -1,0 +1,26 @@
+#app .hero-layout > .v54-ad-section{width:100%;min-width:0;margin:0;align-self:stretch}
+#app .hero-layout .v54-ad-carousel,#app .hero-layout .v54-ad-slide{min-height:280px;height:100%}
+#app .hero-layout .v54-ad-copy{padding:28px 44px 38px;max-width:600px}
+#app .hero-layout .v54-ad-slide[hidden]{display:none!important}
+#app .hero-layout .v54-ad-arrow{width:28px;height:28px;font-size:22px}
+#app .hero-layout .v54-ad-arrow.prev{left:5px}#app .hero-layout .v54-ad-arrow.next{right:5px}
+@media(max-width:700px){#app .hero-layout > .v54-ad-section{grid-column:1/-1;grid-row:1}#app .hero-layout .v54-ad-carousel,#app .hero-layout .v54-ad-slide{height:210px!important;min-height:210px!important;max-height:210px!important}#app .hero-layout .v54-ad-copy{padding:14px 36px 26px!important}#app .hero-layout .v54-ad-copy h2{font-size:clamp(18px,5.3vw,23px)!important;line-height:1.12;margin:6px 0}#app .hero-layout .v54-ad-copy p{font-size:12px;line-height:1.3;margin:0 0 8px}#app .hero-layout .v54-ad-copy .btn{min-height:34px;padding:6px 10px;font-size:12px}#app .hero-layout .v54-ad-label{font-size:9px;padding:3px 7px}}
+
+/* R12 compact reference cards */
+#app .eqm-r9-ref-card .product-image{aspect-ratio:1/1!important;height:auto!important;min-height:0!important;background:#fff!important;overflow:hidden}
+#app .eqm-r9-ref-card .product-image img{width:100%;height:100%;object-fit:contain!important;padding:8px}
+#app .eqm-r9-ref-card .product-info{display:flex;flex-direction:column;gap:5px;padding:10px!important;min-height:0!important}
+#app .eqm-r9-ref-card .product-title{font-size:14px!important;line-height:1.3!important;min-height:2.6em;margin:0!important;overflow-wrap:anywhere}
+#app .eqm-r9-ref-card .product-meta,#app .eqm-r9-ref-card .product-seller{font-size:11px!important;line-height:1.3;margin:0!important}
+#app .eqm-r9-ref-card .product-price{font-size:17px!important;margin:0!important;line-height:1.2}
+#app .eqm-r9-ref-card .product-actions{margin-top:auto!important;padding-top:5px;gap:4px!important}
+#app .eqm-r9-ref-card .product-actions .btn{min-width:0;min-height:36px;font-size:11px!important;padding:5px!important}
+.eqm-r12-detail-photo{display:block;width:100%;max-height:260px;object-fit:contain;background:white}
+/* R13: commercial card, short scan path; full copy on demand. */
+#app .eqm-r13-card .eqm-r13-media{display:grid;place-items:center;width:100%;aspect-ratio:4/3;border:0;background:#f5f7fa;overflow:hidden;cursor:pointer;padding:0}
+#app .eqm-r13-card .eqm-r13-media img{width:100%;height:100%;object-fit:contain;display:block}
+#app .eqm-r13-card .eqm-r13-no-photo{font-size:11px;color:#667085}
+#app .eqm-r13-card .product-title{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.6em!important}
+#app .eqm-r13-card .product-info{gap:5px!important}
+.eqm-r13-detail{display:grid;gap:12px}.eqm-r13-detail h3,.eqm-r13-detail p,.eqm-r13-detail dl{margin:0}.eqm-r13-detail-price{font-size:24px;font-weight:750;color:#13785e}.eqm-r13-detail dl>div{display:grid;grid-template-columns:1fr 1.4fr;gap:8px;padding:9px 0;border-bottom:1px solid #e4e7ec}.eqm-r13-detail dt{color:#667085}.eqm-r13-detail dd{margin:0;overflow-wrap:anywhere}.eqm-r13-detail small{color:#667085}.eqm-r13-detail img{max-height:280px;object-fit:contain;width:100%}
+.eqm-r13-media{position:relative}.eqm-photo-preview-label{position:absolute;bottom:4px;left:4px;right:4px;background:rgba(255,255,255,.92);color:#374151;font-size:10px;padding:3px;border-radius:4px;text-align:center}

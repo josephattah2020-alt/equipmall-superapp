@@ -1,0 +1,1956 @@
+/* EQUIPMALL V8.5 — Flagship Enterprise Mobile-First Design System (Document Maître V3.0) */
+.eqm8-root {
+  min-height: 100vh;
+  background: #f4f6fb;
+  color: #0f172a;
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  padding-bottom: 84px;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.eqm8-root * {
+  box-sizing: border-box;
+}
+
+/* Header V8.9 — Responsive Zero-Overlap (2 lignes sur mobile, 1 ligne sur desktop) */
+.eqm8-header {
+  position: sticky;
+  top: 0;
+  z-index: 500;
+  background: var(--eqm-header-bg, #0b1120);
+  color: #fff;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.eqm8-header-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 9px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.eqm8-header-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
+}
+
+.eqm8-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex: 1 1 auto;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.eqm8-brand img {
+  height: 30px;
+  max-width: 100%;
+  width: auto;
+  display: block;
+  object-fit: contain;
+  object-position: left center;
+}
+
+.eqm8-brand-title {
+  font-size: 16px;
+  font-weight: 900;
+  letter-spacing: 0.4px;
+  line-height: 1;
+}
+
+.eqm8-brand-sub {
+  font-size: 9px;
+  font-weight: 600;
+  color: #94a3b8;
+  letter-spacing: 0.5px;
+  margin-top: 2px;
+  text-transform: uppercase;
+}
+
+.eqm8-header-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1.85fr) minmax(72px, 0.75fr) minmax(74px, 0.85fr);
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+}
+
+.eqm8-select-dark {
+  background: #1e293b;
+  color: #f8fafc;
+  border: 1px solid #334155;
+  border-radius: 9px;
+  padding: 6px 8px;
+  font-size: 11.5px;
+  font-weight: 700;
+  outline: none;
+  width: 100%;
+  min-width: 0;
+  text-overflow: ellipsis;
+}
+
+.eqm8-select-dark:focus {
+  border-color: #6366f1;
+}
+
+@media (min-width: 780px) {
+  .eqm8-header-inner {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+  }
+  .eqm8-header-top {
+    width: auto;
+    flex: 0 0 auto;
+  }
+  .eqm8-brand img {
+    height: 34px;
+  }
+  .eqm8-header-controls {
+    display: flex;
+    width: auto;
+    flex: 0 1 auto;
+    gap: 8px;
+  }
+  .eqm8-select-country {
+    width: 230px;
+  }
+  .eqm8-select-currency {
+    width: 96px;
+  }
+  .eqm8-select-lang {
+    width: 120px;
+  }
+}
+
+/* Bandeau statut marché (Pays Pilote vs Marché Ouvert Import/Devis) */
+.eqm8-market-strip {
+  background: #f8fafc;
+  border-bottom: 1px solid #e2e8f0;
+  padding: 7px 12px;
+}
+
+.eqm8-market-strip-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  font-size: 11.5px;
+  color: #334155;
+}
+
+.eqm8-market-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.eqm8-market-pill.pilot {
+  background: #dcfce7;
+  color: #166534;
+  border: 1px solid #bbf7d0;
+}
+
+.eqm8-market-pill.open {
+  background: #eff6ff;
+  color: #1d4ed8;
+  border: 1px solid #bfdbfe;
+}
+
+.eqm8-market-lang-btn {
+  border: 1px solid #cbd5e1;
+  background: #fff;
+  color: #3730a3;
+  border-radius: 8px;
+  padding: 3px 8px;
+  font-size: 10.5px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.eqm8-cart-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 34px;
+  border-radius: 9px;
+  border: 1px solid #334155;
+  background: #1e293b;
+  color: #fff;
+  cursor: pointer;
+}
+
+.eqm8-cart-badge {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: #f97316;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+}
+
+/* Segmented 3-persona bar */
+.eqm8-persona-bar {
+  background: #fff;
+  border-bottom: 1px solid #e2e8f0;
+  padding: 8px 12px;
+}
+
+.eqm8-persona-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  background: #f1f5f9;
+  padding: 3px;
+  border-radius: 12px;
+}
+
+.eqm8-persona-btn {
+  border: none;
+  border-radius: 9px;
+  padding: 7px 4px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #475569;
+  background: transparent;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.eqm8-persona-btn.active {
+  background: #fff;
+  color: #3730a3;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.1);
+}
+
+/* Main container */
+.eqm8-main {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 14px 12px 24px;
+  display: grid;
+  gap: 16px;
+}
+
+/* Hero Search */
+.eqm8-hero {
+  background: linear-gradient(135deg, var(--eqm-hero-from, #1e1b4b) 0%, var(--eqm-hero-mid, #4c1d95) 55%, var(--eqm-hero-to, #7c3aed) 100%);
+  color: #fff;
+  border-radius: 18px;
+  padding: 16px 14px;
+  display: grid;
+  gap: 11px;
+  box-shadow: 0 10px 28px rgba(30, 27, 75, 0.22);
+}
+
+.eqm8-hero-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 900;
+  letter-spacing: -0.2px;
+  line-height: 1.2;
+}
+
+.eqm8-hero-sub {
+  font-size: 12px;
+  color: #cbd5e1;
+}
+
+.eqm8-search-box {
+  display: flex;
+  align-items: center;
+  background: #fff;
+  border-radius: 13px;
+  padding: 4px 4px 4px 12px;
+  gap: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.eqm8-search-box input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  font-size: 13.5px;
+  color: #0f172a;
+  padding: 8px 0;
+  background: transparent;
+}
+
+.eqm8-search-btn {
+  border: none;
+  border-radius: 10px;
+  background: #4f46e5;
+  color: #fff;
+  padding: 9px 14px;
+  font-size: 12.5px;
+  font-weight: 800;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.eqm8-universe-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+.eqm8-uni-pill {
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.08);
+  color: #e2e8f0;
+  border-radius: 10px;
+  padding: 7px 6px;
+  font-size: 11px;
+  font-weight: 700;
+  text-align: center;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.eqm8-uni-pill.active {
+  background: #fff;
+  color: #1e1b4b;
+  border-color: #fff;
+}
+
+/* 4 Offer Modes Filter Strip (Ch. 07.1 & 28.2) */
+.eqm8-mode-strip {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+  scrollbar-width: none;
+}
+
+.eqm8-mode-strip::-webkit-scrollbar {
+  display: none;
+}
+
+.eqm8-mode-chip {
+  border: 1px solid #cbd5e1;
+  background: #fff;
+  color: #334155;
+  border-radius: 999px;
+  padding: 6px 11px;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.eqm8-mode-chip.active {
+  background: #0f172a;
+  color: #fff;
+  border-color: #0f172a;
+}
+
+/* Section Headers */
+.eqm8-sec-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.eqm8-sec-title {
+  margin: 0;
+  font-size: 15.5px;
+  font-weight: 800;
+  color: #0f172a;
+  letter-spacing: -0.2px;
+}
+
+.eqm8-link-btn {
+  border: none;
+  background: transparent;
+  color: #4f46e5;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 0;
+  white-space: nowrap;
+}
+
+/* Marketplace Cards Grid */
+.eqm8-mkt-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+@media (min-width: 720px) {
+  .eqm8-mkt-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.eqm8-mkt-card {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 11px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.eqm8-mkt-card.active {
+  border-color: #4f46e5;
+  background: #eef2ff;
+  box-shadow: 0 2px 10px rgba(79, 70, 229, 0.12);
+}
+
+.eqm8-mkt-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: #f1f5f9;
+  color: #3730a3;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.eqm8-mkt-card.active .eqm8-mkt-icon {
+  background: #4f46e5;
+  color: #fff;
+}
+
+/* 2-Column Flagship Product Grid on Mobile, 4-Column on Desktop */
+.eqm8-prod-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+@media (min-width: 720px) {
+  .eqm8-prod-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+  }
+}
+
+.eqm8-prod-card {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.eqm8-prod-card:hover {
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.08);
+}
+
+.eqm8-prod-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  background: #f8fafc;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.eqm8-prod-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 6px;
+}
+
+.eqm8-prod-badge {
+  position: absolute;
+  top: 7px;
+  left: 7px;
+  font-size: 9.5px;
+  font-weight: 800;
+  padding: 3px 7px;
+  border-radius: 999px;
+  letter-spacing: 0.2px;
+}
+
+.eqm8-prod-badge.direct {
+  background: #3730a3;
+  color: #fff;
+}
+
+.eqm8-prod-badge.mkt {
+  background: #047857;
+  color: #fff;
+}
+
+.eqm8-prod-stock {
+  position: absolute;
+  bottom: 6px;
+  right: 6px;
+  font-size: 9.5px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: rgba(15, 23, 42, 0.8);
+  color: #fff;
+}
+
+.eqm8-prod-body {
+  padding: 9px 10px 11px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 5px;
+}
+
+.eqm8-prod-title {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #0f172a;
+  line-height: 1.3;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 32px;
+}
+
+.eqm8-prod-meta {
+  font-size: 10.5px;
+  color: #64748b;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.eqm8-prod-price {
+  margin-top: auto;
+  font-size: 13.5px;
+  font-weight: 900;
+  color: #4f46e5;
+}
+
+.eqm8-prod-price.quote {
+  color: #b45309;
+}
+
+/* Quick Pro Services Strip */
+.eqm8-pro-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+@media (min-width: 720px) {
+  .eqm8-pro-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.eqm8-pro-card {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 12px;
+  text-align: left;
+  cursor: pointer;
+  display: grid;
+  gap: 4px;
+}
+
+.eqm8-pro-card.accent {
+  background: linear-gradient(135deg, #eef2ff, #fff);
+  border-color: #c7d2fe;
+}
+
+/* Toast Notification */
+.eqm8-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 78px;
+  transform: translateX(-50%);
+  z-index: 1200;
+  background: #0f172a;
+  color: #fff;
+  padding: 10px 16px;
+  border-radius: 12px;
+  font-size: 12.5px;
+  font-weight: 700;
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.35);
+  max-width: calc(100vw - 24px);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Drawer / Modal Overlay */
+.eqm8-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  background: rgba(15, 23, 42, 0.56);
+  display: flex;
+  justify-content: flex-end;
+}
+
+.eqm8-drawer {
+  width: min(420px, 100vw);
+  height: 100%;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  box-shadow: -8px 0 32px rgba(15, 23, 42, 0.2);
+}
+
+.eqm8-admin-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1150;
+  background: #f8fafc;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Bottom Mobile Navigation (5 pillars) */
+.eqm8-bottom-nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 600;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(10px);
+  border-top: 1px solid #e2e8f0;
+  padding: 6px 6px 8px;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 2px;
+}
+
+.eqm8-nav-btn {
+  border: none;
+  background: transparent;
+  color: #64748b;
+  border-radius: 11px;
+  padding: 6px 2px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  font-size: 10px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.eqm8-nav-btn.active {
+  color: #4f46e5;
+  background: #eef2ff;
+}
+
+
+/* ============================================================================
+   EQUIPMALL V9.2 — UI/UX FLAGSHIP HYPER-COMMERCIAL (Couleurs Exactes Logo)
+   Deep Navy #130D2E · Electric Violet #5B21B6/#7C3AED · Fiery Orange #EA580C/#F97316
+   ============================================================================ */
+:root {
+  --eqm-header-bg: #130d2e;
+  --eqm-accent: #ea580c;
+  --eqm-violet: #5b21b6;
+  --eqm-violet-bright: #7c3aed;
+  --eqm-hero-from: #181234;
+  --eqm-hero-mid: #5b21b6;
+  --eqm-hero-to: #7c3aed;
+}
+
+.eqm8-root {
+  background: #f5f3ff;
+  color: #181234;
+}
+
+.eqm8-header {
+  background: var(--eqm-header-bg, #130d2e);
+  border-bottom: 2px solid #ea580c;
+  box-shadow: 0 4px 18px rgba(19, 13, 46, 0.28);
+}
+
+.eqm8-select-dark {
+  background: #1e1645;
+  border: 1px solid rgba(196, 181, 253, 0.28);
+  color: #ffffff;
+}
+
+.eqm8-select-dark:focus {
+  border-color: #f97316;
+}
+
+.eqm8-cart-btn {
+  background: #1e1645;
+  border: 1px solid rgba(249, 115, 22, 0.55);
+}
+
+.eqm8-cart-badge {
+  background: #ea580c;
+  box-shadow: 0 2px 6px rgba(234, 88, 12, 0.45);
+}
+
+.eqm8-persona-btn.active {
+  background: #ffffff;
+  color: #5b21b6;
+  box-shadow: 0 2px 8px rgba(91, 33, 182, 0.16);
+  border-bottom: 2px solid #ea580c;
+}
+
+.eqm8-hero {
+  background: linear-gradient(135deg, var(--eqm-hero-from, #181234) 0%, var(--eqm-hero-mid, #5b21b6) 58%, var(--eqm-hero-to, #7c3aed) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 12px 32px rgba(24, 18, 52, 0.22);
+}
+
+.eqm8-search-btn {
+  background: linear-gradient(135deg, #ea580c 0%, #f97316 100%) !important;
+  color: #ffffff !important;
+  font-weight: 900 !important;
+  box-shadow: 0 3px 10px rgba(234, 88, 12, 0.35);
+}
+
+.eqm8-uni-pill.active {
+  background: #ea580c !important;
+  border-color: #f97316 !important;
+  color: #ffffff !important;
+}
+
+.eqm8-nav-btn.active {
+  color: #ea580c !important;
+}
+
+/* GRILLE & CARTES PRODUITS HYPER-COMMERCIALES — TAILLE 100% UNIFORME */
+.eqm8-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  align-items: stretch;
+}
+
+@media (min-width: 640px) {
+  .eqm8-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
+}
+
+@media (min-width: 980px) {
+  .eqm8-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+  }
+}
+
+.eqm8-card {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  height: 100% !important;
+  background: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 16px !important;
+  overflow: hidden !important;
+  box-shadow: 0 3px 12px rgba(24, 18, 52, 0.06) !important;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease !important;
+}
+
+.eqm8-card:hover {
+  transform: translateY(-3px);
+  border-color: #c4b5fd !important;
+  box-shadow: 0 12px 28px rgba(91, 33, 182, 0.14) !important;
+}
+
+.eqm8-card-img {
+  position: relative;
+  width: 100% !important;
+  height: 176px !important;
+  min-height: 176px !important;
+  max-height: 176px !important;
+  aspect-ratio: 4 / 3;
+  background: #ffffff !important;
+  border-bottom: 1px solid #f1f5f9;
+  padding: 10px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  overflow: hidden !important;
+}
+
+@media (min-width: 640px) {
+  .eqm8-card-img {
+    height: 192px !important;
+    min-height: 192px !important;
+    max-height: 192px !important;
+  }
+}
+
+.eqm8-card-img img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+  object-position: center !important;
+  display: block;
+  transition: transform 0.25s ease;
+}
+
+.eqm8-card:hover .eqm8-card-img img {
+  transform: scale(1.045);
+}
+
+.eqm8-card-body {
+  display: flex !important;
+  flex-direction: column !important;
+  flex: 1 1 auto !important;
+  justify-content: space-between !important;
+  padding: 11px 12px 12px !important;
+  gap: 6px;
+}
+
+.eqm8-card-title {
+  font-size: 13px !important;
+  font-weight: 800 !important;
+  color: #181234 !important;
+  line-height: 1.32 !important;
+  min-height: 35px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.eqm8-card-price {
+  font-size: 14.5px !important;
+  font-weight: 900 !important;
+  color: #ea580c !important;
+}
+
+/* ==========================================================================
+   EQUIPMALL V9.3 — BLOCS ALIBABA 2D (GAUCHE/DROITE + HAUT/BAS),
+   NOMENCLATURE 15 DIVISIONS, LOGOS DÉFILANTS & ESPACES PUB VIDÉO/DISPLAY
+   ========================================================================== */
+
+/* Barre rapide Nomenclature 15 Divisions */
+.eqm9-nomenclature-bar {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 6px 2px 10px;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-x pan-y;
+  scrollbar-width: none;
+}
+.eqm9-nomenclature-bar::-webkit-scrollbar { display: none; }
+.eqm9-div-pill {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid #DDD6FE;
+  background: #FFFFFF;
+  color: #1E1B4B;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  white-space: nowrap;
+}
+.eqm9-div-pill span {
+  background: #F3E8FF;
+  color: #5B21B6;
+  padding: 1px 6px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 800;
+}
+.eqm9-div-pill.active,
+.eqm9-div-pill:hover {
+  background: linear-gradient(135deg, #5B21B6, #7C3AED);
+  border-color: #5B21B6;
+  color: #FFFFFF;
+}
+.eqm9-div-pill.active span,
+.eqm9-div-pill:hover span {
+  background: rgba(255, 255, 255, 0.22);
+  color: #FFFFFF;
+}
+
+/* Stack de blocs Alibaba 2D */
+.eqm9-shelves-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.eqm9-shelf-block {
+  background: #FFFFFF;
+  border: 1px solid #E5E7EB;
+  border-radius: 18px;
+  padding: 14px 12px 14px;
+  box-shadow: 0 4px 16px rgba(19, 13, 46, 0.05);
+}
+
+.eqm9-shelf-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.eqm9-shelf-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex: 1;
+}
+
+.eqm9-shelf-drag-handle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 36px;
+  border-radius: 8px;
+  background: #F5F3FF;
+  color: #5B21B6;
+  font-size: 16px;
+  font-weight: 900;
+  cursor: grab;
+  user-select: none;
+  flex-shrink: 0;
+}
+.eqm9-shelf-drag-handle:active { cursor: grabbing; }
+
+.eqm9-shelf-kicker {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 2px;
+}
+
+.eqm9-shelf-badge {
+  font-size: 9.5px;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  color: #EA580C;
+  background: #FFF7ED;
+  border: 1px solid #FED7AA;
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+
+.eqm9-shelf-count {
+  font-size: 11px;
+  font-weight: 700;
+  color: #64748B;
+}
+
+.eqm9-shelf-hint {
+  font-size: 10px;
+  font-weight: 700;
+  color: #5B21B6;
+  background: #F3E8FF;
+  padding: 1px 6px;
+  border-radius: 6px;
+}
+
+.eqm9-shelf-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 900;
+  color: #130D2E;
+  line-height: 1.25;
+}
+
+.eqm9-shelf-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.eqm9-shelf-reorder,
+.eqm9-shelf-arrows {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.eqm9-shelf-mini-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  border: 1px solid #E2E8F0;
+  background: #F8FAFC;
+  color: #130D2E;
+  font-size: 14px;
+  font-weight: 900;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s ease;
+}
+.eqm9-shelf-mini-btn:hover:not(:disabled) {
+  background: #5B21B6;
+  border-color: #5B21B6;
+  color: #FFFFFF;
+}
+.eqm9-shelf-mini-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.eqm9-shelf-all-btn {
+  padding: 6px 11px;
+  border-radius: 9px;
+  border: none;
+  background: linear-gradient(135deg, #5B21B6, #7C3AED);
+  color: #FFFFFF;
+  font-size: 11.5px;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+/* Rail horizontal fluide au doigt + drag souris, sans bloquer le scroll vertical */
+.eqm9-shelf-rail {
+  display: flex;
+  flex-direction: row;
+  gap: 12px;
+  overflow-x: auto;
+  overflow-y: visible;
+  padding: 4px 2px 10px;
+  scroll-snap-type: x proximity;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-x pan-y;
+  cursor: grab;
+  scrollbar-width: thin;
+  scrollbar-color: #C4B5FD transparent;
+}
+.eqm9-shelf-rail.is-grabbing {
+  cursor: grabbing;
+  user-select: none;
+  scroll-snap-type: none;
+}
+
+.eqm9-shelf-item {
+  flex: 0 0 218px;
+  width: 218px;
+  scroll-snap-align: start;
+  display: flex;
+}
+@media (min-width: 768px) {
+  .eqm9-shelf-item {
+    flex: 0 0 242px;
+    width: 242px;
+  }
+}
+
+/* Bandeau défilant infini Logos Marques & Partenaires */
+.eqm9-marquee-wrap {
+  background: linear-gradient(180deg, #FFFFFF 0%, #F8F7FF 100%);
+  border: 1px solid #E9D5FF;
+  border-radius: 16px;
+  padding: 12px 14px;
+  overflow: hidden;
+}
+
+.eqm9-marquee-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.eqm9-marquee-badge {
+  display: inline-block;
+  font-size: 9.5px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  color: #5B21B6;
+  background: #F3E8FF;
+  padding: 2px 8px;
+  border-radius: 999px;
+  margin-bottom: 3px;
+}
+.eqm9-marquee-head h3 {
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 900;
+  color: #130D2E;
+}
+.eqm9-marquee-sub {
+  font-size: 11px;
+  color: #64748B;
+  font-weight: 600;
+}
+
+.eqm9-marquee-viewport {
+  overflow: hidden;
+  width: 100%;
+  mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent);
+}
+
+.eqm9-marquee-track {
+  display: flex;
+  gap: 10px;
+  width: max-content;
+  animation: eqm9-marquee-scroll 34s linear infinite;
+}
+.eqm9-marquee-track.is-reverse {
+  animation-direction: reverse;
+}
+.eqm9-marquee-wrap:hover .eqm9-marquee-track,
+.eqm9-marquee-wrap:active .eqm9-marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes eqm9-marquee-scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.eqm9-marquee-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px;
+  border-radius: 12px;
+  border: 1px solid #E2E8F0;
+  background: #FFFFFF;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: transform 0.16s ease, border-color 0.16s ease;
+}
+.eqm9-marquee-pill:hover {
+  transform: translateY(-2px);
+  border-color: #EA580C;
+}
+.eqm9-marquee-img {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+  border-radius: 6px;
+  background: #FFFFFF;
+}
+.eqm9-marquee-fallback-dot {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #5B21B6, #EA580C);
+  color: #FFFFFF;
+  font-size: 11px;
+  font-weight: 900;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.eqm9-marquee-text {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  line-height: 1.15;
+}
+.eqm9-marquee-text strong {
+  font-size: 12px;
+  font-weight: 800;
+  color: #130D2E;
+}
+.eqm9-marquee-text small {
+  font-size: 10px;
+  color: #64748B;
+}
+
+/* Espace Pub Vidéo Commerciale */
+.eqm9-ad-video-card {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  background: linear-gradient(135deg, #130D2E 0%, #2E1065 55%, #4C1D95 100%);
+  color: #FFFFFF;
+  border-radius: 20px;
+  padding: 14px;
+  border: 1px solid rgba(249, 115, 22, 0.35);
+  box-shadow: 0 12px 30px rgba(19, 13, 46, 0.22);
+}
+@media (min-width: 820px) {
+  .eqm9-ad-video-card {
+    grid-template-columns: 1.15fr 1fr;
+    align-items: center;
+    padding: 18px;
+  }
+}
+
+.eqm9-ad-video-stage {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #090617;
+  aspect-ratio: 16 / 9;
+  width: 100%;
+}
+.eqm9-ad-video-iframe,
+.eqm9-ad-video-el {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  object-fit: cover;
+  display: block;
+}
+
+.eqm9-ad-motion-player {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #0F0A24;
+}
+.eqm9-ad-motion-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #FFFFFF;
+  padding: 10px;
+}
+.eqm9-ad-motion-img.is-playing {
+  animation: eqm9-kenburns 4.5s ease-in-out infinite alternate;
+}
+@keyframes eqm9-kenburns {
+  0% { transform: scale(1); }
+  100% { transform: scale(1.07); }
+}
+
+.eqm9-ad-motion-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(19, 13, 46, 0.88) 0%, rgba(19, 13, 46, 0.08) 52%, rgba(19, 13, 46, 0.45) 100%);
+  pointer-events: none;
+}
+.eqm9-ad-motion-top {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  right: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.eqm9-ad-live-pill {
+  background: #EA580C;
+  color: #FFFFFF;
+  font-size: 10px;
+  font-weight: 900;
+  padding: 3px 8px;
+  border-radius: 999px;
+  letter-spacing: 0.04em;
+}
+.eqm9-ad-slide-counter {
+  background: rgba(19, 13, 46, 0.72);
+  color: #FFFFFF;
+  font-size: 10.5px;
+  font-weight: 800;
+  padding: 3px 8px;
+  border-radius: 999px;
+}
+.eqm9-ad-motion-caption {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 42px;
+  color: #FFFFFF;
+  font-size: 13px;
+  font-weight: 800;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+}
+.eqm9-ad-motion-controls {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.eqm9-ad-ctrl-btn {
+  background: rgba(19, 13, 46, 0.78);
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 8px;
+  padding: 4px 8px;
+  font-size: 10.5px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.eqm9-ad-progress-bar {
+  flex: 1;
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.25);
+  overflow: hidden;
+}
+.eqm9-ad-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #F97316, #FACC15);
+  transition: width 0.15s linear;
+}
+
+.eqm9-ad-video-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.eqm9-ad-badge-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.eqm9-ad-tag {
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  background: rgba(249, 115, 22, 0.2);
+  color: #FDBA74;
+  border: 1px solid rgba(249, 115, 22, 0.45);
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+.eqm9-ad-tag.is-orange {
+  background: #EA580C;
+  color: #FFFFFF;
+  border-color: #EA580C;
+}
+.eqm9-ad-sponsor {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #DDD6FE;
+}
+.eqm9-ad-sponsor.is-light { color: #E2E8F0; }
+
+.eqm9-ad-video-copy h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 900;
+  line-height: 1.25;
+  color: #FFFFFF;
+}
+.eqm9-ad-video-copy p {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: #E2E8F0;
+}
+.eqm9-ad-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 2px;
+}
+.eqm9-ad-cta-primary {
+  padding: 10px 16px;
+  border-radius: 11px;
+  border: none;
+  background: linear-gradient(135deg, #EA580C, #F97316);
+  color: #FFFFFF;
+  font-size: 12.5px;
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(234, 88, 12, 0.35);
+}
+.eqm9-ad-cta-ghost {
+  padding: 10px 14px;
+  border-radius: 11px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.1);
+  color: #FFFFFF;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+/* Bannière Sponsorisée Inter-Rangée */
+.eqm9-ad-banner-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 16px 18px;
+  border-radius: 18px;
+  background: linear-gradient(110deg, #130D2E 0%, #5B21B6 65%, #EA580C 130%);
+  color: #FFFFFF;
+  box-shadow: 0 8px 22px rgba(91, 33, 182, 0.18);
+}
+.eqm9-ad-banner-body {
+  flex: 1;
+  min-width: 240px;
+}
+.eqm9-ad-banner-body h3 {
+  margin: 6px 0 4px;
+  font-size: 16px;
+  font-weight: 900;
+  color: #FFFFFF;
+}
+.eqm9-ad-banner-body p {
+  margin: 0;
+  font-size: 12.5px;
+  color: #EDE9FE;
+}
+
+/* Double Carte Promo Partenaire */
+.eqm9-ad-dual-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+@media (min-width: 720px) {
+  .eqm9-ad-dual-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.eqm9-ad-dual-card {
+  border-radius: 18px;
+  padding: 16px;
+  color: #FFFFFF;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.eqm9-ad-dual-card.is-violet {
+  background: linear-gradient(135deg, #3B0764, #6D28D9);
+}
+.eqm9-ad-dual-card.is-orange {
+  background: linear-gradient(135deg, #9A3412, #EA580C);
+}
+.eqm9-ad-dual-card h4 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 900;
+}
+.eqm9-ad-dual-card p {
+  margin: 0;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.9);
+  line-height: 1.4;
+}
+.eqm9-ad-cta-pill {
+  align-self: flex-start;
+  margin-top: 4px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: none;
+  background: #FFFFFF;
+  color: #130D2E;
+  font-size: 12px;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   EQUIPMALL V9.5 — FIX MOBILE ZÉRO-DÉBORDEMENT, GLISSEMENT 2D FLUIDE,
+   VIDÉO COMPACTE & BARRE 4 PROFILS (PARTICULIER · PRO · ENTREPRISE · INSTITUTION)
+   ========================================================================== */
+
+html,
+body,
+#root {
+  max-width: 100vw !important;
+  overflow-x: clip !important;
+}
+
+.eqm8-shell,
+.eqm8-main,
+.eqm8-catalog-sec,
+.eqm8-hero,
+.eqm8-hero-card,
+.eqm9-shelves-stack,
+.eqm9-shelf-block,
+.eqm9-marquee-wrap,
+.eqm9-ad-video-card,
+.eqm9-ad-banner-strip,
+.eqm9-ad-dual-grid {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+}
+
+.eqm8-shell {
+  overflow-x: clip !important;
+}
+
+/* Barre 4 Profils responsive (Particulier · Acheteur Pro · Entreprise · Institution / Org.) */
+.eqm8-persona-inner {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 5px !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+@media (min-width: 640px) {
+  .eqm8-persona-inner {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  }
+}
+.eqm8-persona-btn {
+  padding: 7px 6px !important;
+  font-size: 11.5px !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  min-width: 0 !important;
+}
+
+/* Blocs Alibaba 2D strictement contenus dans l'écran -> rail interne 100 % scrollable gauche/droite */
+.eqm9-shelf-block {
+  padding: 12px 10px !important;
+  overflow: hidden !important;
+}
+
+.eqm9-shelf-title {
+  font-size: 14px !important;
+  word-break: break-word !important;
+}
+
+.eqm9-shelf-rail {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+  -webkit-overflow-scrolling: touch !important;
+  touch-action: pan-x pan-y !important;
+  scroll-snap-type: x proximity !important;
+  padding-bottom: 10px !important;
+}
+
+.eqm9-shelf-item {
+  flex: 0 0 210px !important;
+  width: 210px !important;
+  max-width: 78vw !important;
+}
+@media (min-width: 768px) {
+  .eqm9-shelf-item {
+    flex: 0 0 240px !important;
+    width: 240px !important;
+  }
+}
+
+/* Vidéo Pub & Bannières strictement adaptées à la largeur mobile */
+.eqm9-ad-video-card {
+  padding: 12px !important;
+  overflow: hidden !important;
+}
+.eqm9-ad-video-stage {
+  width: 100% !important;
+  max-width: 100% !important;
+  aspect-ratio: 16 / 9 !important;
+  max-height: 210px !important;
+}
+@media (min-width: 820px) {
+  .eqm9-ad-video-stage {
+    max-height: 300px !important;
+  }
+}
+.eqm9-ad-video-copy h3,
+.eqm9-ad-banner-body h3,
+.eqm9-ad-dual-card h4 {
+  font-size: 15px !important;
+  word-break: break-word !important;
+}
+.eqm9-ad-banner-body {
+  min-width: 0 !important;
+  width: 100% !important;
+}
+
+/* Marquee logos contenu strictement dans la largeur mobile */
+.eqm9-marquee-wrap {
+  padding: 10px 12px !important;
+  overflow: hidden !important;
+}
+.eqm9-marquee-viewport {
+  width: 100% !important;
+  max-width: 100% !important;
+  overflow: hidden !important;
+}
+
+/* Bouton Chat Live flottant compact sur mobile pour ne pas masquer les boutons produits */
+@media (max-width: 640px) {
+  .eqm9-chat-fab,
+  button[aria-label*="Chat Live"] {
+    bottom: 72px !important;
+    right: 10px !important;
+    padding: 8px 12px !important;
+    font-size: 11.5px !important;
+  }
+}
+
+/* ==========================================================================
+   EQUIPMALL V9.6 — TITRES 100 % HORIZONTAUX, SÉLECTEUR LANGUE LISIBLE,
+   LOGOS OFFICIELS GRAND FORMAT (MARQUES · INSTITUTIONS · INVESTISSEURS · PAIEMENTS)
+   ========================================================================== */
+
+/* Sélecteur de langue toujours lisible (FR, EN, ES, AR, ZH...) */
+.eqm8-select-lang {
+  min-width: 78px !important;
+  max-width: 118px !important;
+  color: #FFFFFF !important;
+  font-weight: 800 !important;
+  padding-right: 22px !important;
+}
+
+/* En-tête de bloc Alibaba sur 2 lignes horizontales nettes (ZÉRO titre vertical) */
+.eqm9-shelf-header-v96 {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 12px;
+  width: 100%;
+  min-width: 0;
+}
+
+.eqm9-shelf-top-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+  min-width: 0;
+}
+
+.eqm9-shelf-title-v96 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 900;
+  color: #130D2E;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  word-break: normal !important;
+  overflow-wrap: break-word;
+  white-space: normal;
+  width: 100%;
+}
+
+.eqm9-shelf-toolbar-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  padding-top: 2px;
+}
+
+.eqm9-shelf-toolbar-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.eqm9-shelf-toolbar-left .eqm9-shelf-drag-handle {
+  height: 30px;
+  width: 28px;
+}
+
+/* Bandeaux Logos Officiels GRAND FORMAT Commercial */
+.eqm9-marquee-head h3 {
+  font-size: 14.5px !important;
+  line-height: 1.3 !important;
+}
+
+.eqm9-marquee-track {
+  gap: 12px !important;
+  animation-duration: 42s !important;
+}
+.eqm9-marquee-track.is-slow {
+  animation-duration: 54s !important;
+}
+
+.eqm9-marquee-pill {
+  display: inline-flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 7px !important;
+  min-width: 148px !important;
+  padding: 12px 16px !important;
+  border-radius: 14px !important;
+  border: 1px solid #E2E8F0 !important;
+  background: #FFFFFF !important;
+  box-shadow: 0 3px 10px rgba(19, 13, 46, 0.05) !important;
+}
+
+.eqm9-marquee-logo-box {
+  height: 46px;
+  width: 118px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #FFFFFF;
+}
+
+.eqm9-marquee-img {
+  max-height: 44px !important;
+  max-width: 114px !important;
+  width: auto !important;
+  height: auto !important;
+  object-fit: contain !important;
+  border-radius: 4px !important;
+}
+
+.eqm9-marquee-text {
+  align-items: center !important;
+  text-align: center !important;
+}
+
+.eqm9-marquee-text strong {
+  font-size: 12px !important;
+  font-weight: 800 !important;
+  color: #130D2E !important;
+  white-space: nowrap;
+}
+
+.eqm9-marquee-text small {
+  font-size: 10.5px !important;
+  color: #64748B !important;
+  white-space: nowrap;
+}
+
+
+/* === EQUIPMALL V9.8 — Admin Single Header, Contraste Cartes & Zoom Mobile === */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+.eqm8-admin-modal {
+  display: flex;
+  flex-direction: column;
+}
+
+.eqm-adm-main,
+.eqm-adm-main .eqm-card,
+.eqm-adm-main .eqm-kpi {
+  color: #0f172a;
+}
+
+.eqm-adm-topbar {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+@media (max-width: 640px) {
+  .eqm-adm-topbar {
+    padding: 8px 10px !important;
+  }
+  .eqm-adm-main {
+    padding: 10px !important;
+  }
+}
+
+
+/* === EQUIPMALL V9.9 — Fix Bannière Pub Mobile + Galerie Produit Alibaba === */
+@media (max-width: 640px) {
+  .eqm9-ad-banner {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 12px !important;
+    padding: 16px 14px !important;
+  }
+  .eqm9-ad-banner-body {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+  .eqm9-ad-banner .eqm9-ad-cta,
+  .eqm9-ad-banner button,
+  .eqm9-ad-banner a {
+    width: 100% !important;
+    justify-content: center !important;
+    text-align: center !important;
+  }
+}
+
+
+/* === EQUIPMALL V9.11 — Publicités Ultra-HD Studio + Stack Mobile Parfait === */
+.eqm9-ad-hd-banner {
+  position: relative;
+  overflow: hidden;
+  border-radius: 18px !important;
+  padding: 22px 20px !important;
+  min-height: 190px;
+  display: flex !important;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  box-shadow: 0 12px 30px rgba(19, 13, 46, 0.22);
+}
+
+.eqm9-ad-hd-banner .eqm9-ad-banner-body {
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 680px;
+}
+
+.eqm9-ad-hd-banner .eqm9-ad-banner-body h3 {
+  font-size: 19px !important;
+  line-height: 1.28 !important;
+  margin: 8px 0 6px !important;
+  color: #ffffff !important;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+}
+
+.eqm9-ad-hd-banner .eqm9-ad-banner-body p {
+  font-size: 13px !important;
+  line-height: 1.48 !important;
+  color: rgba(248, 250, 252, 0.94) !important;
+  margin: 0 !important;
+}
+
+.eqm9-ad-hd-dual {
+  padding: 0 !important;
+  overflow: hidden !important;
+  display: flex !important;
+  flex-direction: column !important;
+  border-radius: 18px !important;
+  box-shadow: 0 10px 26px rgba(19, 13, 46, 0.16);
+}
+
+.eqm9-ad-dual-visual {
+  position: relative;
+  width: 100%;
+  height: 165px;
+  overflow: hidden;
+  background: #130d2e;
+}
+
+.eqm9-ad-dual-visual img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s ease;
+}
+
+.eqm9-ad-hd-dual:hover .eqm9-ad-dual-visual img {
+  transform: scale(1.04);
+}
+
+.eqm9-ad-dual-visual-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(19, 13, 46, 0.18) 0%, rgba(19, 13, 46, 0.72) 100%);
+}
+
+.eqm9-ad-dual-badge-float {
+  position: absolute;
+  top: 10px;
+  left: 12px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(19, 13, 46, 0.78);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #fde68a;
+  font-size: 10.5px;
+  font-weight: 900;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.eqm9-ad-dual-content {
+  padding: 15px 16px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+}
+
+.eqm9-ad-dual-content h4 {
+  margin: 0 !important;
+  font-size: 16.5px !important;
+  line-height: 1.28 !important;
+  color: #ffffff !important;
+}
+
+.eqm9-ad-dual-content p {
+  margin: 0 0 8px !important;
+  font-size: 12.5px !important;
+  line-height: 1.45 !important;
+  color: rgba(255, 255, 255, 0.92) !important;
+}
+
+@media (max-width: 680px) {
+  .eqm9-ad-banner-strip,
+  .eqm9-ad-hd-banner {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    padding: 18px 14px !important;
+    gap: 14px !important;
+  }
+  .eqm9-ad-banner-strip .eqm9-ad-banner-body {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+  .eqm9-ad-banner-strip .eqm9-ad-banner-cta,
+  .eqm9-ad-banner-strip .eqm9-ad-cta-primary {
+    width: 100% !important;
+    justify-content: center !important;
+    text-align: center !important;
+  }
+  .eqm9-ad-dual-visual {
+    height: 155px;
+  }
+}

@@ -1,0 +1,1219 @@
+{
+  "version": "5.5",
+  "divisions": [
+    "Équipements & Machines",
+    "Matériaux & Mobilier",
+    "Global Trade & Services",
+    "Intelligence & Digital"
+  ],
+  "product_sectors": [
+    {
+      "code": "health_lab",
+      "label": "Santé, médical & laboratoire",
+      "categories": [
+        {
+          "code": "health_lab__CAT_01",
+          "name": "Équipements hospitaliers & cliniques",
+          "subcategories": [
+            "Lits médicalisés et brancards",
+            "Tables d’examen et de consultation",
+            "Moniteurs et dispositifs de surveillance",
+            "Équipements de réanimation et d’urgence",
+            "Mobilier et chariots hospitaliers"
+          ]
+        },
+        {
+          "code": "health_lab__CAT_02",
+          "name": "Laboratoire & diagnostic",
+          "subcategories": [
+            "Microscopes et optique",
+            "Centrifugeuses et agitateurs",
+            "Analyseurs et automates de laboratoire",
+            "Réfrigération et conservation des échantillons",
+            "Verrerie, pipettes et consommables de laboratoire"
+          ]
+        },
+        {
+          "code": "health_lab__CAT_03",
+          "name": "Équipements dentaires",
+          "subcategories": [
+            "Fauteuils et unités dentaires",
+            "Imagerie et radiologie dentaire",
+            "Stérilisation et hygiène dentaire",
+            "Compresseurs et aspiration",
+            "Instruments et consommables dentaires"
+          ]
+        },
+        {
+          "code": "health_lab__CAT_04",
+          "name": "Consommables & dispositifs médicaux",
+          "subcategories": [
+            "Équipements de protection individuelle médicale",
+            "Pansements et soins des plaies",
+            "Seringues, aiguilles et perfusion",
+            "Dispositifs de diagnostic et mesure",
+            "Mobilité, orthèses et aides techniques"
+          ]
+        },
+        {
+          "code": "health_lab__CAT_05",
+          "name": "Pharmacie & stockage médical",
+          "subcategories": [
+            "Réfrigérateurs et chaîne du froid médicale",
+            "Armoires et rayonnages pharmaceutiques",
+            "Bacs et contenants de stockage",
+            "Équipements de préparation et conditionnement",
+            "Traçabilité et contrôle de température"
+          ]
+        }
+      ]
+    },
+    {
+      "code": "hospitality",
+      "label": "Hôtellerie, hébergement & tourisme",
+      "categories": [
+        {
+          "code": "hospitality__CAT_01",
+          "name": "Mobilier hôtelier & literie",
+          "subcategories": [
+            "Lits et sommiers hôteliers",
+            "Matelas et surmatelas",
+            "Linge de lit et textiles",
+            "Armoires, penderies et rangements",
+            "Mobilier de chambre et espaces communs"
+          ]
+        },
+        {
+          "code": "hospitality__CAT_02",
+          "name": "Cuisine professionnelle & hôtelière",
+          "subcategories": [
+            "Fours et équipements de cuisson",
+            "Réfrigération et congélation professionnelle",
+            "Laverie et plonge professionnelle",
+            "Préparation, découpe et mixage",
+            "Tables, plans de travail et inox"
+          ]
+        },
+        {
+          "code": "hospitality__CAT_03",
+          "name": "Buanderie & blanchisserie",
+          "subcategories": [
+            "Lave-linge professionnels",
+            "Sèche-linge et séchoirs",
+            "Calandres et repassage industriel",
+            "Tables de tri et chariots à linge",
+            "Produits et accessoires de blanchisserie"
+          ]
+        },
+        {
+          "code": "hospitality__CAT_04",
+          "name": "Entretien & housekeeping",
+          "subcategories": [
+            "Chariots de ménage et de service",
+            "Aspirateurs et monobrosses",
+            "Nettoyeurs haute pression et vapeur",
+            "Produits et consommables d’entretien",
+            "Équipements de collecte des déchets"
+          ]
+        }
+      ]
+    },
+    {
+      "code": "food_service",
+      "label": "Restauration, boulangerie & pâtisserie",
+      "categories": [
+        {
+          "code": "food_service__CAT_01",
+          "name": "Machines de boulangerie",
+          "subcategories": [
+            "Pétrins et mélangeurs",
+            "Diviseuses et façonneuses",
+            "Fours de boulangerie",
+            "Chambres de fermentation",
+            "Laminoirs et équipements de façonnage"
+          ]
+        },
+        {
+          "code": "food_service__CAT_02",
+          "name": "Équipements de pâtisserie",
+          "subcategories": [
+            "Fours et vitrines pâtissières",
+            "Batteurs et mélangeurs",
+            "Tempéreuses et fontaines à chocolat",
+            "Réfrigération et conservation pâtissière",
+            "Moules, plaques et ustensiles"
+          ]
+        },
+        {
+          "code": "food_service__CAT_03",
+          "name": "Cuisine & restauration",
+          "subcategories": [
+            "Cuisson et maintien en température",
+            "Préparation et transformation",
+            "Réfrigération et présentation",
+            "Laverie et hygiène alimentaire",
+            "Mobilier et service de salle"
+          ]
+        },
+        {
+          "code": "food_service__CAT_04",
+          "name": "Transformation agroalimentaire",
+          "subcategories": [
+            "Lavage, tri et calibrage",
+            "Broyage, découpe et pressage",
+            "Cuisson, pasteurisation et stérilisation",
+            "Séchage et déshydratation",
+            "Conditionnement et conservation"
+          ]
+        },
+        {
+          "code": "food_service__CAT_05",
+          "name": "Emballage alimentaire",
+          "subcategories": [
+            "Sachets, films et barquettes alimentaires",
+            "Machines de remplissage et dosage",
+            "Scellage et thermoscellage",
+            "Étiquetage et codage",
+            "Cartons et emballages de transport"
+          ]
+        }
+      ]
+    },
+    {
+      "code": "agriculture",
+      "label": "Agriculture & agro-industrie",
+      "categories": [
+        {
+          "code": "agriculture__CAT_01",
+          "name": "Machinisme agricole",
+          "subcategories": [
+            "Tracteurs et accessoires",
+            "Motoculteurs et motoculteurs porte-outils",
+            "Semoirs et planteuses",
+            "Récolteuses et moissonneuses",
+            "Pulvérisateurs et équipements attelés"
+          ]
+        },
+        {
+          "code": "agriculture__CAT_02",
+          "name": "Irrigation & pompage",
+          "subcategories": [
+            "Pompes de surface et immergées",
+            "Tuyaux, raccords et vannes",
+            "Goutte-à-goutte et micro-irrigation",
+            "Aspersion et rampes d’irrigation",
+            "Filtres, contrôleurs et accessoires"
+          ]
+        },
+        {
+          "code": "agriculture__CAT_03",
+          "name": "Élevage & aviculture",
+          "subcategories": [
+            "Poulaillers et bâtiments d’élevage",
+            "Abreuvoirs et mangeoires",
+            "Incubateurs et couveuses",
+            "Ventilation et chauffage d’élevage",
+            "Matériel vétérinaire et biosécurité"
+          ]
+        },
+        {
+          "code": "agriculture__CAT_04",
+          "name": "Pêche & aquaculture",
+          "subcategories": [
+            "Filets, nasses et équipements de pêche",
+            "Bateaux et moteurs hors-bord",
+            "Bassins, cages et étangs piscicoles",
+            "Aération et oxygénation de l’eau",
+            "Alimentation et traitement aquacole"
+          ]
+        },
+        {
+          "code": "agriculture__CAT_05",
+          "name": "Intrants agricoles",
+          "subcategories": [
+            "Semences et plants certifiés",
+            "Engrais et amendements",
+            "Produits de protection des cultures autorisés",
+            "Substrats et supports de culture",
+            "Petits matériels et consommables agricoles"
+          ]
+        },
+        {
+          "code": "agriculture__CAT_06",
+          "name": "Transformation agricole",
+          "subcategories": [
+            "Décortiqueuses et batteuses",
+            "Moulins et broyeurs agricoles",
+            "Presses et extracteurs",
+            "Séchoirs et équipements de conservation",
+            "Ensacheuses et conditionnement"
+          ]
+        }
+      ]
+    },
+    {
+      "code": "construction",
+      "label": "Construction, BTP & immobilier",
+      "categories": [
+        {
+          "code": "construction__CAT_01",
+          "name": "Matériaux de construction",
+          "subcategories": [
+            "Ciment, chaux et liants",
+            "Aciers, fers à béton et treillis",
+            "Blocs, briques et éléments préfabriqués",
+            "Granulats, sable et graviers",
+            "Carrelage, revêtements et produits de finition"
+          ]
+        },
+        {
+          "code": "construction__CAT_02",
+          "name": "Engins & machines de chantier",
+          "subcategories": [
+            "Pelles hydrauliques et mini-pelles",
+            "Chargeuses et bulldozers",
+            "Niveleuses et compacteurs",
+            "Grues et appareils de levage",
+            "Bétonnières et centrales à béton"
+          ]
+        },
+        {
+          "code": "construction__CAT_03",
+          "name": "Plomberie & sanitaires",
+          "subcategories": [
+            "Tubes et raccords PVC, PPR et multicouches",
+            "Robinetterie et vannes",
+            "Lavabos, WC et sanitaires",
+            "Chauffe-eau et équipements thermiques",
+            "Accessoires et outillage de plomberie"
+          ]
+        },
+        {
+          "code": "construction__CAT_04",
+          "name": "Électricité & éclairage",
+          "subcategories": [
+            "Câbles et conducteurs électriques",
+            "Tableaux, disjoncteurs et protections",
+            "Éclairage LED intérieur et extérieur",
+            "Transformateurs et distribution",
+            "Onduleurs, régulation et accessoires"
+          ]
+        },
+        {
+          "code": "construction__CAT_05",
+          "name": "Menuiserie & finition",
+          "subcategories": [
+            "Portes, fenêtres et menuiseries",
+            "Bois, panneaux et dérivés",
+            "Aluminium, vitrages et accessoires",
+            "Peintures, enduits et revêtements",
+            "Quincaillerie et outillage de finition"
+          ]
+        },
+        {
+          "code": "construction__CAT_06",
+          "name": "Sécurité de chantier",
+          "subcategories": [
+            "Casques, chaussures et vêtements EPI",
+            "Garde-corps et protections collectives",
+            "Signalisation et balisage",
+            "Échafaudages et accès sécurisés",
+            "Détection incendie et premiers secours"
+          ]
+        }
+      ]
+    },
+    {
+      "code": "energy_environment",
+      "label": "Énergie & environnement",
+      "categories": [
+        {
+          "code": "energy_environment__CAT_01",
+          "name": "Solaire & photovoltaïque",
+          "subcategories": [
+            "Panneaux photovoltaïques",
+            "Onduleurs solaires et hybrides",
+            "Régulateurs et contrôleurs de charge",
+            "Structures et supports photovoltaïques",
+            "Kits solaires et accessoires"
+          ]
+        },
+        {
+          "code": "energy_environment__CAT_02",
+          "name": "Groupes électrogènes",
+          "subcategories": [
+            "Groupes diesel industriels",
+            "Groupes essence et portables",
+            "Groupes insonorisés et conteneurisés",
+            "ATS, inverseurs et tableaux de commande",
+            "Pièces, filtres et maintenance"
+          ]
+        },
+        {
+          "code": "energy_environment__CAT_03",
+          "name": "Batteries & stockage",
+          "subcategories": [
+            "Batteries plomb-acide et AGM",
+            "Batteries lithium et LiFePO4",
+            "Armoires et racks de batteries",
+            "Systèmes BMS et protections",
+            "Solutions de stockage stationnaire"
+          ]
+        },
+        {
+          "code": "energy_environment__CAT_04",
+          "name": "Eau & assainissement",
+          "subcategories": [
+            "Pompes et stations de relevage",
+            "Réservoirs et cuves de stockage",
+            "Traitement et potabilisation",
+            "Équipements de drainage",
+            "Réseaux et accessoires hydrauliques"
+          ]
+        },
+        {
+          "code": "energy_environment__CAT_05",
+          "name": "Déchets & recyclage",
+          "subcategories": [
+            "Bacs et conteneurs de collecte",
+            "Compacteurs et presses à déchets",
+            "Broyeurs et déchiqueteurs",
+            "Tri et convoyage des déchets",
+            "Équipements de recyclage et valorisation"
+          ]
+        }
+      ]
+    },
+    {
+      "code": "automotive",
+      "label": "Automobile, transport & mobilité",
+      "categories": [
+        {
+          "code": "automotive__CAT_01",
+          "name": "Véhicules & utilitaires",
+          "subcategories": [
+            "Véhicules légers professionnels",
+            "Camionnettes et fourgonnettes",
+            "Camions et poids lourds",
+            "Bus et minibus",
+            "Véhicules spécialisés et frigorifiques"
+          ]
+        },
+        {
+          "code": "automotive__CAT_02",
+          "name": "Garage & atelier",
+          "subcategories": [
+            "Ponts élévateurs et crics",
+            "Compresseurs et air comprimé",
+            "Diagnostic électronique automobile",
+            "Démonte-pneus et équilibreuses",
+            "Outillage et équipements d’atelier"
+          ]
+        },
+        {
+          "code": "automotive__CAT_03",
+          "name": "Pièces & pneumatiques",
+          "subcategories": [
+            "Pneus et chambres à air",
+            "Pièces moteur et transmission",
+            "Freinage, suspension et direction",
+            "Batteries et équipements électriques",
+            "Filtres, lubrifiants et consommables"
+          ]
+        },
+        {
+          "code": "automotive__CAT_04",
+          "name": "Mobilité électrique",
+          "subcategories": [
+            "Véhicules électriques et utilitaires",
+            "Motos et scooters électriques",
+            "Bornes et stations de recharge",
+            "Batteries et chargeurs",
+            "Composants et pièces de mobilité électrique"
+          ]
+        },
+        {
+          "code": "automotive__CAT_05",
+          "name": "Transport & flotte",
+          "subcategories": [
+            "Gestion et suivi de flotte",
+            "Remorques et semi-remorques",
+            "Équipements de carrosserie",
+            "Solutions de géolocalisation",
+            "Équipements de sécurité et arrimage"
+          ]
+        }
+      ]
+    },
+    {
+      "code": "mining",
+      "label": "Mines, carrières & extraction",
+      "categories": [
+        {
+          "code": "mining__CAT_01",
+          "name": "Machines d'extraction",
+          "subcategories": [
+            "Pelles et chargeuses minières",
+            "Foreuses et équipements de forage",
+            "Machines de soutènement",
+            "Convoyeurs et systèmes d’extraction",
+            "Pièces et consommables miniers"
+          ]
+        },
+        {
+          "code": "mining__CAT_02",
+          "name": "Concassage & traitement",
+          "subcategories": [
+            "Concasseurs à mâchoires et à cône",
+            "Cribles et tamis vibrants",
+            "Broyeurs et moulins industriels",
+            "Lavage et séparation des matériaux",
+            "Convoyeurs et centrales de traitement"
+          ]
+        },
+        {
+          "code": "mining__CAT_03",
+          "name": "Laboratoire minier",
+          "subcategories": [
+            "Équipements d’échantillonnage",
+            "Concasseurs et broyeurs de laboratoire",
+            "Analyse et préparation minéralogique",
+            "Balances et instruments de mesure",
+            "Consommables et sécurité laboratoire"
+          ]
+        },
+        {
+          "code": "mining__CAT_04",
+          "name": "Sécurité minière",
+          "subcategories": [
+            "Détection de gaz et poussières",
+            "Ventilation et désenfumage",
+            "Équipements de protection minière",
+            "Communication et signalisation souterraine",
+            "Sauvetage et premiers secours"
+          ]
+        }
+      ]
+    },
+    {
+      "code": "retail",
+      "label": "Commerce, distribution & magasins",
+      "categories": [
+        {
+          "code": "retail__CAT_01",
+          "name": "Agencement de magasin",
+          "subcategories": [
+            "Comptoirs et vitrines commerciales",
+            "Présentoirs et gondoles",
+            "Mobilier de caisse et accueil",
+            "Signalétique et PLV",
+            "Éclairage et aménagement commercial"
+          ]
+        },
+        {
+          "code": "retail__CAT_02",
+          "name": "Rayonnage & stockage",
+          "subcategories": [
+            "Rayonnages légers et mi-lourds",
+            "Rayonnages à palettes",
+            "Étagères et armoires de stockage",
+            "Bacs, caisses et conteneurs",
+            "Mezzanines et plateformes"
+          ]
+        },
+        {
+          "code": "retail__CAT_03",
+          "name": "Caisses & POS",
+          "subcategories": [
+            "Terminaux de point de vente",
+            "Caisses enregistreuses",
+            "Scanners et lecteurs de codes-barres",
+            "Imprimantes tickets et étiquettes",
+            "Tiroirs-caisses et périphériques"
+          ]
+        },
+        {
+          "code": "retail__CAT_04",
+          "name": "Pesage & emballage",
+          "subcategories": [
+            "Balances commerciales et industrielles",
+            "Ponts-bascules et pesage camion",
+            "Ensacheuses et doseuses",
+            "Soudeuses et filmeuses",
+            "Étiqueteuses et consommables"
+          ]
+        }
+      ]
+    },
+    {
+      "code": "education",
+      "label": "Éducation, enseignement & recherche",
+      "categories": [
+        {
+          "code": "education__CAT_01",
+          "name": "Mobilier scolaire",
+          "subcategories": [
+            "Tables et chaises scolaires",
+            "Bureaux et sièges enseignants",
+            "Tableaux et panneaux pédagogiques",
+            "Armoires et rangements scolaires",
+            "Mobilier de laboratoire et atelier"
+          ]
+        },
+        {
+          "code": "education__CAT_02",
+          "name": "Laboratoires scientifiques",
+          "subcategories": [
+            "Paillasses et mobilier de laboratoire",
+            "Microscopes et optique scientifique",
+            "Instruments de mesure et analyse",
+            "Équipements de sécurité laboratoire",
+            "Verrerie et consommables scientifiques"
+          ]
+        },
+        {
+          "code": "education__CAT_03",
+          "name": "Bibliothèques & documentation",
+          "subcategories": [
+            "Rayonnages et étagères bibliothèques",
+            "Mobilier de lecture et consultation",
+            "Systèmes de classement et archivage",
+            "Équipements de prêt et gestion documentaire",
+            "Présentoirs et bacs à documents"
+          ]
+        },
+        {
+          "code": "education__CAT_04",
+          "name": "Matériel pédagogique",
+          "subcategories": [
+            "Matériel didactique et démonstration",
+            "Équipements STEM et robotique éducative",
+            "Matériel audiovisuel pédagogique",
+            "Kits scientifiques et expérimentaux",
+            "Équipements sportifs scolaires"
+          ]
+        }
+      ]
+    },
+    {
+      "code": "textile_fashion",
+      "label": "Textile, mode & habillement",
+      "categories": [
+        {
+          "code": "textile_fashion__CAT_01",
+          "name": "Machines textiles & confection",
+          "subcategories": [
+            "Machines à coudre industrielles",
+            "Surjeteuses et recouvreuses",
+            "Machines de coupe et matelassage",
+            "Broderie et impression textile",
+            "Repassage et finition textile"
+          ]
+        },
+        {
+          "code": "textile_fashion__CAT_02",
+          "name": "Tissus & matières textiles",
+          "subcategories": [
+            "Tissus coton et mélanges",
+            "Tissus synthétiques et techniques",
+            "Cuirs et similis",
+            "Fils, fibres et filaments",
+            "Mercerie et accessoires textiles"
+          ]
+        },
+        {
+          "code": "textile_fashion__CAT_03",
+          "name": "Vêtements & uniformes",
+          "subcategories": [
+            "Uniformes professionnels",
+            "Vêtements de travail et EPI textile",
+            "Tenues scolaires et institutionnelles",
+            "Vêtements promotionnels",
+            "Textiles personnalisés"
+          ]
+        },
+        {
+          "code": "textile_fashion__CAT_04",
+          "name": "Chaussures & accessoires",
+          "subcategories": [
+            "Chaussures de sécurité",
+            "Chaussures professionnelles et uniformes",
+            "Chaussures de ville et loisirs",
+            "Sacs, ceintures et accessoires",
+            "Semelles et composants"
+          ]
+        }
+      ]
+    },
+    {
+      "code": "beauty_wellness",
+      "label": "Beauté, cosmétique & bien-être",
+      "categories": [
+        {
+          "code": "beauty_wellness__CAT_01",
+          "name": "Équipements salon & esthétique",
+          "subcategories": [
+            "Fauteuils et postes de coiffure",
+            "Bacs de lavage et mobilier salon",
+            "Appareils esthétiques et soins",
+            "Stérilisation et hygiène salon",
+            "Outils et accessoires professionnels"
+          ]
+        },
+        {
+          "code": "beauty_wellness__CAT_02",
+          "name": "Spa & bien-être",
+          "subcategories": [
+            "Tables de massage et relaxation",
+            "Équipements sauna et hammam",
+            "Bains, douches et hydrothérapie",
+            "Appareils de soins corporels",
+            "Linge et accessoires spa"
+          ]
+        },
+        {
+          "code": "beauty_wellness__CAT_03",
+          "name": "Cosmétiques & soins",
+          "subcategories": [
+            "Soins visage et corps",
+            "Produits capillaires",
+            "Hygiène et soins personnels",
+            "Conditionnement cosmétique",
+            "Accessoires et consommables beauté"
+          ]
+        },
+        {
+          "code": "beauty_wellness__CAT_04",
+          "name": "Mobilier professionnel",
+          "subcategories": [
+            "Bureaux et postes de travail",
+            "Fauteuils et sièges professionnels",
+            "Tables de réunion et accueil",
+            "Armoires et classeurs",
+            "Mobilier d’attente et réception"
+          ]
+        }
+      ]
+    },
+    {
+      "code": "sports_events",
+      "label": "Sport, loisirs & événementiel",
+      "categories": [
+        {
+          "code": "sports_events__CAT_01",
+          "name": "Fitness & musculation",
+          "subcategories": [
+            "Tapis de course et vélos",
+            "Machines de musculation guidées",
+            "Poids libres et haltères",
+            "Racks, cages et bancs",
+            "Revêtements et accessoires fitness"
+          ]
+        },
+        {
+          "code": "sports_events__CAT_02",
+          "name": "Équipements sportifs",
+          "subcategories": [
+            "Équipements de sports collectifs",
+            "Matériel d’athlétisme",
+            "Équipements de sports de combat",
+            "Matériel de gymnastique",
+            "Équipements de terrains et vestiaires"
+          ]
+        },
+        {
+          "code": "sports_events__CAT_03",
+          "name": "Tentes & chapiteaux",
+          "subcategories": [
+            "Tentes pliantes et barnums",
+            "Chapiteaux événementiels",
+            "Structures et armatures",
+            "Planchers et accessoires",
+            "Bâches et protections"
+          ]
+        },
+        {
+          "code": "sports_events__CAT_04",
+          "name": "Sonorisation & éclairage",
+          "subcategories": [
+            "Enceintes et systèmes audio",
+            "Tables de mixage et microphones",
+            "Éclairage scénique LED",
+            "Projecteurs et contrôleurs DMX",
+            "Câblage et accessoires techniques"
+          ]
+        },
+        {
+          "code": "sports_events__CAT_05",
+          "name": "Scène & réception",
+          "subcategories": [
+            "Podiums et scènes modulaires",
+            "Estrades et praticables",
+            "Chaises et tables événementielles",
+            "Barrières et délimitations",
+            "Décoration et mobilier de réception"
+          ]
+        }
+      ]
+    },
+    {
+      "code": "industry",
+      "label": "Industrie & fabrication",
+      "categories": [
+        {
+          "code": "industry__CAT_01",
+          "name": "Machines industrielles",
+          "subcategories": [
+            "Machines-outils et usinage",
+            "Machines de production et assemblage",
+            "Compresseurs et pompes industrielles",
+            "Chaudières et équipements thermiques",
+            "Machines de conditionnement industriel"
+          ]
+        },
+        {
+          "code": "industry__CAT_02",
+          "name": "Automatisation & robotique",
+          "subcategories": [
+            "Automates programmables et PLC",
+            "Robots industriels et cobots",
+            "Capteurs et instrumentation",
+            "Variateurs, moteurs et servocommandes",
+            "Systèmes de supervision et contrôle"
+          ]
+        },
+        {
+          "code": "industry__CAT_03",
+          "name": "Outillage & maintenance",
+          "subcategories": [
+            "Outillage électroportatif",
+            "Outillage manuel et métrologie",
+            "Équipements de soudage",
+            "Maintenance et lubrification",
+            "Équipements de levage et manutention"
+          ]
+        },
+        {
+          "code": "industry__CAT_04",
+          "name": "Pièces de rechange",
+          "subcategories": [
+            "Pièces mécaniques et transmission",
+            "Roulements, joints et étanchéité",
+            "Moteurs, pompes et composants",
+            "Pièces électriques et électroniques",
+            "Filtres et consommables industriels"
+          ]
+        },
+        {
+          "code": "industry__CAT_05",
+          "name": "Emballage & conditionnement",
+          "subcategories": [
+            "Lignes de remplissage et dosage",
+            "Machines de mise en carton",
+            "Étiquetage et codage industriel",
+            "Palettisation et filmage",
+            "Emballages et consommables industriels"
+          ]
+        }
+      ]
+    },
+    {
+      "code": "telecom_it",
+      "label": "Télécommunications & numérique",
+      "categories": [
+        {
+          "code": "telecom_it__CAT_01",
+          "name": "Infrastructures réseau",
+          "subcategories": [
+            "Routeurs et commutateurs",
+            "Câblage cuivre et fibre optique",
+            "Baies, racks et accessoires",
+            "Wi-Fi professionnel et antennes",
+            "Alimentation et onduleurs réseau"
+          ]
+        },
+        {
+          "code": "telecom_it__CAT_02",
+          "name": "Informatique professionnelle",
+          "subcategories": [
+            "Ordinateurs fixes et portables",
+            "Serveurs et stockage",
+            "Écrans et périphériques",
+            "Imprimantes et scanners",
+            "Onduleurs et accessoires IT"
+          ]
+        },
+        {
+          "code": "telecom_it__CAT_03",
+          "name": "Télécommunications",
+          "subcategories": [
+            "Équipements radio et transmission",
+            "Téléphonie IP et systèmes PBX",
+            "Antennes et équipements RF",
+            "Équipements fibre et optiques",
+            "Terminaux et accessoires télécom"
+          ]
+        },
+        {
+          "code": "telecom_it__CAT_04",
+          "name": "Logiciels & licences",
+          "subcategories": [
+            "Logiciels de gestion et ERP",
+            "Solutions CRM et relation client",
+            "Licences bureautiques et productivité",
+            "Logiciels métiers et industriels",
+            "Hébergement et services cloud"
+          ]
+        },
+        {
+          "code": "telecom_it__CAT_05",
+          "name": "Cybersécurité",
+          "subcategories": [
+            "Pare-feu et sécurité réseau",
+            "Protection des terminaux",
+            "Gestion des identités et accès",
+            "Sauvegarde et reprise après incident",
+            "Audit, supervision et conformité"
+          ]
+        }
+      ]
+    },
+    {
+      "code": "finance_professional",
+      "label": "Finance & services professionnels",
+      "categories": [
+        {
+          "code": "finance_professional__CAT_01",
+          "name": "Finance & fintech",
+          "subcategories": [
+            "Solutions de paiement et encaissement",
+            "Terminaux et intégration financière",
+            "Outils de gestion de trésorerie",
+            "Plateformes de crédit et financement partenaire",
+            "KYC, KYB et conformité financière"
+          ]
+        },
+        {
+          "code": "finance_professional__CAT_02",
+          "name": "Assurance",
+          "subcategories": [
+            "Assurance entreprise et multirisque",
+            "Assurance transport et marchandises",
+            "Assurance santé et prévoyance",
+            "Gestion de contrats et sinistres",
+            "Courtage et comparaison d’offres"
+          ]
+        },
+        {
+          "code": "finance_professional__CAT_03",
+          "name": "Comptabilité & audit",
+          "subcategories": [
+            "Logiciels comptables et financiers",
+            "Facturation et gestion fiscale",
+            "Consolidation et reporting",
+            "Audit et contrôle interne",
+            "Gestion de paie et déclarations"
+          ]
+        },
+        {
+          "code": "finance_professional__CAT_04",
+          "name": "Conseil & juridique",
+          "subcategories": [
+            "Conseil stratégique et organisationnel",
+            "Conseil juridique et contractuel",
+            "Conformité et réglementation",
+            "Propriété intellectuelle et marques",
+            "Médiation et gestion des litiges"
+          ]
+        }
+      ]
+    },
+    {
+      "code": "water_sanitation",
+      "label": "Eau, hygiène & assainissement",
+      "categories": [
+        {
+          "code": "water_sanitation__CAT_01",
+          "name": "Forages & pompes",
+          "subcategories": [
+            "Foreuses et équipements de forage",
+            "Pompes immergées et de surface",
+            "Tubes, crépines et accessoires de forage",
+            "Têtes de forage et équipements de puits",
+            "Essais, mesure et maintenance"
+          ]
+        },
+        {
+          "code": "water_sanitation__CAT_02",
+          "name": "Filtration & traitement",
+          "subcategories": [
+            "Filtres à sable et multimédia",
+            "Osmose inverse et membranes",
+            "Dosage et désinfection",
+            "Adoucisseurs et déminéralisation",
+            "Analyseurs et contrôle de qualité de l’eau"
+          ]
+        },
+        {
+          "code": "water_sanitation__CAT_03",
+          "name": "Hygiène & nettoyage",
+          "subcategories": [
+            "Équipements de nettoyage professionnel",
+            "Savons, détergents et désinfectants",
+            "Distributeurs et consommables sanitaires",
+            "Équipements de protection et hygiène",
+            "Collecte et gestion des déchets sanitaires"
+          ]
+        },
+        {
+          "code": "water_sanitation__CAT_04",
+          "name": "Assainissement",
+          "subcategories": [
+            "Fosses et systèmes septiques",
+            "Stations de traitement des eaux usées",
+            "Canalisations et regards",
+            "Pompes de relevage et drainage",
+            "Équipements de vidange et entretien"
+          ]
+        }
+      ]
+    },
+    {
+      "code": "logistics",
+      "label": "Logistique & chaîne d'approvisionnement",
+      "categories": [
+        {
+          "code": "logistics__CAT_01",
+          "name": "Transport routier",
+          "subcategories": [
+            "Camions et tracteurs routiers",
+            "Remorques et semi-remorques",
+            "Transport spécialisé et frigorifique",
+            "Équipements d’arrimage et sécurité",
+            "Services de transport et affrètement"
+          ]
+        },
+        {
+          "code": "logistics__CAT_02",
+          "name": "Entreposage & stockage",
+          "subcategories": [
+            "Entrepôts et bâtiments modulaires",
+            "Rayonnages et racks",
+            "Palettes, bacs et conteneurs",
+            "Contrôle température et chambres froides",
+            "Gestion et sécurité des stocks"
+          ]
+        },
+        {
+          "code": "logistics__CAT_03",
+          "name": "Manutention",
+          "subcategories": [
+            "Chariots élévateurs",
+            "Transpalettes et gerbeurs",
+            "Convoyeurs et systèmes de transfert",
+            "Palans, grues et appareils de levage",
+            "Accessoires de manutention"
+          ]
+        },
+        {
+          "code": "logistics__CAT_04",
+          "name": "Transit & douane",
+          "subcategories": [
+            "Déclaration et représentation en douane",
+            "Dédouanement import et export",
+            "Groupage et consolidation de fret",
+            "Inspection et conformité documentaire",
+            "Conseil tarifaire et classement SH"
+          ]
+        },
+        {
+          "code": "logistics__CAT_05",
+          "name": "Livraison dernier kilomètre",
+          "subcategories": [
+            "Véhicules de livraison et motos",
+            "Solutions de dispatch et tournée",
+            "Suivi colis et preuve de livraison",
+            "Consignes et points relais",
+            "Équipements livreurs et emballage"
+          ]
+        }
+      ]
+    },
+    {
+      "code": "creative_media",
+      "label": "Médias, création & communication",
+      "categories": [
+        {
+          "code": "creative_media__CAT_01",
+          "name": "Audiovisuel professionnel",
+          "subcategories": [
+            "Caméras et équipements vidéo",
+            "Écrans, moniteurs et affichage",
+            "Régie et production audiovisuelle",
+            "Projecteurs et systèmes de projection",
+            "Transmission et streaming professionnel"
+          ]
+        },
+        {
+          "code": "creative_media__CAT_02",
+          "name": "Photographie & studio",
+          "subcategories": [
+            "Appareils photo et objectifs",
+            "Éclairage et flash studio",
+            "Fonds, supports et accessoires",
+            "Trépieds et stabilisation",
+            "Impression et traitement photo"
+          ]
+        },
+        {
+          "code": "creative_media__CAT_03",
+          "name": "Impression & signalétique",
+          "subcategories": [
+            "Imprimantes grand format",
+            "Impression numérique et offset",
+            "Découpe, gravure et finition",
+            "Enseignes et signalétique",
+            "Supports, encres et consommables"
+          ]
+        },
+        {
+          "code": "creative_media__CAT_04",
+          "name": "Communication & publicité",
+          "subcategories": [
+            "Supports publicitaires et PLV",
+            "Bannières et affichage extérieur",
+            "Objets promotionnels",
+            "Production de contenu et campagnes",
+            "Outils de gestion publicitaire"
+          ]
+        }
+      ]
+    },
+    {
+      "code": "consumer_goods",
+      "label": "Électroménager, maison & biens de consommation",
+      "categories": [
+        {
+          "code": "consumer_goods__CAT_01",
+          "name": "Réfrigérateurs & congélateurs",
+          "subcategories": [
+            "Réfrigérateurs domestiques",
+            "Réfrigérateurs combinés",
+            "Congélateurs coffre",
+            "Congélateurs verticaux",
+            "Réfrigérateurs vitrines",
+            "Accessoires de réfrigération"
+          ]
+        },
+        {
+          "code": "consumer_goods__CAT_02",
+          "name": "Ventilation & climatisation",
+          "subcategories": [
+            "Climatiseurs split",
+            "Climatiseurs mobiles",
+            "Ventilateurs sur pied",
+            "Ventilateurs muraux",
+            "Ventilateurs de plafond",
+            "Régulation et accessoires de climatisation"
+          ]
+        },
+        {
+          "code": "consumer_goods__CAT_03",
+          "name": "Télévision & audiovisuel grand public",
+          "subcategories": [
+            "Téléviseurs Smart TV",
+            "Téléviseurs LED et 4K",
+            "Supports TV et fixations",
+            "Décodeurs et accessoires TV",
+            "Projecteurs domestiques",
+            "Barres de son et accessoires audio"
+          ]
+        },
+        {
+          "code": "consumer_goods__CAT_04",
+          "name": "Électroménagers de cuisine",
+          "subcategories": [
+            "Mixeurs et blenders",
+            "Batteurs et robots de cuisine",
+            "Cuiseurs à riz et multicuiseurs",
+            "Réchauds et cuisinières",
+            "Ustensiles et petits appareils",
+            "Hachoirs et appareils de préparation"
+          ]
+        },
+        {
+          "code": "consumer_goods__CAT_05",
+          "name": "Lavage & entretien du linge",
+          "subcategories": [
+            "Machines à laver automatiques",
+            "Machines à laver semi-automatiques",
+            "Tables à repasser",
+            "Étendoirs et séchoirs",
+            "Fers à repasser et défroisseurs",
+            "Accessoires de lavage et repassage"
+          ]
+        },
+        {
+          "code": "consumer_goods__CAT_06",
+          "name": "Mobilier domestique & rangement",
+          "subcategories": [
+            "Tables de bureau et postes de travail",
+            "Tables basses et meubles de salon",
+            "Tables à manger",
+            "Portemanteaux et penderies",
+            "Étagères et rangements chaussures",
+            "Buffets, armoires et meubles de rangement"
+          ]
+        },
+        {
+          "code": "consumer_goods__CAT_07",
+          "name": "Bébé & puériculture",
+          "subcategories": [
+            "Lits et berceaux bébé",
+            "Sièges auto et accessoires de transport",
+            "Balancelles et transats",
+            "Tapis d’éveil et jouets",
+            "Textiles et accessoires bébé",
+            "Sécurité et puériculture"
+          ]
+        },
+        {
+          "code": "consumer_goods__CAT_08",
+          "name": "Mode & accessoires grand public",
+          "subcategories": [
+            "Vêtements homme",
+            "Vêtements femme",
+            "Vêtements enfant",
+            "Chaussures et sandales",
+            "Montres et bijoux",
+            "Sacs et accessoires de mode"
+          ]
+        },
+        {
+          "code": "consumer_goods__CAT_09",
+          "name": "Fitness & loisirs domestiques",
+          "subcategories": [
+            "Accessoires fitness",
+            "Équipements de musculation",
+            "Miroirs et accessoires d’entraînement",
+            "Vélos et cardio-training",
+            "Loisirs et activités extérieures",
+            "Accessoires de sport"
+          ]
+        },
+        {
+          "code": "consumer_goods__CAT_10",
+          "name": "Électronique & accessoires grand public",
+          "subcategories": [
+            "Régulateurs de tension",
+            "Stabilisateurs et onduleurs compacts",
+            "Routeurs et répéteurs Wi-Fi",
+            "Casques et accessoires audio",
+            "Multiprises et rallonges",
+            "Accessoires TV et décodeurs"
+          ]
+        }
+      ]
+    }
+  ]
+}

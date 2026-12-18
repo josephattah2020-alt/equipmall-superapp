@@ -1,0 +1,215 @@
+/* EQUIPMALL V7.2 — Enterprise Admin Design System */
+.eqm-adm-shell {
+  min-height: 100vh;
+  background: #f1f5f9;
+  color: #0f172a;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  display: flex;
+  flex-direction: column;
+}
+
+.eqm-adm-topbar {
+  background: #0b1120;
+  color: #f8fafc;
+  height: 58px;
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  position: sticky;
+  top: 0;
+  z-index: 900;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+}
+
+.eqm-adm-body {
+  display: flex;
+  flex: 1;
+  min-height: calc(100vh - 58px);
+}
+
+.eqm-adm-sidebar {
+  width: 276px;
+  background: linear-gradient(180deg, #0b1120 0%, #111827 100%);
+  color: #e2e8f0;
+  padding: 16px 14px;
+  overflow-y: auto;
+  flex-shrink: 0;
+  border-right: 1px solid rgba(148, 163, 184, 0.14);
+}
+
+.eqm-adm-main {
+  flex: 1;
+  min-width: 0;
+  padding: 18px;
+  max-width: 1180px;
+  margin: 0 auto;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.eqm-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 18px;
+  margin-bottom: 16px;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.eqm-card-hero {
+  background: linear-gradient(135deg, #0f172a 0%, #312e81 55%, #4f46e5 100%);
+  color: #ffffff;
+  border: none;
+  border-radius: 18px;
+  padding: 20px;
+  margin-bottom: 16px;
+  box-shadow: 0 10px 30px rgba(49, 46, 129, 0.2);
+}
+
+.eqm-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.eqm-kpi {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 14px;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.eqm-kpi.clickable {
+  cursor: pointer;
+}
+
+.eqm-kpi.clickable:hover {
+  border-color: #4f46e5;
+  transform: translateY(-1px);
+}
+
+.eqm-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.eqm-badge-emerald { background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; }
+.eqm-badge-indigo  { background: #eef2ff; color: #4338ca; border: 1px solid #c7d2fe; }
+.eqm-badge-amber   { background: #fffbeb; color: #b45309; border: 1px solid #fde68a; }
+.eqm-badge-rose    { background: #fff1f2; color: #be123c; border: 1px solid #fecdd3; }
+.eqm-badge-slate   { background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; }
+
+.eqm-inp {
+  width: 100%;
+  padding: 9px 11px;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  font-size: 13px;
+  color: #0f172a;
+  background: #ffffff;
+  box-sizing: border-box;
+  outline: none;
+}
+
+.eqm-inp:focus {
+  border-color: #4f46e5;
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
+}
+
+.eqm-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 13px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #1e293b;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.eqm-btn:hover { background: #f8fafc; border-color: #94a3b8; }
+
+.eqm-btn-primary {
+  background: #4f46e5;
+  color: #ffffff;
+  border-color: #4f46e5;
+}
+
+.eqm-btn-primary:hover { background: #4338ca; border-color: #4338ca; }
+
+.eqm-btn-danger {
+  background: #fff1f2;
+  color: #be123c;
+  border-color: #fecdd3;
+}
+
+.eqm-btn-danger:hover { background: #ffe4e6; }
+
+.eqm-thumb {
+  position: relative;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  cursor: zoom-in;
+  flex-shrink: 0;
+}
+
+.eqm-thumb:hover::after {
+  content: "🔍";
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+}
+
+.eqm-menu-btn {
+  display: none;
+}
+
+@media (max-width: 920px) {
+  .eqm-menu-btn {
+    display: inline-flex;
+  }
+  .eqm-adm-sidebar-desktop {
+    display: none;
+  }
+  .eqm-adm-main {
+    padding: 12px;
+  }
+}
+
+.eqm-drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(11, 17, 32, 0.65);
+  z-index: 9990;
+  display: flex;
+}
+
+.eqm-lightbox-bg {
+  position: fixed;
+  inset: 0;
+  background: rgba(2, 6, 23, 0.92);
+  z-index: 12000;
+  display: flex;
+  flex-direction: column;
+}

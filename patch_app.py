@@ -1,0 +1,8 @@
+t=open('src/App.jsx').read()
+if 'EcosystemHub' not in t:
+  t=t.replace("import Footer from './components/Footer.jsx';","import Footer from './components/Footer.jsx';\nimport { AdsRail, ChatPanel, WalletPanel, PlansPanel } from './components/EcosystemHub.jsx';\nimport { fmtCur } from './utils/logistics.js';")
+t=t.replace("<div className=\"hero\">","<AdsRail onOpenAds={()=>go('acc')}/>\n        <div className=\"hscroll\">{list.slice(0,8).map(p=><div key={'h'+p.id} className=\"pcard\" style={{width:155}} onClick={()=>openP(p)}><div className=\"pimg\"><img src={prodImg(p)} alt={p.name}/></div><div className=\"pinfo\"><div style={{fontSize:11,fontWeight:600}}>{p.name.slice(0,26)}</div><div className=\"pprice\">{Number(p.price)>0?fmtCur(p.currency==='USD'?+p.price:+p.price/600,market.cur):'Sur devis'}</div></div></div>)}</div>\n        <div className=\"hero\">",1)
+t=t.replace("{Number(p.price)>0?(p.priceLabel||`${Number(p.price).toLocaleString('fr-FR')} ${p.currency||'XOF'}`):'Sur devis B2B'}","{Number(p.price)>0?fmtCur(p.currency==='USD'?+p.price:+p.price/600,market.cur):'Sur devis B2B'}")
+t=t.replace("{nav==='msg'&&<div><h3>Messages & Devis</h3>{msgs.map(m=><div key={m.id} className=\"m-box\"><b>{m.from}</b><p>{m.txt}</p></div>)}</div>}","{nav==='msg'&&<ChatPanel msgs={msgs} onSend={s=>setMsgs(m=>[...m,{id:Date.now(),from:'Vous',txt:s,me:true},{id:Date.now()+1,from:'Fournisseur Vérifié',txt:'Reçu ! Nous préparons votre offre proforma & Escrow.'}])}/>}")
+t=t.replace("{nav==='acc'&&<div className=\"m-box\"><h3>Mon Compte</h3><p>{market.flag} {market.name} · {lang.toUpperCase()}</p></div>}","{nav==='acc'&&<div><WalletPanel cur={market.cur}/><PlansPanel cur={market.cur}/></div>}")
+open('src/App.jsx','w').write(t); print('APP PATCHED OK')

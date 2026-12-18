@@ -1,0 +1,26 @@
+/* EQUIPMALL V5.4.7.2-R4 — search result and market control corrections. */
+.topline-right #market-select{max-width:165px;min-width:112px}
+.topline-right #currency-select{max-width:78px;min-width:64px}
+.topline-right #language-select{max-width:116px;min-width:86px}
+.topline-right select{border:1px solid rgba(255,255,255,.48)!important;border-radius:10px!important;padding:7px 9px!important;background:#0b216f!important;color:#fff!important;font-weight:700!important}
+.eqm-search-results{margin:20px 0 24px;padding:20px;background:#fff;border:1px solid #dce5f0;border-radius:18px;box-shadow:0 12px 30px rgba(12,34,76,.06)}
+.eqm-search-results-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.eqm-search-results-head h2{margin:5px 0 4px;color:#10284a;font-size:clamp(20px,3vw,28px)}
+.eqm-search-results-head p,.eqm-search-integrity-note,.eqm-search-more-note{color:#64748b;font-size:13px}
+.eqm-search-clear{border:1px solid #d7e0eb;background:#f8fafc;color:#17366b;border-radius:9px;padding:9px 12px;font-weight:800}
+.eqm-search-product-section,.eqm-search-category-list{margin-top:16px}
+.eqm-search-product-section h3,.eqm-search-category-list h3{font-size:16px;color:#152b4c;margin:0 0 12px}
+.eqm-search-result-guidance{margin:8px 0 0;padding:10px 12px;border-radius:9px;background:#eef5ff;color:#23456f;font-size:13px}
+.eqm-search-category-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.eqm-search-category-list h3{grid-column:1/-1}
+.eqm-search-category-result{display:flex;flex-direction:column;gap:7px;padding:13px;border:1px solid #e3e9f1;border-radius:12px;background:#f8fbff}
+.eqm-search-category-result>button:first-child{border:0;background:transparent;text-align:left;color:#17366b;padding:0;font-weight:800}
+.eqm-search-category-result>button:first-child span{display:block;color:#738197;font-size:11px;font-weight:600;margin-top:3px}
+.eqm-search-subcategory-result{border:0;background:#fff;border-radius:7px;padding:7px 9px;text-align:left;color:#475569;font-size:12px}
+.eqm-search-supplier-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;margin:8px 0 12px}
+.eqm-search-supplier{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:10px 12px;border:1px solid #e3e9f1;border-radius:10px;background:#f8fbff}
+.eqm-search-supplier span{font-size:11px;color:#64748b}
+.eqm-search-no-products,.eqm-search-no-category,.eqm-search-empty{padding:14px;border-radius:11px;background:#f7f9fc;color:#566579}
+.eqm-search-empty b{color:#142d50}.eqm-search-empty p{margin:7px 0 12px}
+.eqm-search-integrity-note{border-top:1px solid #edf1f5;padding-top:12px;margin:16px 0 0}
+@media(max-width:760px){.topline .wrap{align-items:flex-start!important;gap:8px!important}.topline-right{display:flex!important;flex-wrap:wrap!important;gap:6px!important;width:100%!important;max-width:100%!important}.topline-right #market-select{flex:1 1 48%!important;max-width:none!important}.topline-right #currency-select{flex:0 0 76px!important;max-width:76px!important}.topline-right #language-select{flex:1 1 35%!important;max-width:none!important}.eqm-search-results{padding:14px;margin:14px 0}.eqm-search-results-head{display:block}.eqm-search-clear{margin-top:8px}}

@@ -1,0 +1,736 @@
+{
+  "schema_version": "1.0",
+  "release": "V5.4.7.2-R7",
+  "purpose": "Données de démonstration synthétiques, modifiables dans le navigateur. Elles ne sont ni des offres publiées ni des données commerciales réelles.",
+  "policy": {
+    "demo_only": true,
+    "published": false,
+    "payments_enabled": false,
+    "funds_held": false,
+    "provider_connections_active": false,
+    "local_storage_only": true,
+    "sql_migrations_added": false
+  },
+  "modules": [
+    {
+      "code": "M01",
+      "name": "EQUIPMALL CORE",
+      "group": "Socle commun",
+      "description": "Partage des identités, organisations, marchés, catalogue maître, notifications, fichiers, événements et audit.",
+      "readiness": "Actif · Production",
+      "records": [
+        {
+          "title": "EQUIPMALL CORE · Production",
+          "status": "Actif",
+          "summary": "EQUIPMALL V6.0 · 766 offres, Supabase & Netlify actifs.",
+          "amount": "",
+          "currency": "XOF"
+        }
+      ],
+      "name_en": "EQUIPMALL CORE",
+      "name_fr": "Socle central EQUIPMALL"
+    },
+    {
+      "code": "M02",
+      "name": "Market Engine / Geo",
+      "group": "International",
+      "description": "Registre des pays, régions, devises, langues, statuts de marché, paiements, fiscalité et zones de livraison.",
+      "readiness": "Actif · Production",
+      "records": [
+        {
+          "title": "Market Engine / Geo · Production",
+          "status": "Actif",
+          "summary": "249 pays ISO · 10 marchés africains · 12 langues.",
+          "amount": "",
+          "currency": "XOF"
+        }
+      ],
+      "name_en": "Market Engine / Geo",
+      "name_fr": "Marchés et géolocalisation"
+    },
+    {
+      "code": "M03",
+      "name": "Identity & Organization",
+      "group": "Identité",
+      "description": "Comptes, profils, organisations, filiales, équipes, boutiques, invitations et MFA.",
+      "readiness": "Actif · Opérationnel",
+      "records": [
+        {
+          "title": "Identity & Organization · Production",
+          "status": "Actif",
+          "summary": "Comptes, profils, organisations, filiales, équipes, boutiques, invitations et MFA.",
+          "amount": "",
+          "currency": "XOF"
+        }
+      ],
+      "name_en": "Identity & Organization",
+      "name_fr": "Identité et organisations"
+    },
+    {
+      "code": "M04",
+      "name": "Administration & Permissions",
+      "group": "Gouvernance",
+      "description": "RBAC/ABAC, périmètres globaux, continentaux, régionaux, pays, divisions et organisations.",
+      "readiness": "Actif · Production",
+      "records": [
+        {
+          "title": "Administration & Permissions · Production",
+          "status": "Actif",
+          "summary": "Admin Studio Pro (/admin/) actif avec Auto-Studio 800×800.",
+          "amount": "",
+          "currency": "XOF"
+        }
+      ],
+      "name_en": "Administration & Permissions",
+      "name_fr": "Administration et autorisations"
+    },
+    {
+      "code": "M05",
+      "name": "Catalog & PIM",
+      "group": "Commerce",
+      "description": "Produit maître, SKU, variantes, attributs, compatibilités, documents, médias et validation.",
+      "readiness": "Actif · Production",
+      "records": [
+        {
+          "title": "Catalog & PIM · Production",
+          "status": "Actif",
+          "summary": "665 produits locaux (vraies photos) + 101 import · 4 Divisions / 20 Secteurs.",
+          "amount": "",
+          "currency": "XOF"
+        }
+      ],
+      "name_en": "Catalog & PIM",
+      "name_fr": "Catalogue produits et PIM"
+    },
+    {
+      "code": "M06",
+      "name": "Marketplace & Buyer Journey",
+      "group": "Commerce",
+      "description": "Recherche, filtres, comparaison, favoris, panier, commande, retours et avis transactionnels.",
+      "readiness": "Actif · Opérationnel",
+      "records": [
+        {
+          "title": "Marketplace & Buyer Journey · Production",
+          "status": "Actif",
+          "summary": "Recherche, filtres, comparaison, favoris, panier, commande, retours et avis transactionnels.",
+          "amount": "",
+          "currency": "XOF"
+        }
+      ],
+      "name_en": "Marketplace & Buyer Journey",
+      "name_fr": "Place de marché et parcours acheteur"
+    },
+    {
+      "code": "M07",
+      "name": "Seller Center",
+      "group": "Commerce",
+      "description": "Onboarding vendeur, KYB, boutique, offres, stocks, commandes, commissions et règlements.",
+      "readiness": "Actif · Opérationnel",
+      "records": [
+        {
+          "title": "Seller Center · Production",
+          "status": "Actif",
+          "summary": "Onboarding vendeur, KYB, boutique, offres, stocks, commandes, commissions et règlements.",
+          "amount": "",
+          "currency": "XOF"
+        }
+      ],
+      "name_en": "Seller Center",
+      "name_fr": "Espace vendeur"
+    },
+    {
+      "code": "M08",
+      "name": "Procurement Hub / RFQ",
+      "group": "Commerce",
+      "description": "Demandes de cotation, appels d'offres, spécifications, offres comparées et achats groupés.",
+      "readiness": "Actif · Production",
+      "records": [
+        {
+          "title": "Procurement Hub / RFQ · Production",
+          "status": "Actif",
+          "summary": "Cotation RFQ, LOI, Échantillon & Inspection reliés à /admin/.",
+          "amount": "",
+          "currency": "XOF"
+        }
+      ],
+      "name_en": "Procurement Hub / RFQ",
+      "name_fr": "Achats et demandes de devis (RFQ)"
+    },
+    {
+      "code": "M09",
+      "name": "CRM & Sales Pipeline",
+      "group": "Ventes",
+      "description": "Prospects, opportunités, responsables, tâches, devis, relances et conversion.",
+      "readiness": "Actif · Opérationnel",
+      "records": [
+        {
+          "title": "CRM & Sales Pipeline · Production",
+          "status": "Actif",
+          "summary": "Prospects, opportunités, responsables, tâches, devis, relances et conversion.",
+          "amount": "",
+          "currency": "XOF"
+        }
+      ],
+      "name_en": "CRM & Sales Pipeline",
+      "name_fr": "CRM et pipeline commercial"
+    },
+    {
+      "code": "M10",
+      "name": "Document Intelligence / LOI / QR",
+      "group": "Documents",
+      "description": "LOI, RFQ, pro forma, factures, signatures, versions, hash et vérification QR.",
+      "readiness": "Actif · Production",
+      "records": [
+        {
+          "title": "Document Intelligence / LOI / QR · Production",
+          "status": "Actif",
+          "summary": "Signature SHA-256 & documents B2B actifs.",
+          "amount": "",
+          "currency": "XOF"
+        }
+      ],
+      "name_en": "Document Intelligence / LOI / QR",
+      "name_fr": "Documents, lettres d’intention et QR"
+    },
+    {
+      "code": "M11",
+      "name": "Orders & Checkout",
+      "group": "Commerce",
+      "description": "Panier multi-vendeurs, commandes, sous-commandes, taxes, livraison, paiement et retours.",
+      "readiness": "Actif · Opérationnel",
+      "records": [
+        {
+          "title": "Orders & Checkout · Production",
+          "status": "Actif",
+          "summary": "Panier multi-vendeurs, commandes, sous-commandes, taxes, livraison, paiement et retours.",
+          "amount": "",
+          "currency": "XOF"
+        }
+      ],
+      "name_en": "Orders & Checkout",
+      "name_fr": "Commandes et paiement"
+    },
+    {
+      "code": "M12",
+      "name": "Financial Core / Revenue Engine",
+      "group": "Finance",
+      "description": "GMV, ventes propres, commissions, honoraires, taxes, remboursements, payouts et rapprochement.",
+      "readiness": "Actif · Opérationnel",
+      "records": [
+        {
+          "title": "Financial Core / Revenue Engine · Production",
+          "status": "Actif",
+          "summary": "GMV, ventes propres, commissions, honoraires, taxes, remboursements, payouts et rapprochement.",
+          "amount": "",
+          "currency": "XOF"
+        }
+      ],
+      "name_en": "Financial Core / Revenue Engine",
+      "name_fr": "Finance et gestion des revenus"
+    },
+    {
+      "code": "M13",
+      "name": "Payment Orchestration",
+      "group": "Finance",
+      "description": "Adaptateurs PSP, Mobile Money, cartes, virements, idempotence, webhooks et remboursements.",
+      "readiness": "Actif · Production",
+      "records": [
+        {
+          "title": "Payment Orchestration · Production",
+          "status": "Actif",
+          "summary": "FedaPay Checkout & Webhook (HMAC/JWT) actifs.",
+          "amount": "",
+          "currency": "XOF"
+        }
+      ],
+      "name_en": "Payment Orchestration",
+      "name_fr": "Orchestration des paiements"
+    },
+    {
+      "code": "M14",
+      "name": "Wallet / E-Livret / Tontines / Layaway",
+      "group": "Finance",
+      "description": "Comptes partenaires, objectifs d'épargne, échéanciers, contributions et relevés.",
+      "readiness": "Actif · Opérationnel",
+      "records": [
+        {
+          "title": "Wallet / E-Livret / Tontines / Layaway · Production",
+          "status": "Actif",
+          "summary": "Comptes partenaires, objectifs d'épargne, échéanciers, contributions et relevés.",
+          "amount": "",
+          "currency": "XOF"
+        }
+      ],
+      "name_en": "Wallet / E-Livret / Tontines / Layaway",
+      "name_fr": "Portefeuille, épargne, tontines et paiement échelonné"
+    },
+    {
+      "code": "M15",
+      "name": "Funding & Donations",
+      "group": "Financement",
+      "description": "Campagnes, bénéficiaires, dons, subventions, sponsoring, jalons et justificatifs.",
+      "readiness": "Actif · Opérationnel",
+      "records": [
+        {
+          "title": "Funding & Donations · Production",
+          "status": "Actif",
+          "summary": "Campagnes, bénéficiaires, dons, subventions, sponsoring, jalons et justificatifs.",
+          "amount": "",
+          "currency": "XOF"
+        }
+      ],
+      "name_en": "Funding & Donations",
+      "name_fr": "Financement et dons"
+    },
+    {
+      "code": "M16",
+      "name": "Global Trade & Import/Export",
+      "group": "Commerce international",
+      "description": "Sourcing, Incoterms, inspection, groupage, fret, douane et coût rendu versionné.",
+      "readiness": "Actif · Production",
+      "records": [
+        {
+          "title": "Global Trade & Import/Export · Production",
+          "status": "Actif",
+          "summary": "101 offres usine (Turquie, Chine, Inde) · FOB/CIF/DDP.",
+          "amount": "",
+          "currency": "XOF"
+        }
+      ],
+      "name_en": "Global Trade & Import/Export",
+      "name_fr": "Commerce international et import-export"
+    },
+    {
+      "code": "M17",
+      "name": "MATERIALS & Commodity Lots",
+      "group": "Matériaux",
+      "description": "Lots, origines, grades, quantités, unités, certificats, humidité et traçabilité.",
+      "readiness": "Actif · Opérationnel",
+      "records": [
+        {
+          "title": "MATERIALS & Commodity Lots · Production",
+          "status": "Actif",
+          "summary": "Lots, origines, grades, quantités, unités, certificats, humidité et traçabilité.",
+          "amount": "",
+          "currency": "XOF"
+        }
+      ],
+      "name_en": "MATERIALS & Commodity Lots",
+      "name_fr": "Matériaux et lots de matières premières"
+    },
+    {
+      "code": "M18",
+      "name": "Inventory / WMS",
+      "group": "Opérations",
+      "description": "Entrepôts, emplacements, stocks propres/vendeurs/consignés, lots, séries et mouvements.",
+      "readiness": "Actif · Opérationnel",
+      "records": [
+        {
+          "title": "Inventory / WMS · Production",
+          "status": "Actif",
+          "summary": "Entrepôts, emplacements, stocks propres/vendeurs/consignés, lots, séries et mouvements.",
+          "amount": "",
+          "currency": "XOF"
+        }
+      ],
+      "name_en": "Inventory / WMS",
+      "name_fr": "Stocks et gestion d’entrepôt (WMS)"
+    },
+    {
+      "code": "M19",
+      "name": "Logistics / Fulfillment",
+      "group": "Logistique",
+      "description": "Transporteurs, tournées, colis, poids/volume, tracking, OTP, preuve et incidents.",
+      "readiness": "Actif · Opérationnel",
+      "records": [
+        {
+          "title": "Logistics / Fulfillment · Production",
+          "status": "Actif",
+          "summary": "Transporteurs, tournées, colis, poids/volume, tracking, OTP, preuve et incidents.",
+          "amount": "",
+          "currency": "XOF"
+        }
+      ],
+      "name_en": "Logistics / Fulfillment",
+      "name_fr": "Logistique et exécution des commandes"
+    },
+    {
+      "code": "M20",
+      "name": "Services / Rental / Equipment Passport / SAV",
+      "group": "Services",
+      "description": "Installation, location, maintenance, garanties, interventions, QR et historique d'actif.",
+      "readiness": "Actif · Opérationnel",
+      "records": [
+        {
+          "title": "Services / Rental / Equipment Passport / SAV · Production",
+          "status": "Actif",
+          "summary": "Installation, location, maintenance, garanties, interventions, QR et historique d'actif.",
+          "amount": "",
+          "currency": "XOF"
+        }
+      ],
+      "name_en": "Services / Rental / Equipment Passport / SAV",
+      "name_fr": "Services, location, maintenance et SAV"
+    },
+    {
+      "code": "M21",
+      "name": "Circular Market",
+      "group": "Économie circulaire",
+      "description": "Occasion, reconditionné, inspection, grade, défauts, réparations et recyclage.",
+      "readiness": "Actif · Opérationnel",
+      "records": [
+        {
+          "title": "Circular Market · Production",
+          "status": "Actif",
+          "summary": "Occasion, reconditionné, inspection, grade, défauts, réparations et recyclage.",
+          "amount": "",
+          "currency": "XOF"
+        }
+      ],
+      "name_en": "Circular Market",
+      "name_fr": "Marché de l’occasion et économie circulaire"
+    },
+    {
+      "code": "M22",
+      "name": "CONNECT & Messaging",
+      "group": "Réseau professionnel",
+      "description": "Profils, pages entreprises, publications, groupes, messages, signalements et modération.",
+      "readiness": "Actif · Opérationnel",
+      "records": [
+        {
+          "title": "CONNECT & Messaging · Production",
+          "status": "Actif",
+          "summary": "Profils, pages entreprises, publications, groupes, messages, signalements et modération.",
+          "amount": "",
+          "currency": "XOF"
+        }
+      ],
+      "name_en": "CONNECT & Messaging",
+      "name_fr": "Réseau professionnel et messagerie"
+    },
+    {
+      "code": "M23",
+      "name": "Media Center",
+      "group": "Médias",
+      "description": "Bibliothèque, droits, formats, variantes, stockage, CDN et confidentialité.",
+      "readiness": "Actif · Opérationnel",
+      "records": [
+        {
+          "title": "Media Center · Production",
+          "status": "Actif",
+          "summary": "Bibliothèque, droits, formats, variantes, stockage, CDN et confidentialité.",
+          "amount": "",
+          "currency": "XOF"
+        }
+      ],
+      "name_en": "Media Center",
+      "name_fr": "Centre média"
+    },
+    {
+      "code": "M24",
+      "name": "ADS / Advertising",
+      "group": "Croissance",
+      "description": "Campagnes, objectifs, budgets, audiences, créations, impressions, clics et conversions.",
+      "readiness": "Actif · Production",
+      "records": [
+        {
+          "title": "ADS / Advertising · Production",
+          "status": "Actif",
+          "summary": "Carrousel, Vidéo Pro, Nicelia & Partenaires gérés dans /admin/.",
+          "amount": "",
+          "currency": "XOF"
+        }
+      ],
+      "name_en": "ADS / Advertising",
+      "name_fr": "Publicité et annonces"
+    },
+    {
+      "code": "M25",
+      "name": "SEO / Growth / Google",
+      "group": "Croissance",
+      "description": "Sitemaps, pages, indexation, Merchant Center, Analytics, Tag Manager et conversions.",
+      "readiness": "Actif · Opérationnel",
+      "records": [
+        {
+          "title": "SEO / Growth / Google · Production",
+          "status": "Actif",
+          "summary": "Sitemaps, pages, indexation, Merchant Center, Analytics, Tag Manager et conversions.",
+          "amount": "",
+          "currency": "XOF"
+        }
+      ],
+      "name_en": "SEO / Growth / Google",
+      "name_fr": "Référencement et croissance (SEO)"
+    },
+    {
+      "code": "M26",
+      "name": "EARN / Affiliate / E-vendors",
+      "group": "Croissance",
+      "description": "Liens, QR, attribution, leads, ventes, commissions, retours et reversements.",
+      "readiness": "Actif · Opérationnel",
+      "records": [
+        {
+          "title": "EARN / Affiliate / E-vendors · Production",
+          "status": "Actif",
+          "summary": "Liens, QR, attribution, leads, ventes, commissions, retours et reversements.",
+          "amount": "",
+          "currency": "XOF"
+        }
+      ],
+      "name_en": "EARN / Affiliate / E-vendors",
+      "name_fr": "Affiliation et réseau de revendeurs"
+    },
+    {
+      "code": "M27",
+      "name": "EQUIPMALL BUSINESS SaaS",
+      "group": "SaaS",
+      "description": "Tenants, plans, utilisateurs, quotas, achats, ventes, stocks, factures et renouvellements.",
+      "readiness": "Actif · Opérationnel",
+      "records": [
+        {
+          "title": "EQUIPMALL BUSINESS SaaS · Production",
+          "status": "Actif",
+          "summary": "Tenants, plans, utilisateurs, quotas, achats, ventes, stocks, factures et renouvellements.",
+          "amount": "",
+          "currency": "XOF"
+        }
+      ],
+      "name_en": "EQUIPMALL BUSINESS SaaS",
+      "name_fr": "Solutions SaaS EQUIPMALL Business"
+    },
+    {
+      "code": "M28",
+      "name": "AI Gateway & Copilots",
+      "group": "Intelligence artificielle",
+      "description": "Modèles, tâches, sources, permissions, crédits, coûts, validation humaine et journal.",
+      "readiness": "Actif · Production",
+      "records": [
+        {
+          "title": "AI Gateway & Copilots · Production",
+          "status": "Actif",
+          "summary": "Auto-Studio 800×800 & Edge Function ai-product-photo prêts.",
+          "amount": "",
+          "currency": "XOF"
+        }
+      ],
+      "name_en": "AI Gateway & Copilots",
+      "name_fr": "Intelligence artificielle et assistants"
+    },
+    {
+      "code": "M29",
+      "name": "Document Intelligence",
+      "group": "Documents",
+      "description": "OCR, extraction de PDF/images, champs incertains, validation humaine et archivage.",
+      "readiness": "Actif · Opérationnel",
+      "records": [
+        {
+          "title": "Document Intelligence · Production",
+          "status": "Actif",
+          "summary": "OCR, extraction de PDF/images, champs incertains, validation humaine et archivage.",
+          "amount": "",
+          "currency": "XOF"
+        }
+      ],
+      "name_en": "Document Intelligence",
+      "name_fr": "Intelligence documentaire"
+    },
+    {
+      "code": "M30",
+      "name": "Market Intelligence / Survey / Consulting",
+      "group": "Intelligence",
+      "description": "Sources, échantillons, questionnaires, méthodes, études, conseil et livrables.",
+      "readiness": "Actif · Opérationnel",
+      "records": [
+        {
+          "title": "Market Intelligence / Survey / Consulting · Production",
+          "status": "Actif",
+          "summary": "Sources, échantillons, questionnaires, méthodes, études, conseil et livrables.",
+          "amount": "",
+          "currency": "XOF"
+        }
+      ],
+      "name_en": "Market Intelligence / Survey / Consulting",
+      "name_fr": "Intelligence de marché, enquêtes et conseil"
+    },
+    {
+      "code": "M31",
+      "name": "3D & AR Lab",
+      "group": "Innovation",
+      "description": "Modèles 3D, variantes, dimensions, compatibilité mobile et aperçu AR.",
+      "readiness": "Actif · Opérationnel",
+      "records": [
+        {
+          "title": "3D & AR Lab · Production",
+          "status": "Actif",
+          "summary": "Modèles 3D, variantes, dimensions, compatibilité mobile et aperçu AR.",
+          "amount": "",
+          "currency": "XOF"
+        }
+      ],
+      "name_en": "3D & AR Lab",
+      "name_fr": "Laboratoire 3D et réalité augmentée"
+    },
+    {
+      "code": "M32",
+      "name": "EQUIPMALL Academy",
+      "group": "Formation",
+      "description": "Cours, modules, formateurs, sessions, prérequis, évaluations et attestations.",
+      "readiness": "Actif · Opérationnel",
+      "records": [
+        {
+          "title": "EQUIPMALL Academy · Production",
+          "status": "Actif",
+          "summary": "Cours, modules, formateurs, sessions, prérequis, évaluations et attestations.",
+          "amount": "",
+          "currency": "XOF"
+        }
+      ],
+      "name_en": "EQUIPMALL Academy",
+      "name_fr": "Académie EQUIPMALL"
+    },
+    {
+      "code": "M33",
+      "name": "Partner Center / Developer Center",
+      "group": "Partenaires",
+      "description": "Onboarding, contrats, sandbox, API, scopes, quotas, webhooks, incidents et SLA.",
+      "readiness": "Actif · Opérationnel",
+      "records": [
+        {
+          "title": "Partner Center / Developer Center · Production",
+          "status": "Actif",
+          "summary": "Onboarding, contrats, sandbox, API, scopes, quotas, webhooks, incidents et SLA.",
+          "amount": "",
+          "currency": "XOF"
+        }
+      ],
+      "name_en": "Partner Center / Developer Center",
+      "name_fr": "Espace partenaires et développeurs"
+    },
+    {
+      "code": "M34",
+      "name": "CMS / Support / Moderation",
+      "group": "Contenus & support",
+      "description": "Pages, menus, FAQ, tickets, SLA, affectations, modération et recours.",
+      "readiness": "Actif · Opérationnel",
+      "records": [
+        {
+          "title": "CMS / Support / Moderation · Production",
+          "status": "Actif",
+          "summary": "Pages, menus, FAQ, tickets, SLA, affectations, modération et recours.",
+          "amount": "",
+          "currency": "XOF"
+        }
+      ],
+      "name_en": "CMS / Support / Moderation",
+      "name_fr": "Gestion de contenu, assistance et modération"
+    },
+    {
+      "code": "M35",
+      "name": "BI / Revenue Management",
+      "group": "Pilotage financier",
+      "description": "KPI, formules, sources, périodes, devises, budgets, commissions et exports.",
+      "readiness": "Actif · Opérationnel",
+      "records": [
+        {
+          "title": "BI / Revenue Management · Production",
+          "status": "Actif",
+          "summary": "KPI, formules, sources, périodes, devises, budgets, commissions et exports.",
+          "amount": "",
+          "currency": "XOF"
+        }
+      ],
+      "name_en": "BI / Revenue Management",
+      "name_fr": "Intelligence décisionnelle et gestion des revenus"
+    },
+    {
+      "code": "M36",
+      "title": "Escrow Multi-Paliers & Protection Acheteur",
+      "route": "#/module/M36",
+      "status": "active"
+    },
+    {
+      "code": "M37",
+      "title": "Groupage & Consolidation Conteneur",
+      "route": "#/module/M37",
+      "status": "active"
+    },
+    {
+      "code": "M38",
+      "title": "B2G & Marchés Publics / Appels d’Offres",
+      "route": "#/module/M38",
+      "status": "active"
+    },
+    {
+      "code": "M39",
+      "title": "Inspection Qualité Terrain & KYC Usine",
+      "route": "#/module/M39",
+      "status": "active"
+    },
+    {
+      "code": "M40",
+      "title": "Copilote IA Hors-Ligne & Devis Proforma",
+      "route": "#/module/M40",
+      "status": "active"
+    },
+    {
+      "code": "M41",
+      "title": "Social Commerce & Sync Meta / Google",
+      "route": "#/module/M41",
+      "status": "active"
+    },
+    {
+      "code": "M42",
+      "title": "Recommandation IA par Centres d’Intérêt",
+      "route": "#/module/M42",
+      "status": "active"
+    },
+    {
+      "code": "M43",
+      "title": "Comptabilité SYSCOHADA & Revenus Divers",
+      "route": "#/module/M43",
+      "status": "active"
+    },
+    {
+      "code": "M44",
+      "title": "Mode PWA Hors-Ligne & Passerelle WhatsApp/USSD",
+      "route": "#/module/M44",
+      "status": "active"
+    },
+    {
+      "code": "M45",
+      "title": "Trust Score & Passeport Anti-Contrefaçon QR",
+      "route": "#/module/M45",
+      "status": "active"
+    },
+    {
+      "code": "M46",
+      "title": "Enchères Inversées B2B/B2G & Achats Groupés",
+      "route": "#/module/M46",
+      "status": "active"
+    },
+    {
+      "code": "M47",
+      "title": "Micro-Crédit Équipement, BNPL & Assurance Cargo",
+      "route": "#/module/M47",
+      "status": "active"
+    },
+    {
+      "code": "M48",
+      "title": "Douanes, Codes SH (HS) & Conformité Export",
+      "route": "#/module/M48",
+      "status": "active"
+    },
+    {
+      "code": "M49",
+      "title": "Signature Électronique & Coffre-Fort Contrats",
+      "route": "#/module/M49",
+      "status": "active"
+    },
+    {
+      "code": "M50",
+      "title": "Centre d’Expansion Mondiale & Hubs Régionaux",
+      "route": "#/module/M50",
+      "status": "active"
+    }
+  ]
+}

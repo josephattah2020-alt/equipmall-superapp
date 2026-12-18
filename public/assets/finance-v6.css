@@ -1,0 +1,19 @@
+.eqm-finance-v6{background:#fff;border:1px solid #cbd8d0;border-radius:12px;padding:clamp(14px,3vw,28px);margin:1rem 0;color:#173d32;min-width:0}
+.eqm-finance-v6 section{min-width:0}
+.eqm-finance-v6 article{border:1px solid #dce6df;border-radius:9px;padding:.9rem;margin:.65rem 0;overflow-wrap:anywhere}
+.eqm-finance-v6 h2{font:inherit;font-weight:750;font-size:1.25rem;margin:0 0 .7rem}
+.eqm-finance-v6 h3{font:inherit;font-weight:700;font-size:1.05rem;margin:.9rem 0 .5rem}
+.eqm-finance-v6 h4,.eqm-finance-v6 p{margin:.4rem 0;overflow-wrap:anywhere}
+.eqm-finance-v6 label{display:grid;gap:.3rem;max-width:38rem;margin:.55rem 0;font-weight:600}
+.eqm-finance-v6 input,.eqm-finance-v6 select,.eqm-finance-v6 textarea{box-sizing:border-box;width:100%;font:inherit;font-weight:400;padding:.62rem;border:1px solid #85988c;border-radius:6px;max-width:100%;background:#fff;color:#173d32}
+.eqm-finance-v6 textarea{resize:vertical;min-height:4.5rem}
+.eqm-finance-v6 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:40px;margin:.35rem .45rem .25rem 0;padding:.55rem .9rem;border-radius:6px;cursor:pointer}
+.eqm-finance-v6 .btn:disabled{opacity:.55;cursor:wait}
+.eqm-finance-v6 [role=status]{font-size:.95rem;font-weight:650;overflow-wrap:anywhere}
+.eqm-finance-v6 .eqm-finance-destinations,.eqm-finance-v6 .eqm-finance-settlement-lines{margin-top:1rem;padding-top:.75rem;border-top:1px solid #dce6df}
+.eqm-finance-v6 .eqm-finance-destination-form{margin-top:1rem;padding:1rem;border:1px solid #dce6df;border-radius:9px;background:#f8fbf9}
+.eqm-finance-v6 .eqm-finance-note{font-size:.9rem;color:#52675d}
+.eqm-finance-admin{margin-top:1.5rem;padding-top:1rem;border-top:2px solid #205c43}
+.eqm-finance-admin>p{background:#fff8e8;border-left:3px solid #c9a45c;padding:.7rem}
+.eqm-finance-admin-group{margin-top:1rem;padding-top:.7rem;border-top:1px solid #dce6df}
+@media(max-width:600px){.eqm-finance-v6{padding:12px}.eqm-finance-v6 .btn{width:100%;margin:.35rem 0}.eqm-finance-v6 article{padding:.75rem}.eqm-finance-v6 label{max-width:none}}

@@ -1,0 +1,1147 @@
+/* EQUIPMALL Premium Amazon-Grade Mobile UX, All Real Card Carousels, Pinch-Zoom, Footer Currency & IAB Ads (R43) */
+
+html {
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-x pan-y pinch-zoom;
+}
+body {
+  overflow-x: clip;
+  overflow-y: auto;
+  touch-action: pan-x pan-y pinch-zoom;
+}
+
+/* 1. Clean Non-Overlapping Mobile Topbar (Market + Language 50/50, Currency in Footer) */
+@media (max-width: 900px) {
+  .topline {
+    padding: 6px 8px !important;
+  }
+  .topline .wrap {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    width: 100% !important;
+  }
+  .topline .wrap > span,
+  .eqm-top-announcement {
+    display: none !important;
+  }
+  .topline-right {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    width: 100% !important;
+    gap: 8px !important;
+    margin: 0 !important;
+  }
+  .topline-right > a,
+  .topline-right select:not(#market-select):not(#language-select) {
+    display: none !important;
+  }
+  .topline-right select#market-select,
+  .topline-right select#language-select {
+    flex: 1 1 50% !important;
+    min-width: 0 !important;
+    max-width: 50% !important;
+    padding: 6px 8px !important;
+    border-radius: 8px !important;
+    font-size: 12px !important;
+    text-overflow: ellipsis !important;
+  }
+
+  .main-header {
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 950 !important;
+    background: #ffffff !important;
+    box-shadow: 0 2px 12px rgba(30, 19, 58, 0.08) !important;
+  }
+  .header-main {
+    padding: 8px 12px !important;
+    gap: 8px !important;
+  }
+  .header-main .brand img {
+    width: 158px !important;
+    height: auto !important;
+  }
+  .searchbar {
+    margin-top: 6px !important;
+    border-radius: 10px !important;
+  }
+
+  .nav-bar .nav-inner {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    scroll-snap-type: x proximity !important;
+    touch-action: pan-x pan-y pinch-zoom !important;
+    gap: 8px !important;
+    padding: 6px 12px !important;
+    scrollbar-width: none !important;
+  }
+  .nav-bar .nav-inner::-webkit-scrollbar,
+  .eqm-hscroll::-webkit-scrollbar,
+  .eqm-pillars-strip::-webkit-scrollbar,
+  footer .eqm-footer-compact-grid::-webkit-scrollbar,
+  .eqm-iab-row::-webkit-scrollbar,
+  .eqm-ads-strip::-webkit-scrollbar {
+    display: none !important;
+  }
+  .nav-bar .nav-link,
+  .nav-bar .nav-cta {
+    flex: 0 0 auto !important;
+    white-space: nowrap !important;
+    scroll-snap-align: start !important;
+  }
+
+  /* 2. Zero-Void Hero & Split-Layout Stacking on Mobile */
+  html body .hero,
+  html body .hero-grid,
+  html body .hero-layout,
+  html body .eqm-hero {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 10px !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+  }
+  html body .hero > *,
+  html body .hero-grid > *,
+  html body .hero-layout > *,
+  html body .hero-slider,
+  html body .hero-slide,
+  html body .hero-card,
+  html body .hero-aside,
+  html body .hero-side,
+  html body [class*="hero-card"],
+  html body [class*="hero-slide"] {
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    flex: none !important;
+  }
+  .hero video,
+  .hero-slider video,
+  .hero iframe {
+    max-height: 190px !important;
+    height: auto !important;
+  }
+
+  /* Force outer layout wrappers to 1 clean vertical column on mobile */
+  html body .catalog-layout,
+  html body .marketplace-layout,
+  html body .split-layout,
+  html body .two-col,
+  html body .main-grid,
+  html body #eqm-discovery-root,
+  html body #eqm-ecosystem-40-hub {
+    display: block !important;
+    grid-template-columns: 1fr !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+  }
+  html body .catalog-layout > *,
+  html body .marketplace-layout > *,
+  html body .split-layout > *,
+  html body .two-col > *,
+  html body .main-grid > * {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    height: auto !important;
+    min-height: 0 !important;
+  }
+
+  /* 3. High-Specificity Horizontal Swipe Carousels for ALL Real Card Grids (beats #id .class) */
+  html body .eqm-hscroll,
+  html body #app .product-grid,
+  html body #eqm-discovery-root .product-grid,
+  html body #eqm-discovery-root .eqm-home-products,
+  html body #eqm-discovery-root .eqm-home-divisions,
+  html body #eqm-discovery-root .category-grid,
+  html body #eqm-discovery-root .eqm-nav-grid,
+  html body #eqm-discovery-root .eqm-taxonomy-category-grid,
+  html body #eqm-discovery-root .eqm-search-category-list,
+  html body #eqm-ecosystem-40-hub .ecosystem-grid,
+  html body #eqm-ecosystem-40-hub .eqm-eco-grid,
+  html body #app .ecosystem-grid,
+  html body #app .category-grid,
+  html body #app .service-grid,
+  html body #app .promo-grid,
+  html body #app .ads-grid,
+  html body #app .plans-grid,
+  html body #app .savings-grid,
+  html body #app .stat-grid,
+  html body #app .trust-strip,
+  html body #app .supplier-row,
+  html body #eqm-pro-ads-strip,
+  html body .eqm-ads-strip,
+  html body .product-grid,
+  html body .products-grid,
+  html body .category-grid,
+  html body .categories-grid,
+  html body .cat-grid,
+  html body .ecosystem-grid,
+  html body .eqm-eco-grid,
+  html body .service-grid,
+  html body .promo-grid,
+  html body .ads-grid,
+  html body .plans-grid,
+  html body .savings-grid,
+  html body .stat-grid,
+  html body .catalog-grid,
+  html body .cards-grid,
+  html body .marketplace-grid,
+  html body .offers-grid,
+  html body .trust-strip,
+  html body .supplier-row,
+  html body .eqm-nav-grid,
+  html body .eqm-nav-request-grid,
+  html body .eqm-taxonomy-category-grid,
+  html body .eqm-home-divisions,
+  html body .eqm-search-category-list,
+  html body .eqm-home-products {
+    display: flex !important;
+    grid-template-columns: none !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: stretch !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    -webkit-overflow-scrolling: touch !important;
+    scroll-snap-type: x mandatory !important;
+    scroll-padding-left: 12px !important;
+    touch-action: pan-x pan-y pinch-zoom !important;
+    gap: 12px !important;
+    padding: 6px 12px 14px !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    scrollbar-width: none !important;
+    height: auto !important;
+    min-height: 0 !important;
+  }
+
+  html body .eqm-hscroll > *,
+  html body #app .product-grid > *,
+  html body #eqm-discovery-root .product-grid > *,
+  html body #eqm-discovery-root .eqm-home-products > *,
+  html body #eqm-ecosystem-40-hub .ecosystem-grid > *,
+  html body #eqm-ecosystem-40-hub .eqm-eco-grid > *,
+  html body #app .ecosystem-grid > *,
+  html body .product-grid > *,
+  html body .products-grid > *,
+  html body .ecosystem-grid > *,
+  html body .eqm-eco-grid > *,
+  html body .service-grid > *,
+  html body .promo-grid > *,
+  html body .ads-grid > *,
+  html body .plans-grid > *,
+  html body .savings-grid > *,
+  html body .catalog-grid > *,
+  html body .cards-grid > *,
+  html body .marketplace-grid > *,
+  html body .offers-grid > *,
+  html body .eqm-search-category-list > *,
+  html body .eqm-home-products > * {
+    flex: 0 0 76% !important;
+    min-width: 245px !important;
+    max-width: 310px !important;
+    height: auto !important;
+    min-height: 0 !important;
+    scroll-snap-align: start !important;
+    border-radius: 14px !important;
+    box-shadow: 0 4px 14px rgba(30, 19, 58, 0.06) !important;
+    font-size: 14px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-between !important;
+    box-sizing: border-box !important;
+  }
+
+  html body #eqm-discovery-root .eqm-home-divisions > *,
+  html body #eqm-discovery-root .category-grid > *,
+  html body #eqm-discovery-root .eqm-nav-grid > *,
+  html body #eqm-discovery-root .eqm-taxonomy-category-grid > *,
+  html body #app .category-grid > *,
+  html body .category-grid > *,
+  html body .categories-grid > *,
+  html body .cat-grid > *,
+  html body .trust-strip > *,
+  html body .supplier-row > *,
+  html body .eqm-nav-grid > *,
+  html body .eqm-nav-request-grid > *,
+  html body .eqm-taxonomy-category-grid > *,
+  html body .eqm-home-divisions > *,
+  html body .stat-grid > * {
+    flex: 0 0 58% !important;
+    min-width: 185px !important;
+    max-width: 240px !important;
+    height: auto !important;
+    min-height: 0 !important;
+    scroll-snap-align: start !important;
+    border-radius: 14px !important;
+    box-shadow: 0 4px 14px rgba(30, 19, 58, 0.06) !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-between !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Fix clipped product action buttons (+ Shopping cart / WhatsApp) */
+  html body .product-card .product-actions,
+  html body .product-actions {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 6px !important;
+    width: 100% !important;
+  }
+  html body .product-card .product-actions > *,
+  html body .product-actions > * {
+    flex: 1 1 45% !important;
+    min-width: 0 !important;
+    font-size: 12px !important;
+    padding: 7px 8px !important;
+    text-align: center !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+  }
+
+  html body #eqm-pro-ads-strip > *,
+  html body .eqm-ads-strip > * {
+    flex: 0 0 82% !important;
+    min-width: 265px !important;
+    max-width: 340px !important;
+    scroll-snap-align: start !important;
+  }
+}
+
+/* 4. Pre-configured IAB & Rich Media Ad Formats */
+.eqm-iab-billboard {
+  margin: 12px auto;
+  max-width: 1220px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: linear-gradient(120deg, #2e1065 0%, #4c1d95 60%, #7c3aed 100%);
+  color: #ffffff;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  box-shadow: 0 6px 20px rgba(76, 29, 149, 0.16);
+}
+.eqm-iab-tag {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(251, 191, 36, 0.2);
+  border: 1px solid rgba(251, 191, 36, 0.45);
+  color: #fde047;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+.eqm-iab-row {
+  margin: 10px auto 14px;
+  max-width: 1220px;
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scroll-snap-type: x mandatory;
+  touch-action: pan-x pan-y pinch-zoom;
+  gap: 12px;
+  padding: 2px 4px 8px;
+}
+.eqm-iab-pave {
+  flex: 0 0 300px;
+  min-width: 265px;
+  scroll-snap-align: start;
+  background: #ffffff;
+  border: 1px solid #e5dff5;
+  border-radius: 14px;
+  padding: 14px;
+  box-shadow: 0 4px 14px rgba(30, 19, 58, 0.06);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+}
+.eqm-slidein-ad {
+  position: fixed;
+  right: 14px;
+  bottom: 72px;
+  z-index: 940;
+  max-width: 310px;
+  background: #1e133a;
+  color: #ffffff;
+  border: 1px solid rgba(251, 191, 36, 0.45);
+  border-radius: 14px;
+  padding: 12px 14px;
+  box-shadow: 0 12px 28px rgba(15, 10, 35, 0.35);
+  font-size: 12.5px;
+}
+
+/* 5. Autonomous Ecosystem Pillar Strip */
+.eqm-pillars-strip {
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scroll-snap-type: x proximity;
+  touch-action: pan-x pan-y pinch-zoom;
+  gap: 10px;
+  padding: 10px 4px 14px;
+  scrollbar-width: none;
+}
+.eqm-pillar-chip {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 14px;
+  border-radius: 12px;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  color: #1f123d;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 2px 8px rgba(76, 29, 149, 0.06);
+  scroll-snap-align: start;
+}
+.eqm-pillar-chip .eqm-p-badge {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: #f3e8ff;
+  color: #5b21b6;
+}
+
+/* 6. Ultra-Compact Amazon-Grade Footer with Horizontal Swipe Columns & Scrollable Currency Select */
+.eqm-top-of-page {
+  display: block;
+  width: 100%;
+  padding: 11px 16px;
+  background: #231942;
+  color: #ffffff;
+  text-align: center;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  border: none;
+  cursor: pointer;
+}
+footer.footer, #app footer {
+  padding-top: 0 !important;
+  padding-bottom: 84px !important;
+}
+footer .eqm-footer-compact-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px 20px;
+  padding: 16px 0 12px;
+}
+@media (max-width: 900px) {
+  footer .eqm-footer-compact-grid {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    scroll-snap-type: x mandatory !important;
+    touch-action: pan-x pan-y pinch-zoom !important;
+    gap: 14px !important;
+    padding: 14px 4px 10px !important;
+    scrollbar-width: none !important;
+  }
+  footer .eqm-footer-col {
+    flex: 0 0 62% !important;
+    min-width: 185px !important;
+    scroll-snap-align: start !important;
+    padding: 10px 12px !important;
+    border-radius: 12px !important;
+    background: rgba(255, 255, 255, 0.04) !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  }
+}
+footer .eqm-footer-col h4 {
+  margin: 0 0 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #ffffff;
+}
+footer .eqm-footer-col a {
+  display: block;
+  padding: 4px 0;
+  font-size: 12.5px;
+  color: #d8d0ec;
+  text-decoration: none;
+  line-height: 1.35;
+}
+footer .eqm-footer-col a:hover {
+  color: #fbbf24;
+}
+footer .eqm-footer-meta-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 12px;
+  padding: 10px 0 4px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 12px;
+  color: #c4b5fd;
+}
+footer .eqm-footer-pill,
+footer select.eqm-footer-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #ffffff;
+  font-size: 12px;
+  text-decoration: none;
+  background: #2b1f4d;
+  cursor: pointer;
+}
+footer select.eqm-footer-pill option {
+  background: #1e133a;
+  color: #ffffff;
+}
+
+@media (max-width: 900px) {
+  .eqm-ads-showcase .eqm-ads-row,
+  #eqm-ads-showcase .eqm-ads-row,
+  .eqm-ads-grid,
+  #eqm-ads-grid {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    scroll-snap-type: x mandatory !important;
+    gap: 12px !important;
+    padding: 6px 12px 12px !important;
+    scrollbar-width: none !important;
+  }
+  .eqm-ads-showcase .eqm-ads-row > *,
+  #eqm-ads-showcase .eqm-ads-row > *,
+  .eqm-ads-grid > *,
+  #eqm-ads-grid > *,
+  .eqm-iab-row .eqm-iab-pave {
+    flex: 0 0 84% !important;
+    min-width: 270px !important;
+    max-width: 350px !important;
+    scroll-snap-align: start !important;
+  }
+}
+
+/* 7. R41 Unified Monetization Hub & Alibaba/Amazon-Grade Polish */
+.eqm-iab-monetization-hub {
+  margin: 12px auto 16px;
+  max-width: 1220px;
+  padding: 12px 14px;
+  border-radius: 18px;
+  background: linear-gradient(180deg, #faf8ff 0%, #ffffff 100%);
+  border: 1px solid #e9e4f5;
+  box-shadow: 0 6px 22px rgba(46, 16, 101, 0.06);
+}
+.eqm-ads-hub-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+.eqm-ads-hub-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13.5px;
+  color: #2e1065;
+}
+.eqm-ads-hub-cta {
+  font-size: 12px;
+  font-weight: 700;
+  color: #5b21b6;
+  text-decoration: none;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: #f3e8ff;
+}
+.eqm-iab-row {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: stretch !important;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+  -webkit-overflow-scrolling: touch !important;
+  scroll-snap-type: x mandatory !important;
+  touch-action: pan-x pan-y pinch-zoom !important;
+  gap: 12px !important;
+  padding: 4px 2px 10px !important;
+}
+.eqm-unified-ad-card {
+  flex: 0 0 295px !important;
+  min-width: 260px !important;
+  max-width: 330px !important;
+  scroll-snap-align: start !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  border-radius: 14px !important;
+  height: auto !important;
+  box-sizing: border-box !important;
+}
+@media (max-width: 900px) {
+  .eqm-unified-ad-card {
+    flex: 0 0 82% !important;
+    min-width: 260px !important;
+    max-width: 325px !important;
+  }
+  .eqm-slidein-ad {
+    bottom: 138px !important;
+    right: 12px !important;
+    max-width: 280px !important;
+  }
+  .hero-slider img,
+  .hero-card img {
+    max-height: 155px !important;
+    object-fit: cover !important;
+  }
+}
+
+/* R42 Bottom Nav Clickability & Layering */
+.bottom-nav, .mobile-nav, [class*="bottom-nav"] {
+  z-index: 960 !important;
+  pointer-events: auto !important;
+}
+.bottom-nav a, .bottom-nav button, .mobile-nav a, .mobile-nav button {
+  pointer-events: auto !important;
+  cursor: pointer !important;
+}
+
+/* R43 Zero-Void Hero Full Width & Monetizable Hero Sponsor Bar */
+@media (max-width: 900px) {
+  html body #app main > *,
+  html body #eqm-discovery-root > *,
+  html body .hero,
+  html body .hero-layout,
+  html body .hero-grid,
+  html body .hero-slider,
+  html body .hero-slide,
+  html body .hero-card {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    flex: none !important;
+    height: auto !important;
+    min-height: 0 !important;
+  }
+}
+.eqm-hero-sponsor-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+  padding: 9px 12px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(251, 191, 36, 0.45);
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 12px;
+}
+.eqm-hero-sp-badge {
+  background: #fbbf24;
+  color: #1e133a;
+  font-weight: 800;
+  font-size: 10px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  letter-spacing: 0.03em;
+}
+.eqm-hero-sp-text {
+  flex: 1 1 160px;
+  font-weight: 600;
+  color: #f3e8ff;
+}
+.eqm-hero-sp-cta {
+  font-weight: 800;
+  color: #fde047;
+  white-space: nowrap;
+}
+
+/* R45 Dual Horizontal Product-Only Carousels & Zero-Stretch Hero Slides */
+.eqm-prod-row-label {
+  font-size: 13px;
+  font-weight: 800;
+  color: #2e1065;
+  padding: 10px 12px 2px;
+  letter-spacing: 0.01em;
+}
+@media (max-width: 900px) {
+  html body .hero-slide,
+  html body .hero-card,
+  html body .hero-slider {
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+  }
+}
+
+/* 8. R48 Super-Wallet Multi-Rails & Multi-Admin Cockpit */
+.eqm-sw-shell {
+  max-width: 1220px;
+  margin: 14px auto 20px;
+  padding: 0 12px;
+  box-sizing: border-box;
+}
+.eqm-sw-hero {
+  background: linear-gradient(135deg, #1e103d 0%, #3b0764 55%, #5b21b6 100%);
+  color: #ffffff;
+  border-radius: 18px;
+  padding: 18px 16px;
+  box-shadow: 0 10px 28px rgba(46, 16, 101, 0.18);
+}
+.eqm-sw-hero-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.eqm-sw-badge {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(251, 191, 36, 0.22);
+  border: 1px solid rgba(251, 191, 36, 0.5);
+  color: #fde047;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+.eqm-sw-title {
+  margin: 6px 0 0;
+  font-size: 19px;
+  color: #ffffff;
+}
+.eqm-sw-kyc {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(16, 185, 129, 0.22);
+  border: 1px solid rgba(52, 211, 153, 0.45);
+  color: #a7f3d0;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+.eqm-sw-balances {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
+  margin-top: 14px;
+}
+.eqm-sw-bal-card {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 14px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.eqm-sw-bal-main {
+  background: rgba(251, 191, 36, 0.14);
+  border-color: rgba(251, 191, 36, 0.4);
+}
+.eqm-sw-bal-card small {
+  font-size: 11px;
+  color: #e9d5ff;
+}
+.eqm-sw-bal-card strong {
+  font-size: 18px;
+  color: #ffffff;
+}
+.eqm-sw-bal-card span {
+  font-size: 11.5px;
+  color: #ddd6fe;
+}
+.eqm-sw-tabs {
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  gap: 8px;
+  margin-top: 14px;
+  padding-bottom: 4px;
+  scrollbar-width: none;
+}
+.eqm-sw-tabs::-webkit-scrollbar { display: none; }
+.eqm-sw-tab {
+  flex: 0 0 auto;
+  padding: 8px 13px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.eqm-sw-tab.is-active {
+  background: #fbbf24;
+  color: #1e133a;
+  border-color: #fbbf24;
+}
+.eqm-sw-body {
+  margin-top: 12px;
+}
+.eqm-sw-pane {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 12px;
+}
+.eqm-sw-card {
+  background: #ffffff;
+  border: 1px solid #e5dff5;
+  border-radius: 16px;
+  padding: 15px;
+  box-shadow: 0 4px 16px rgba(30, 19, 58, 0.05);
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.eqm-sw-card h3 {
+  margin: 0;
+  font-size: 15.5px;
+  color: #1e133a;
+}
+.eqm-sw-muted {
+  margin: 0;
+  font-size: 12.5px;
+  color: #564b75;
+}
+.eqm-sw-card label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #374151;
+}
+.eqm-sw-card input,
+.eqm-sw-card select {
+  padding: 9px 10px;
+  border-radius: 10px;
+  border: 1px solid #d1d5db;
+  font-size: 13px;
+  background: #faf9ff;
+}
+.eqm-sw-btn {
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  border: none;
+  text-align: center;
+}
+.eqm-sw-btn-primary { background: #5b21b6; color: #ffffff; }
+.eqm-sw-btn-dark { background: #1e133a; color: #fbbf24; }
+.eqm-sw-btn-outline { background: #f5f3ff; color: #5b21b6; border: 1px solid #c4b5fd; }
+.eqm-sw-addr {
+  background: #f5f3ff;
+  border: 1px solid #ddd6fe;
+  border-radius: 10px;
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.eqm-sw-addr span { font-size: 11.5px; font-weight: 700; color: #5b21b6; }
+.eqm-sw-addr code { font-size: 11.5px; word-break: break-all; color: #1e133a; }
+.eqm-sw-ledger-wrap { margin-top: 12px; }
+.eqm-sw-tx,
+.eqm-sw-escrow-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 10px;
+  border-radius: 10px;
+  background: #faf8ff;
+  border: 1px solid #ede9fe;
+  margin-bottom: 6px;
+}
+.eqm-sw-tx strong,
+.eqm-sw-escrow-item strong { display: block; font-size: 13px; color: #1e133a; }
+.eqm-sw-tx small,
+.eqm-sw-escrow-item small { display: block; font-size: 11.5px; color: #6b7280; }
+.eqm-sw-list { margin: 0; padding-left: 18px; font-size: 12.5px; color: #374151; line-height: 1.5; }
+
+/* 9. R49 HD Ad Card Images, Fast Hero Catalog Strip & Universal Instant Search Dropdown */
+.eqm-iab-imgwrap {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #1e133a;
+  margin-bottom: 6px;
+}
+.eqm-iab-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.eqm-hero-cat-strip {
+  max-width: 1220px;
+  margin: 10px auto 12px;
+  padding: 10px 12px;
+  border-radius: 16px;
+  background: #ffffff;
+  border: 1px solid #e9e4f5;
+  box-shadow: 0 4px 14px rgba(30, 19, 58, 0.05);
+}
+.eqm-hero-cat-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+  font-size: 13px;
+  color: #2e1065;
+}
+.eqm-hero-cat-head a {
+  color: #6d28d9;
+  font-weight: 700;
+  text-decoration: none;
+  font-size: 12px;
+}
+.eqm-hero-cat-track {
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  gap: 10px;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  padding-bottom: 4px;
+}
+.eqm-hero-cat-track::-webkit-scrollbar { display: none; }
+.eqm-hero-cat-card {
+  flex: 0 0 142px;
+  scroll-snap-align: start;
+  text-decoration: none;
+  color: #1e133a;
+  background: #faf8ff;
+  border: 1px solid #ede9fe;
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.eqm-hero-cat-imgwrap {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  background: #ffffff;
+  overflow: hidden;
+}
+.eqm-hero-cat-imgwrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.eqm-hero-cat-info {
+  padding: 7px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.eqm-hero-cat-info span {
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1.25;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.eqm-hero-cat-info b {
+  font-size: 12px;
+  color: #5b21b6;
+}
+.eqm-usearch-drop {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  z-index: 9999;
+  background: #ffffff;
+  border: 1px solid #ddd6fe;
+  border-radius: 14px;
+  box-shadow: 0 14px 36px rgba(30, 19, 58, 0.2);
+  max-height: 68vh;
+  overflow-y: auto;
+  padding: 6px;
+}
+.eqm-usearch-meta {
+  font-size: 11px;
+  font-weight: 700;
+  color: #6d28d9;
+  padding: 4px 8px 6px;
+  border-bottom: 1px solid #f3e8ff;
+}
+.eqm-usearch-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px;
+  border-radius: 10px;
+  text-decoration: none;
+  color: #1e133a;
+}
+.eqm-usearch-item:hover {
+  background: #f5f3ff;
+}
+.eqm-usearch-thumb {
+  width: 42px;
+  height: 42px;
+  border-radius: 8px;
+  object-fit: cover;
+  flex-shrink: 0;
+  background: #f3f4f6;
+}
+.eqm-usearch-ico {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background: #f3e8ff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 15px;
+}
+.eqm-usearch-text {
+  min-width: 0;
+  flex: 1;
+}
+.eqm-usearch-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.eqm-usearch-row strong {
+  font-size: 13px;
+  color: #1e133a;
+}
+.eqm-usearch-text small {
+  display: block;
+  font-size: 11.5px;
+  color: #6b7280;
+  margin-top: 2px;
+}
+.eqm-usearch-badge {
+  font-size: 10px;
+  font-weight: 800;
+  padding: 2px 6px;
+  border-radius: 999px;
+}
+.eqm-usearch-badge.is-prod { background: #dcfce7; color: #166534; }
+.eqm-usearch-badge.is-mkt { background: #fef3c7; color: #92400e; }
+.eqm-usearch-badge.is-tax { background: #ede9fe; color: #5b21b6; }
+.eqm-usearch-empty {
+  padding: 12px;
+  font-size: 12.5px;
+  color: #4b5563;
+}
+
+/* 10. R51 Live Circulating Catalog Products INSIDE Hero Advertising Box */
+.eqm-hero-in-ad-ticker {
+  margin-top: 12px;
+  padding: 9px 10px;
+  border-radius: 13px;
+  background: rgba(15, 8, 36, 0.36);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(6px);
+}
+.eqm-hero-in-ad-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 7px;
+  font-size: 11px;
+  font-weight: 800;
+  color: #fde047;
+  letter-spacing: 0.03em;
+}
+.eqm-hero-in-ad-head a {
+  color: #ffffff;
+  text-decoration: underline;
+  font-size: 11px;
+}
+.eqm-hero-in-ad-track {
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  gap: 8px;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.eqm-hero-in-ad-track::-webkit-scrollbar { display: none; }
+.eqm-hero-in-ad-pill {
+  flex: 0 0 185px;
+  scroll-snap-align: start;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #1e133a;
+  text-decoration: none;
+}
+.eqm-hero-in-ad-pill img {
+  width: 48px !important;
+  height: 48px !important;
+  object-fit: cover !important;
+  border-radius: 8px !important;
+  flex-shrink: 0;
+}
+.eqm-hero-in-ad-pill div {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.eqm-hero-in-ad-pill span {
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.eqm-hero-in-ad-pill b {
+  font-size: 11.5px;
+  color: #5b21b6;
+}

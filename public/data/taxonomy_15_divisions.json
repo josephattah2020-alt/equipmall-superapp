@@ -1,0 +1,2345 @@
+{
+  "version": "7.3-REF15",
+  "codification": "DD.SS.CC.SC",
+  "standards_reference": [
+    "UNSPSC",
+    "GS1 GPC"
+  ],
+  "complementary_axes": {
+    "conditions": [
+      "Neuf",
+      "Reconditionné",
+      "Occasion"
+    ],
+    "sale_modes": [
+      "Achat",
+      "Location",
+      "Leasing"
+    ],
+    "availability": [
+      "Disponible localement",
+      "Sur commande / Import",
+      "Précommande B2B"
+    ]
+  },
+  "divisions": [
+    {
+      "code": "01",
+      "label": "Équipements domestiques & électroménagers",
+      "label_en": "Home & Domestic Appliances",
+      "icon": "🏠",
+      "sectors": [
+        {
+          "code": "01.01",
+          "label": "Gros électroménager",
+          "categories": [
+            {
+              "code": "01.01.01",
+              "name": "Réfrigération",
+              "subcategories": [
+                {
+                  "code": "01.01.01.01",
+                  "name": "Réfrigérateurs"
+                },
+                {
+                  "code": "01.01.01.02",
+                  "name": "Congélateurs"
+                },
+                {
+                  "code": "01.01.01.03",
+                  "name": "Caves à vin"
+                }
+              ]
+            },
+            {
+              "code": "01.01.02",
+              "name": "Lavage",
+              "subcategories": [
+                {
+                  "code": "01.01.02.01",
+                  "name": "Lave-linge"
+                },
+                {
+                  "code": "01.01.02.02",
+                  "name": "Sèche-linge"
+                },
+                {
+                  "code": "01.01.02.03",
+                  "name": "Lave-vaisselle"
+                }
+              ]
+            },
+            {
+              "code": "01.01.03",
+              "name": "Cuisson",
+              "subcategories": [
+                {
+                  "code": "01.01.03.01",
+                  "name": "Cuisinières"
+                },
+                {
+                  "code": "01.01.03.02",
+                  "name": "Fours encastrables"
+                },
+                {
+                  "code": "01.01.03.03",
+                  "name": "Plaques de cuisson"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "code": "01.02",
+          "label": "Petit électroménager",
+          "categories": [
+            {
+              "code": "01.02.01",
+              "name": "Préparation culinaire",
+              "subcategories": [
+                {
+                  "code": "01.02.01.01",
+                  "name": "Mixeurs"
+                },
+                {
+                  "code": "01.02.01.02",
+                  "name": "Blenders"
+                },
+                {
+                  "code": "01.02.01.03",
+                  "name": "Robots de cuisine"
+                },
+                {
+                  "code": "01.02.01.04",
+                  "name": "Micro-ondes"
+                },
+                {
+                  "code": "01.02.01.05",
+                  "name": "Bouilloires"
+                }
+              ]
+            },
+            {
+              "code": "01.02.02",
+              "name": "Entretien maison",
+              "subcategories": [
+                {
+                  "code": "01.02.02.01",
+                  "name": "Aspirateurs"
+                },
+                {
+                  "code": "01.02.02.02",
+                  "name": "Fers à repasser"
+                },
+                {
+                  "code": "01.02.02.03",
+                  "name": "Nettoyeurs vapeur"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "code": "01.03",
+          "label": "Audiovisuel",
+          "categories": [
+            {
+              "code": "01.03.01",
+              "name": "Télévision",
+              "subcategories": [
+                {
+                  "code": "01.03.01.01",
+                  "name": "TV LED"
+                },
+                {
+                  "code": "01.03.01.02",
+                  "name": "Smart TV 4K"
+                }
+              ]
+            },
+            {
+              "code": "01.03.02",
+              "name": "Audio & Vidéo",
+              "subcategories": [
+                {
+                  "code": "01.03.02.01",
+                  "name": "Enceintes"
+                },
+                {
+                  "code": "01.03.02.02",
+                  "name": "Barres de son"
+                },
+                {
+                  "code": "01.03.02.03",
+                  "name": "Vidéoprojecteurs"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "code": "01.04",
+          "label": "Climatisation",
+          "categories": [
+            {
+              "code": "01.04.01",
+              "name": "Refroidissement",
+              "subcategories": [
+                {
+                  "code": "01.04.01.01",
+                  "name": "Climatiseurs Split"
+                },
+                {
+                  "code": "01.04.01.02",
+                  "name": "Climatiseurs mobiles"
+                }
+              ]
+            },
+            {
+              "code": "01.04.02",
+              "name": "Ventilation",
+              "subcategories": [
+                {
+                  "code": "01.04.02.01",
+                  "name": "Ventilateurs sur pied"
+                },
+                {
+                  "code": "01.04.02.02",
+                  "name": "Ventilateurs muraux"
+                },
+                {
+                  "code": "01.04.02.03",
+                  "name": "Brumisateurs"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "code": "01.05",
+          "label": "Confort domestique",
+          "categories": [
+            {
+              "code": "01.05.01",
+              "name": "Chauffage & Eau",
+              "subcategories": [
+                {
+                  "code": "01.05.01.01",
+                  "name": "Chauffe-eau"
+                },
+                {
+                  "code": "01.05.01.02",
+                  "name": "Fontaines à eau"
+                },
+                {
+                  "code": "01.05.01.03",
+                  "name": "Purificateurs d'eau"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "02",
+      "label": "Mobilier, meubles & aménagement",
+      "label_en": "Furniture & Interior Design",
+      "icon": "🪑",
+      "sectors": [
+        {
+          "code": "02.01",
+          "label": "Mobilier résidentiel",
+          "categories": [
+            {
+              "code": "02.01.01",
+              "name": "Salon & Séjour",
+              "subcategories": [
+                {
+                  "code": "02.01.01.01",
+                  "name": "Canapés"
+                },
+                {
+                  "code": "02.01.01.02",
+                  "name": "Tables basses"
+                },
+                {
+                  "code": "02.01.01.03",
+                  "name": "Meubles TV"
+                }
+              ]
+            },
+            {
+              "code": "02.01.02",
+              "name": "Chambre & Salle à manger",
+              "subcategories": [
+                {
+                  "code": "02.01.02.01",
+                  "name": "Lits"
+                },
+                {
+                  "code": "02.01.02.02",
+                  "name": "Matelas"
+                },
+                {
+                  "code": "02.01.02.03",
+                  "name": "Armoires"
+                },
+                {
+                  "code": "02.01.02.04",
+                  "name": "Tables à manger"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "code": "02.02",
+          "label": "Mobilier professionnel",
+          "categories": [
+            {
+              "code": "02.02.01",
+              "name": "Bureau & Direction",
+              "subcategories": [
+                {
+                  "code": "02.02.01.01",
+                  "name": "Bureaux"
+                },
+                {
+                  "code": "02.02.01.02",
+                  "name": "Fauteuils ergonomiques"
+                },
+                {
+                  "code": "02.02.01.03",
+                  "name": "Caissons"
+                }
+              ]
+            },
+            {
+              "code": "02.02.02",
+              "name": "Accueil & Réunion",
+              "subcategories": [
+                {
+                  "code": "02.02.02.01",
+                  "name": "Banques d'accueil"
+                },
+                {
+                  "code": "02.02.02.02",
+                  "name": "Tables de conférence"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "code": "02.03",
+          "label": "Mobilier commercial",
+          "categories": [
+            {
+              "code": "02.03.01",
+              "name": "Magasin & CHR",
+              "subcategories": [
+                {
+                  "code": "02.03.01.01",
+                  "name": "Comptoirs caisse"
+                },
+                {
+                  "code": "02.03.01.02",
+                  "name": "Présentoirs"
+                },
+                {
+                  "code": "02.03.01.03",
+                  "name": "Chaises & Tables CHR"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "code": "02.04",
+          "label": "Mobilier institutionnel",
+          "categories": [
+            {
+              "code": "02.04.01",
+              "name": "Écoles, Hôpitaux & Admin",
+              "subcategories": [
+                {
+                  "code": "02.04.01.01",
+                  "name": "Pupitres"
+                },
+                {
+                  "code": "02.04.01.02",
+                  "name": "Lits médicaux"
+                },
+                {
+                  "code": "02.04.01.03",
+                  "name": "Casiers métalliques"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "code": "02.05",
+          "label": "Agencement",
+          "categories": [
+            {
+              "code": "02.05.01",
+              "name": "Rangement & Exposition",
+              "subcategories": [
+                {
+                  "code": "02.05.01.01",
+                  "name": "Étagères"
+                },
+                {
+                  "code": "02.05.01.02",
+                  "name": "Rayonnages"
+                },
+                {
+                  "code": "02.05.01.03",
+                  "name": "Vitrines d'exposition"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "03",
+      "label": "Informatique, électronique & télécommunications",
+      "label_en": "IT, Electronics & Telecoms",
+      "icon": "💻",
+      "sectors": [
+        {
+          "code": "03.01",
+          "label": "Informatique",
+          "categories": [
+            {
+              "code": "03.01.01",
+              "name": "Ordinateurs",
+              "subcategories": [
+                {
+                  "code": "03.01.01.01",
+                  "name": "PC de bureau"
+                },
+                {
+                  "code": "03.01.01.02",
+                  "name": "Ordinateurs portables"
+                },
+                {
+                  "code": "03.01.01.03",
+                  "name": "Tablettes"
+                }
+              ]
+            },
+            {
+              "code": "03.01.02",
+              "name": "Périphériques",
+              "subcategories": [
+                {
+                  "code": "03.01.02.01",
+                  "name": "Imprimantes"
+                },
+                {
+                  "code": "03.01.02.02",
+                  "name": "Scanners"
+                },
+                {
+                  "code": "03.01.02.03",
+                  "name": "Écrans & Moniteurs"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "code": "03.02",
+          "label": "Réseaux",
+          "categories": [
+            {
+              "code": "03.02.01",
+              "name": "Connectivité & Infra",
+              "subcategories": [
+                {
+                  "code": "03.02.01.01",
+                  "name": "Routeurs Wi-Fi"
+                },
+                {
+                  "code": "03.02.01.02",
+                  "name": "Switches"
+                },
+                {
+                  "code": "03.02.01.03",
+                  "name": "Serveurs & Baies"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "code": "03.03",
+          "label": "Télécommunications",
+          "categories": [
+            {
+              "code": "03.03.01",
+              "name": "Téléphonie & Transmission",
+              "subcategories": [
+                {
+                  "code": "03.03.01.01",
+                  "name": "Smartphones"
+                },
+                {
+                  "code": "03.03.01.02",
+                  "name": "Antennes & Faisceaux"
+                },
+                {
+                  "code": "03.03.01.03",
+                  "name": "Fibre optique"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "code": "03.04",
+          "label": "Électronique",
+          "categories": [
+            {
+              "code": "03.04.01",
+              "name": "Composants & Circuits",
+              "subcategories": [
+                {
+                  "code": "03.04.01.01",
+                  "name": "Cartes électroniques"
+                },
+                {
+                  "code": "03.04.01.02",
+                  "name": "Alimentations & Onduleurs IT"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "code": "03.05",
+          "label": "Sécurité numérique",
+          "categories": [
+            {
+              "code": "03.05.01",
+              "name": "Vidéosurveillance & Accès",
+              "subcategories": [
+                {
+                  "code": "03.05.01.01",
+                  "name": "Caméras IP"
+                },
+                {
+                  "code": "03.05.01.02",
+                  "name": "Enregistreurs NVR"
+                },
+                {
+                  "code": "03.05.01.03",
+                  "name": "Contrôle d'accès biométrique"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "04",
+      "label": "Électricité, énergie & solutions solaires",
+      "label_en": "Electricity, Energy & Solar",
+      "icon": "⚡",
+      "sectors": [
+        {
+          "code": "04.01",
+          "label": "Production énergétique",
+          "categories": [
+            {
+              "code": "04.01.01",
+              "name": "Groupes électrogènes",
+              "subcategories": [
+                {
+                  "code": "04.01.01.01",
+                  "name": "Groupes diesel"
+                },
+                {
+                  "code": "04.01.01.02",
+                  "name": "Groupes essence"
+                },
+                {
+                  "code": "04.01.01.03",
+                  "name": "Groupes insonorisés"
+                }
+              ]
+            },
+            {
+              "code": "04.01.02",
+              "name": "Solaire photovoltaïque",
+              "subcategories": [
+                {
+                  "code": "04.01.02.01",
+                  "name": "Panneaux solaires"
+                },
+                {
+                  "code": "04.01.02.02",
+                  "name": "Kits solaires complets"
+                },
+                {
+                  "code": "04.01.02.03",
+                  "name": "Onduleurs hybrides"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "code": "04.02",
+          "label": "Stockage énergétique",
+          "categories": [
+            {
+              "code": "04.02.01",
+              "name": "Batteries",
+              "subcategories": [
+                {
+                  "code": "04.02.01.01",
+                  "name": "Batteries lithium"
+                },
+                {
+                  "code": "04.02.01.02",
+                  "name": "Batteries gel"
+                },
+                {
+                  "code": "04.02.01.03",
+                  "name": "Batteries AGM"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "code": "04.03",
+          "label": "Distribution électrique",
+          "categories": [
+            {
+              "code": "04.03.01",
+              "name": "Tableaux & Protections",
+              "subcategories": [
+                {
+                  "code": "04.03.01.01",
+                  "name": "Disjoncteurs"
+                },
+                {
+                  "code": "04.03.01.02",
+                  "name": "Coffrets & Armoires TGBT"
+                },
+                {
+                  "code": "04.03.01.03",
+                  "name": "Stabilisateurs"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "code": "04.04",
+          "label": "Installation électrique",
+          "categories": [
+            {
+              "code": "04.04.01",
+              "name": "Câblage & Appareillage",
+              "subcategories": [
+                {
+                  "code": "04.04.01.01",
+                  "name": "Câbles électriques"
+                },
+                {
+                  "code": "04.04.01.02",
+                  "name": "Prises & Interrupteurs"
+                },
+                {
+                  "code": "04.04.01.03",
+                  "name": "Gaines & Conduits"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "code": "04.05",
+          "label": "Éclairage",
+          "categories": [
+            {
+              "code": "04.05.01",
+              "name": "Intérieur, Extérieur & Industriel",
+              "subcategories": [
+                {
+                  "code": "04.05.01.01",
+                  "name": "Ampoules & Tubes LED"
+                },
+                {
+                  "code": "04.05.01.02",
+                  "name": "Projecteurs LED"
+                },
+                {
+                  "code": "04.05.01.03",
+                  "name": "Lampadaires solaires"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "code": "04.06",
+          "label": "Énergie renouvelable",
+          "categories": [
+            {
+              "code": "04.06.01",
+              "name": "Solaire, Éolien & Biomasse",
+              "subcategories": [
+                {
+                  "code": "04.06.01.01",
+                  "name": "Régulateurs MPPT"
+                },
+                {
+                  "code": "04.06.01.02",
+                  "name": "Éoliennes"
+                },
+                {
+                  "code": "04.06.01.03",
+                  "name": "Biodigesteurs"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "05",
+      "label": "Construction, bâtiment & travaux publics",
+      "label_en": "Construction & Civil Engineering",
+      "icon": "🏗️",
+      "sectors": [
+        {
+          "code": "05.01",
+          "label": "Gros œuvre",
+          "categories": [
+            {
+              "code": "05.01.01",
+              "name": "Fondations & Structure",
+              "subcategories": [
+                {
+                  "code": "05.01.01.01",
+                  "name": "Ciment"
+                },
+                {
+                  "code": "05.01.01.02",
+                  "name": "Fer à béton"
+                },
+                {
+                  "code": "05.01.01.03",
+                  "name": "Briques & Parpaings"
+                },
+                {
+                  "code": "05.01.01.04",
+                  "name": "Bétonnières"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "code": "05.02",
+          "label": "Second œuvre",
+          "categories": [
+            {
+              "code": "05.02.01",
+              "name": "Finitions & Revêtements",
+              "subcategories": [
+                {
+                  "code": "05.02.01.01",
+                  "name": "Carrelage"
+                },
+                {
+                  "code": "05.02.01.02",
+                  "name": "Peintures bâtiment"
+                },
+                {
+                  "code": "05.02.01.03",
+                  "name": "Plâtre & Faux plafonds"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "code": "05.03",
+          "label": "Menuiserie",
+          "categories": [
+            {
+              "code": "05.03.01",
+              "name": "Bois, Aluminium & PVC",
+              "subcategories": [
+                {
+                  "code": "05.03.01.01",
+                  "name": "Portes"
+                },
+                {
+                  "code": "05.03.01.02",
+                  "name": "Fenêtres"
+                },
+                {
+                  "code": "05.03.01.03",
+                  "name": "Panneaux & Profilés"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "code": "05.04",
+          "label": "Plomberie",
+          "categories": [
+            {
+              "code": "05.04.01",
+              "name": "Canalisations & Sanitaires",
+              "subcategories": [
+                {
+                  "code": "05.04.01.01",
+                  "name": "Tuyaux PVC/PPR"
+                },
+                {
+                  "code": "05.04.01.02",
+                  "name": "Robinetterie"
+                },
+                {
+                  "code": "05.04.01.03",
+                  "name": "Sanitaires & WC"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "code": "05.05",
+          "label": "Étanchéité",
+          "categories": [
+            {
+              "code": "05.05.01",
+              "name": "Isolation & Imperméabilisation",
+              "subcategories": [
+                {
+                  "code": "05.05.01.01",
+                  "name": "Membranes bitumineuses"
+                },
+                {
+                  "code": "05.05.01.02",
+                  "name": "Isolants thermiques"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "code": "05.06",
+          "label": "Travaux publics",
+          "categories": [
+            {
+              "code": "05.06.01",
+              "name": "Routes & Assainissement",
+              "subcategories": [
+                {
+                  "code": "05.06.01.01",
+                  "name": "Engins BTP"
+                },
+                {
+                  "code": "05.06.01.02",
+                  "name": "Bordures & Buses"
+                },
+                {
+                  "code": "05.06.01.03",
+                  "name": "Échafaudages & Échelles"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "06",
+      "label": "Machines, équipements & installations industrielles",
+      "label_en": "Industrial Machinery & Plants",
+      "icon": "🏭",
+      "sectors": [
+        {
+          "code": "06.01",
+          "label": "Machines de production",
+          "categories": [
+            {
+              "code": "06.01.01",
+              "name": "Transformation & Fabrication",
+              "subcategories": [
+                {
+                  "code": "06.01.01.01",
+                  "name": "Presses industrielles"
+                },
+                {
+                  "code": "06.01.01.02",
+                  "name": "Tours & Fraiseuses CNC"
+                },
+                {
+                  "code": "06.01.01.03",
+                  "name": "Lignes de production"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "code": "06.02",
+          "label": "Machines de conditionnement",
+          "categories": [
+            {
+              "code": "06.02.01",
+              "name": "Emballage & Remplissage",
+              "subcategories": [
+                {
+                  "code": "06.02.01.01",
+                  "name": "Ensacheuses"
+                },
+                {
+                  "code": "06.02.01.02",
+                  "name": "Remplisseuses"
+                },
+                {
+                  "code": "06.02.01.03",
+                  "name": "Soudeuses & Étiqueteuses"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "code": "06.03",
+          "label": "Équipements de manutention",
+          "categories": [
+            {
+              "code": "06.03.01",
+              "name": "Levage & Transport interne",
+              "subcategories": [
+                {
+                  "code": "06.03.01.01",
+                  "name": "Palans & Treuils"
+                },
+                {
+                  "code": "06.03.01.02",
+                  "name": "Chariots élévateurs"
+                },
+                {
+                  "code": "06.03.01.03",
+                  "name": "Transpalettes"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "code": "06.04",
+          "label": "Équipements hydrauliques",
+          "categories": [
+            {
+              "code": "06.04.01",
+              "name": "Pompes & Vérins",
+              "subcategories": [
+                {
+                  "code": "06.04.01.01",
+                  "name": "Pompes industrielles"
+                },
+                {
+                  "code": "06.04.01.02",
+                  "name": "Centrales hydrauliques"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "code": "06.05",
+          "label": "Équipements pneumatiques",
+          "categories": [
+            {
+              "code": "06.05.01",
+              "name": "Air comprimé",
+              "subcategories": [
+                {
+                  "code": "06.05.01.01",
+                  "name": "Compresseurs à vis/piston"
+                },
+                {
+                  "code": "06.05.01.02",
+                  "name": "Sécheurs d'air"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "code": "06.06",
+          "label": "Traitement industriel",
+          "categories": [
+            {
+              "code": "06.06.01",
+              "name": "Filtration & Purification",
+              "subcategories": [
+                {
+                  "code": "06.06.01.01",
+                  "name": "Filtres industriels"
+                },
+                {
+                  "code": "06.06.01.02",
+                  "name": "Stations de traitement"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "07",
+      "label": "Agriculture, élevage & agro-industrie",
+      "label_en": "Agriculture, Livestock & Agro-Industry",
+      "icon": "🌾",
+      "sectors": [
+        {
+          "code": "07.01",
+          "label": "Machinisme agricole",
+          "categories": [
+            {
+              "code": "07.01.01",
+              "name": "Tracteurs & Motoculteurs",
+              "subcategories": [
+                {
+                  "code": "07.01.01.01",
+                  "name": "Tracteurs agricoles"
+                },
+                {
+                  "code": "07.01.01.02",
+                  "name": "Motoculteurs"
+                },
+                {
+                  "code": "07.01.01.03",
+                  "name": "Charrues & Semoirs"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "code": "07.02",
+          "label": "Matériel agricole",
+          "categories": [
+            {
+              "code": "07.02.01",
+              "name": "Travail du sol & Récolte",
+              "subcategories": [
+                {
+                  "code": "07.02.01.01",
+                  "name": "Pulvérisateurs"
+                },
+                {
+                  "code": "07.02.01.02",
+                  "name": "Moissonneuses"
+                },
+                {
+                  "code": "07.02.01.03",
+                  "name": "Outils agricoles"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "code": "07.03",
+          "label": "Irrigation",
+          "categories": [
+            {
+              "code": "07.03.01",
+              "name": "Pompage & Distribution",
+              "subcategories": [
+                {
+                  "code": "07.03.01.01",
+                  "name": "Motopompes"
+                },
+                {
+                  "code": "07.03.01.02",
+                  "name": "Pompes solaires"
+                },
+                {
+                  "code": "07.03.01.03",
+                  "name": "Systèmes goutte-à-goutte"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "code": "07.04",
+          "label": "Élevage",
+          "categories": [
+            {
+              "code": "07.04.01",
+              "name": "Alimentation & Logement",
+              "subcategories": [
+                {
+                  "code": "07.04.01.01",
+                  "name": "Couveuses"
+                },
+                {
+                  "code": "07.04.01.02",
+                  "name": "Mangeoires & Abreuvoirs"
+                },
+                {
+                  "code": "07.04.01.03",
+                  "name": "Broyeurs d'aliments"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "code": "07.05",
+          "label": "Aquaculture",
+          "categories": [
+            {
+              "code": "07.05.01",
+              "name": "Pisciculture & Filtration",
+              "subcategories": [
+                {
+                  "code": "07.05.01.01",
+                  "name": "Bassins hors-sol"
+                },
+                {
+                  "code": "07.05.01.02",
+                  "name": "Aérateurs"
+                },
+                {
+                  "code": "07.05.01.03",
+                  "name": "Filtres aquacoles"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "code": "07.06",
+          "label": "Transformation agroalimentaire",
+          "categories": [
+            {
+              "code": "07.06.01",
+              "name": "Broyage & Conditionnement",
+              "subcategories": [
+                {
+                  "code": "07.06.01.01",
+                  "name": "Moulins & Broyeurs manioc/maïs"
+                },
+                {
+                  "code": "07.06.01.02",
+                  "name": "Décortiqueuses"
+                },
+                {
+                  "code": "07.06.01.03",
+                  "name": "Séchoirs & Presses à huile"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "code": "07.07",
+          "label": "Intrants agricoles",
+          "categories": [
+            {
+              "code": "07.07.01",
+              "name": "Semences & Fertilisants",
+              "subcategories": [
+                {
+                  "code": "07.07.01.01",
+                  "name": "Semences certifiées"
+                },
+                {
+                  "code": "07.07.01.02",
+                  "name": "Engrais & Amendements"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "08",
+      "label": "Transport, automobile & mobilité",
+      "label_en": "Transport, Automotive & Mobility",
+      "icon": "🚛",
+      "sectors": [
+        {
+          "code": "08.01",
+          "label": "Véhicules légers",
+          "categories": [
+            {
+              "code": "08.01.01",
+              "name": "Voitures & Utilitaires",
+              "subcategories": [
+                {
+                  "code": "08.01.01.01",
+                  "name": "Berlines & SUV"
+                },
+                {
+                  "code": "08.01.01.02",
+                  "name": "Pick-up & Fourgons"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "code": "08.02",
+          "label": "Véhicules lourds",
+          "categories": [
+            {
+              "code": "08.02.01",
+              "name": "Camions & Bus",
+              "subcategories": [
+                {
+                  "code": "08.02.01.01",
+                  "name": "Camions-bennes"
+                },
+                {
+                  "code": "08.02.01.02",
+                  "name": "Tracteurs routiers"
+                },
+                {
+                  "code": "08.02.01.03",
+                  "name": "Autocars"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "code": "08.03",
+          "label": "Deux-roues & Tricycles",
+          "categories": [
+            {
+              "code": "08.03.01",
+              "name": "Motos & Scooters",
+              "subcategories": [
+                {
+                  "code": "08.03.01.01",
+                  "name": "Motos"
+                },
+                {
+                  "code": "08.03.01.02",
+                  "name": "Tricycles utilitaires"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "code": "08.04",
+          "label": "Transport logistique",
+          "categories": [
+            {
+              "code": "08.04.01",
+              "name": "Remorques & Conteneurs",
+              "subcategories": [
+                {
+                  "code": "08.04.01.01",
+                  "name": "Semi-remorques"
+                },
+                {
+                  "code": "08.04.01.02",
+                  "name": "Conteneurs maritimes"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "code": "08.05",
+          "label": "Mobilité électrique",
+          "categories": [
+            {
+              "code": "08.05.01",
+              "name": "Véhicules électriques",
+              "subcategories": [
+                {
+                  "code": "08.05.01.01",
+                  "name": "Scooters électriques"
+                },
+                {
+                  "code": "08.05.01.02",
+                  "name": "Vélos électriques"
+                },
+                {
+                  "code": "08.05.01.03",
+                  "name": "Bornes de recharge"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "code": "08.06",
+          "label": "Équipements de transport & Garage",
+          "categories": [
+            {
+              "code": "08.06.01",
+              "name": "Pneumatiques & Garage",
+              "subcategories": [
+                {
+                  "code": "08.06.01.01",
+                  "name": "Pneus"
+                },
+                {
+                  "code": "08.06.01.02",
+                  "name": "Batteries auto"
+                },
+                {
+                  "code": "08.06.01.03",
+                  "name": "Ponts élévateurs & Diagnostic"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "09",
+      "label": "Outillage, quincaillerie & équipements d'atelier",
+      "label_en": "Tools, Hardware & Workshop",
+      "icon": "🔧",
+      "sectors": [
+        {
+          "code": "09.01",
+          "label": "Outillage manuel",
+          "categories": [
+            {
+              "code": "09.01.01",
+              "name": "Serrage, Coupe & Mesure",
+              "subcategories": [
+                {
+                  "code": "09.01.01.01",
+                  "name": "Clés & Douilles"
+                },
+                {
+                  "code": "09.01.01.02",
+                  "name": "Pinces & Tournevis"
+                },
+                {
+                  "code": "09.01.01.03",
+                  "name": "Marteaux & Scies"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "code": "09.02",
+          "label": "Outillage électrique",
+          "categories": [
+            {
+              "code": "09.02.01",
+              "name": "Perçage, Découpe & Ponçage",
+              "subcategories": [
+                {
+                  "code": "09.02.01.01",
+                  "name": "Perceuses & Visseuses"
+                },
+                {
+                  "code": "09.02.01.02",
+                  "name": "Meuleuses"
+                },
+                {
+                  "code": "09.02.01.03",
+                  "name": "Postes à souder"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "code": "09.03",
+          "label": "Outillage pneumatique",
+          "categories": [
+            {
+              "code": "09.03.01",
+              "name": "Serrage & Peinture",
+              "subcategories": [
+                {
+                  "code": "09.03.01.01",
+                  "name": "Clés à choc"
+                },
+                {
+                  "code": "09.03.01.02",
+                  "name": "Pistolets à peinture"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "code": "09.04",
+          "label": "Quincaillerie",
+          "categories": [
+            {
+              "code": "09.04.01",
+              "name": "Fixation & Assemblage",
+              "subcategories": [
+                {
+                  "code": "09.04.01.01",
+                  "name": "Visserie & Boulonnerie"
+                },
+                {
+                  "code": "09.04.01.02",
+                  "name": "Serrures & Charnières"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "code": "09.05",
+          "label": "Équipement d'atelier",
+          "categories": [
+            {
+              "code": "09.05.01",
+              "name": "Établis & Rangement",
+              "subcategories": [
+                {
+                  "code": "09.05.01.01",
+                  "name": "Servantes d'atelier"
+                },
+                {
+                  "code": "09.05.01.02",
+                  "name": "Étaux & Établis"
+                },
+                {
+                  "code": "09.05.01.03",
+                  "name": "Échelles & Escabeaux"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "code": "09.06",
+          "label": "Métrologie",
+          "categories": [
+            {
+              "code": "09.06.01",
+              "name": "Mesure & Contrôle",
+              "subcategories": [
+                {
+                  "code": "09.06.01.01",
+                  "name": "Pieds à coulisse"
+                },
+                {
+                  "code": "09.06.01.02",
+                  "name": "Multimètres"
+                },
+                {
+                  "code": "09.06.01.03",
+                  "name": "Niveaux laser"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "10",
+      "label": "Matières premières, matériaux & fournitures industrielles",
+      "label_en": "Raw Materials & Industrial Supplies",
+      "icon": "🧱",
+      "sectors": [
+        {
+          "code": "10.01",
+          "label": "Matières premières métalliques",
+          "categories": [
+            {
+              "code": "10.01.01",
+              "name": "Fer, Acier & Aluminium",
+              "subcategories": [
+                {
+                  "code": "10.01.01.01",
+                  "name": "Lingots"
+                },
+                {
+                  "code": "10.01.01.02",
+                  "name": "Tôles & Bobines"
+                },
+                {
+                  "code": "10.01.01.03",
+                  "name": "Profilés métalliques"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "code": "10.02",
+          "label": "Matières premières plastiques",
+          "categories": [
+            {
+              "code": "10.02.01",
+              "name": "Polymères & Résines",
+              "subcategories": [
+                {
+                  "code": "10.02.01.01",
+                  "name": "Granulés PE/PP"
+                },
+                {
+                  "code": "10.02.01.02",
+                  "name": "Résines PVC/PET"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "code": "10.03",
+          "label": "Matières premières ligneuses",
+          "categories": [
+            {
+              "code": "10.03.01",
+              "name": "Bois & Dérivés",
+              "subcategories": [
+                {
+                  "code": "10.03.01.01",
+                  "name": "Bois brut"
+                },
+                {
+                  "code": "10.03.01.02",
+                  "name": "Contreplaqué & MDF"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "code": "10.04",
+          "label": "Matières premières minérales",
+          "categories": [
+            {
+              "code": "10.04.01",
+              "name": "Sable, Gravier & Minerais",
+              "subcategories": [
+                {
+                  "code": "10.04.01.01",
+                  "name": "Clinker"
+                },
+                {
+                  "code": "10.04.01.02",
+                  "name": "Quartz & Argile"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "code": "10.05",
+          "label": "Matières chimiques industrielles",
+          "categories": [
+            {
+              "code": "10.05.01",
+              "name": "Produits chimiques & Solvants",
+              "subcategories": [
+                {
+                  "code": "10.05.01.01",
+                  "name": "Soude caustique"
+                },
+                {
+                  "code": "10.05.01.02",
+                  "name": "Résines & Additifs"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "code": "10.06",
+          "label": "Textiles industriels",
+          "categories": [
+            {
+              "code": "10.06.01",
+              "name": "Fibres & Tissus techniques",
+              "subcategories": [
+                {
+                  "code": "10.06.01.01",
+                  "name": "Fibres de coton"
+                },
+                {
+                  "code": "10.06.01.02",
+                  "name": "Géotextiles"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "code": "10.07",
+          "label": "Matières premières agricoles",
+          "categories": [
+            {
+              "code": "10.07.01",
+              "name": "Produits végétaux & animaux",
+              "subcategories": [
+                {
+                  "code": "10.07.01.01",
+                  "name": "Coton brut"
+                },
+                {
+                  "code": "10.07.01.02",
+                  "name": "Amidon"
+                },
+                {
+                  "code": "10.07.01.03",
+                  "name": "Caoutchouc naturel"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "11",
+      "label": "Pièces de rechange, composants & accessoires",
+      "label_en": "Spare Parts, Components & Accessories",
+      "icon": "⚙️",
+      "sectors": [
+        {
+          "code": "11.01",
+          "label": "Pièces automobiles",
+          "categories": [
+            {
+              "code": "11.01.01",
+              "name": "Moteur, Transmission & Freinage",
+              "subcategories": [
+                {
+                  "code": "11.01.01.01",
+                  "name": "Filtres auto"
+                },
+                {
+                  "code": "11.01.01.02",
+                  "name": "Embrayages"
+                },
+                {
+                  "code": "11.01.01.03",
+                  "name": "Plaquettes & Disques"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "code": "11.02",
+          "label": "Pièces industrielles",
+          "categories": [
+            {
+              "code": "11.02.01",
+              "name": "Mécanique & Hydraulique",
+              "subcategories": [
+                {
+                  "code": "11.02.01.01",
+                  "name": "Roulements"
+                },
+                {
+                  "code": "11.02.01.02",
+                  "name": "Joints & Vérins"
+                },
+                {
+                  "code": "11.02.01.03",
+                  "name": "Engrenages & Courroies"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "code": "11.03",
+          "label": "Pièces électriques",
+          "categories": [
+            {
+              "code": "11.03.01",
+              "name": "Protection & Commande",
+              "subcategories": [
+                {
+                  "code": "11.03.01.01",
+                  "name": "Relais"
+                },
+                {
+                  "code": "11.03.01.02",
+                  "name": "Contacteurs"
+                },
+                {
+                  "code": "11.03.01.03",
+                  "name": "Alternateurs"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "code": "11.04",
+          "label": "Pièces électroniques",
+          "categories": [
+            {
+              "code": "11.04.01",
+              "name": "Circuits & Composants",
+              "subcategories": [
+                {
+                  "code": "11.04.01.01",
+                  "name": "Condensateurs"
+                },
+                {
+                  "code": "11.04.01.02",
+                  "name": "Cartes mères"
+                },
+                {
+                  "code": "11.04.01.03",
+                  "name": "Capteurs"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "code": "11.05",
+          "label": "Pièces agricoles",
+          "categories": [
+            {
+              "code": "11.05.01",
+              "name": "Tracteurs & Machines agricoles",
+              "subcategories": [
+                {
+                  "code": "11.05.01.01",
+                  "name": "Courroies agricoles"
+                },
+                {
+                  "code": "11.05.01.02",
+                  "name": "Lames & Socs"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "code": "11.06",
+          "label": "Accessoires",
+          "categories": [
+            {
+              "code": "11.06.01",
+              "name": "Compléments",
+              "subcategories": [
+                {
+                  "code": "11.06.01.01",
+                  "name": "Télécommandes"
+                },
+                {
+                  "code": "11.06.01.02",
+                  "name": "Adaptateurs & Chargeurs"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "code": "11.07",
+          "label": "Consommables techniques",
+          "categories": [
+            {
+              "code": "11.07.01",
+              "name": "Usure & Maintenance",
+              "subcategories": [
+                {
+                  "code": "11.07.01.01",
+                  "name": "Huiles & Lubrifiants"
+                },
+                {
+                  "code": "11.07.01.02",
+                  "name": "Abrasifs & Électrodes"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "12",
+      "label": "Équipements médicaux, laboratoire & santé",
+      "label_en": "Medical, Laboratory & Healthcare",
+      "icon": "🏥",
+      "sectors": [
+        {
+          "code": "12.01",
+          "label": "Équipements hospitaliers",
+          "categories": [
+            {
+              "code": "12.01.01",
+              "name": "Mobilier & Soins",
+              "subcategories": [
+                {
+                  "code": "12.01.01.01",
+                  "name": "Lits médicaux"
+                },
+                {
+                  "code": "12.01.01.02",
+                  "name": "Brancards"
+                },
+                {
+                  "code": "12.01.01.03",
+                  "name": "Tables d'examen"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "code": "12.02",
+          "label": "Diagnostic médical",
+          "categories": [
+            {
+              "code": "12.02.01",
+              "name": "Surveillance & Imagerie",
+              "subcategories": [
+                {
+                  "code": "12.02.01.01",
+                  "name": "Moniteurs multiparamétriques"
+                },
+                {
+                  "code": "12.02.01.02",
+                  "name": "Échographes"
+                },
+                {
+                  "code": "12.02.01.03",
+                  "name": "Tensiomètres"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "code": "12.03",
+          "label": "Laboratoire",
+          "categories": [
+            {
+              "code": "12.03.01",
+              "name": "Analyse & Mesure",
+              "subcategories": [
+                {
+                  "code": "12.03.01.01",
+                  "name": "Microscopes"
+                },
+                {
+                  "code": "12.03.01.02",
+                  "name": "Centrifugeuses"
+                },
+                {
+                  "code": "12.03.01.03",
+                  "name": "Analyseurs"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "code": "12.04",
+          "label": "Équipements dentaires",
+          "categories": [
+            {
+              "code": "12.04.01",
+              "name": "Cabinet & Instruments",
+              "subcategories": [
+                {
+                  "code": "12.04.01.01",
+                  "name": "Fauteuils dentaires"
+                },
+                {
+                  "code": "12.04.01.02",
+                  "name": "Compresseurs dentaires"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "code": "12.05",
+          "label": "Consommables médicaux",
+          "categories": [
+            {
+              "code": "12.05.01",
+              "name": "Protection & Soins",
+              "subcategories": [
+                {
+                  "code": "12.05.01.01",
+                  "name": "Gants médicaux"
+                },
+                {
+                  "code": "12.05.01.02",
+                  "name": "Seringues & Pansements"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "code": "12.06",
+          "label": "Stérilisation",
+          "categories": [
+            {
+              "code": "12.06.01",
+              "name": "Désinfection",
+              "subcategories": [
+                {
+                  "code": "12.06.01.01",
+                  "name": "Autoclaves"
+                },
+                {
+                  "code": "12.06.01.02",
+                  "name": "Stérilisateurs UV"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "13",
+      "label": "Équipements commerciaux, hôteliers & restauration",
+      "label_en": "Commercial, Hospitality & HoReCa",
+      "icon": "🍽️",
+      "sectors": [
+        {
+          "code": "13.01",
+          "label": "Équipements de cuisine professionnelle",
+          "categories": [
+            {
+              "code": "13.01.01",
+              "name": "Cuisson & Préparation",
+              "subcategories": [
+                {
+                  "code": "13.01.01.01",
+                  "name": "Fours professionnels"
+                },
+                {
+                  "code": "13.01.01.02",
+                  "name": "Friteuses & Grills"
+                },
+                {
+                  "code": "13.01.01.03",
+                  "name": "Pétrins & Batteurs"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "code": "13.02",
+          "label": "Réfrigération commerciale",
+          "categories": [
+            {
+              "code": "13.02.01",
+              "name": "Conservation & Exposition",
+              "subcategories": [
+                {
+                  "code": "13.02.01.01",
+                  "name": "Vitrines réfrigérées"
+                },
+                {
+                  "code": "13.02.01.02",
+                  "name": "Chambres froides"
+                },
+                {
+                  "code": "13.02.01.03",
+                  "name": "Machines à glaçons"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "code": "13.03",
+          "label": "Équipements de magasin",
+          "categories": [
+            {
+              "code": "13.03.01",
+              "name": "Présentation & Encaissement",
+              "subcategories": [
+                {
+                  "code": "13.03.01.01",
+                  "name": "Rayonnages & Gondoles"
+                },
+                {
+                  "code": "13.03.01.02",
+                  "name": "Caisses POS & Balances"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "code": "13.04",
+          "label": "Équipements hôteliers",
+          "categories": [
+            {
+              "code": "13.04.01",
+              "name": "Chambre & Accueil",
+              "subcategories": [
+                {
+                  "code": "13.04.01.01",
+                  "name": "Coffres-forts"
+                },
+                {
+                  "code": "13.04.01.02",
+                  "name": "Minibars"
+                },
+                {
+                  "code": "13.04.01.03",
+                  "name": "Chariots d'étage"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "code": "13.05",
+          "label": "Buanderie professionnelle",
+          "categories": [
+            {
+              "code": "13.05.01",
+              "name": "Lavage & Séchage Pro",
+              "subcategories": [
+                {
+                  "code": "13.05.01.01",
+                  "name": "Lave-linge industriels"
+                },
+                {
+                  "code": "13.05.01.02",
+                  "name": "Séchoirs & Calandreuses"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "code": "13.06",
+          "label": "Équipements de restauration",
+          "categories": [
+            {
+              "code": "13.06.01",
+              "name": "Service & Conservation",
+              "subcategories": [
+                {
+                  "code": "13.06.01.01",
+                  "name": "Tables inox"
+                },
+                {
+                  "code": "13.06.01.02",
+                  "name": "Distributeurs boissons"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "14",
+      "label": "Sécurité, protection & environnement",
+      "label_en": "Safety, Protection & Environment",
+      "icon": "🛡️",
+      "sectors": [
+        {
+          "code": "14.01",
+          "label": "Protection individuelle (EPI)",
+          "categories": [
+            {
+              "code": "14.01.01",
+              "name": "Vêtements & Chaussures",
+              "subcategories": [
+                {
+                  "code": "14.01.01.01",
+                  "name": "Casques de chantier"
+                },
+                {
+                  "code": "14.01.01.02",
+                  "name": "Gants & Gilets"
+                },
+                {
+                  "code": "14.01.01.03",
+                  "name": "Chaussures de sécurité"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "code": "14.02",
+          "label": "Sécurité incendie",
+          "categories": [
+            {
+              "code": "14.02.01",
+              "name": "Détection & Extinction",
+              "subcategories": [
+                {
+                  "code": "14.02.01.01",
+                  "name": "Extincteurs"
+                },
+                {
+                  "code": "14.02.01.02",
+                  "name": "Alarmes incendie"
+                },
+                {
+                  "code": "14.02.01.03",
+                  "name": "RIA & Sprinklers"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "code": "14.03",
+          "label": "Surveillance",
+          "categories": [
+            {
+              "code": "14.03.01",
+              "name": "Vidéo & Contrôle d'accès",
+              "subcategories": [
+                {
+                  "code": "14.03.01.01",
+                  "name": "Caméras CCTV"
+                },
+                {
+                  "code": "14.03.01.02",
+                  "name": "Portiques & Badges"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "code": "14.04",
+          "label": "Protection industrielle",
+          "categories": [
+            {
+              "code": "14.04.01",
+              "name": "Sécurisation machines",
+              "subcategories": [
+                {
+                  "code": "14.04.01.01",
+                  "name": "Barrières immatérielles"
+                },
+                {
+                  "code": "14.04.01.02",
+                  "name": "Capteurs de sécurité"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "code": "14.05",
+          "label": "Environnement",
+          "categories": [
+            {
+              "code": "14.05.01",
+              "name": "Déchets & Assainissement",
+              "subcategories": [
+                {
+                  "code": "14.05.01.01",
+                  "name": "Bacs de collecte"
+                },
+                {
+                  "code": "14.05.01.02",
+                  "name": "Compacteurs de déchets"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "code": "14.06",
+          "label": "Traitement de l'eau",
+          "categories": [
+            {
+              "code": "14.06.01",
+              "name": "Filtration & Épuration",
+              "subcategories": [
+                {
+                  "code": "14.06.01.01",
+                  "name": "Osmoseurs industriels"
+                },
+                {
+                  "code": "14.06.01.02",
+                  "name": "Stations d'épuration"
+                },
+                {
+                  "code": "14.06.01.03",
+                  "name": "Filtres & Membranes"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "15",
+      "label": "Équipements éducatifs, scientifiques & institutionnels",
+      "label_en": "Education, Science & Institutional",
+      "icon": "🎓",
+      "sectors": [
+        {
+          "code": "15.01",
+          "label": "Mobilier scolaire",
+          "categories": [
+            {
+              "code": "15.01.01",
+              "name": "Classe & Bibliothèque",
+              "subcategories": [
+                {
+                  "code": "15.01.01.01",
+                  "name": "Tables-bancs"
+                },
+                {
+                  "code": "15.01.01.02",
+                  "name": "Bureaux enseignants"
+                },
+                {
+                  "code": "15.01.01.03",
+                  "name": "Rayonnages bibliothèque"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "code": "15.02",
+          "label": "Matériel pédagogique",
+          "categories": [
+            {
+              "code": "15.02.01",
+              "name": "Enseignement & Démonstration",
+              "subcategories": [
+                {
+                  "code": "15.02.01.01",
+                  "name": "Tableaux blancs/interactifs"
+                },
+                {
+                  "code": "15.02.01.02",
+                  "name": "Vidéoprojecteurs classe"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "code": "15.03",
+          "label": "Laboratoires éducatifs",
+          "categories": [
+            {
+              "code": "15.03.01",
+              "name": "Physique, Chimie & Biologie",
+              "subcategories": [
+                {
+                  "code": "15.03.01.01",
+                  "name": "Kits scientifiques STEM"
+                },
+                {
+                  "code": "15.03.01.02",
+                  "name": "Microscopes scolaires"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "code": "15.04",
+          "label": "Équipements sportifs",
+          "categories": [
+            {
+              "code": "15.04.01",
+              "name": "Terrain & Salle",
+              "subcategories": [
+                {
+                  "code": "15.04.01.01",
+                  "name": "Buts & Paniers"
+                },
+                {
+                  "code": "15.04.01.02",
+                  "name": "Tapis & Agrès"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "code": "15.05",
+          "label": "Équipements administratifs",
+          "categories": [
+            {
+              "code": "15.05.01",
+              "name": "Archivage & Accueil",
+              "subcategories": [
+                {
+                  "code": "15.05.01.01",
+                  "name": "Armoires fortes"
+                },
+                {
+                  "code": "15.05.01.02",
+                  "name": "Coffres-forts"
+                },
+                {
+                  "code": "15.05.01.03",
+                  "name": "Destructeurs de documents"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "code": "15.06",
+          "label": "Ateliers de formation",
+          "categories": [
+            {
+              "code": "15.06.01",
+              "name": "Mécanique & Électricité",
+              "subcategories": [
+                {
+                  "code": "15.06.01.01",
+                  "name": "Bancs pédagogiques"
+                },
+                {
+                  "code": "15.06.01.02",
+                  "name": "Maquettes techniques"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

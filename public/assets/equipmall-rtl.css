@@ -1,0 +1,55 @@
+/* EQUIPMALL RTL Stylesheet — Full RTL Support for Arabic (ar) and Hebrew (he) (Policy Rule 7) */
+html[dir="rtl"],
+html.eqm-rtl {
+  direction: rtl;
+  text-align: right;
+}
+
+html[dir="rtl"] body {
+  direction: rtl;
+  text-align: right;
+}
+
+html[dir="rtl"] input,
+html[dir="rtl"] textarea,
+html[dir="rtl"] select {
+  direction: rtl;
+  text-align: right;
+}
+
+html[dir="rtl"] input[type="email"],
+html[dir="rtl"] input[type="url"],
+html[dir="rtl"] input[type="tel"],
+html[dir="rtl"] input[type="number"] {
+  direction: ltr;
+  text-align: right;
+}
+
+html[dir="rtl"] table,
+html[dir="rtl"] th,
+html[dir="rtl"] td {
+  text-align: right;
+}
+
+html[dir="rtl"] .modal,
+html[dir="rtl"] .drawer,
+html[dir="rtl"] #modal-root,
+html[dir="rtl"] #toast-root,
+html[dir="rtl"] .card,
+html[dir="rtl"] .product-card {
+  direction: rtl;
+  text-align: right;
+}
+
+html[dir="rtl"] .search-bar,
+html[dir="rtl"] .toolbar,
+html[dir="rtl"] .nav-links,
+html[dir="rtl"] .breadcrumb,
+html[dir="rtl"] .tabs {
+  direction: rtl;
+}
+
+html[dir="rtl"] .price,
+html[dir="rtl"] .product-price {
+  unicode-bidi: isolate;
+}

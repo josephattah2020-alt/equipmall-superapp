@@ -1,0 +1,31 @@
+.eqm-showcase-section{margin:30px 0 18px;padding:20px;border:1px solid #dfe7ed;border-radius:16px;background:linear-gradient(180deg,#fbfcfd 0%,#f5f8fa 100%)}
+.eqm-showcase-section .section-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:16px}
+.eqm-showcase-section h2{margin:0 0 6px;color:#17354b;font-size:clamp(18px,2vw,23px)}
+.eqm-showcase-section .section-head p{margin:0;color:#657789;font-size:13px;line-height:1.55}
+.eqm-showcase-count{flex:0 0 auto;padding:6px 9px;border-radius:999px;background:#eaf1f4;color:#24475c;font-size:11px;font-weight:800;white-space:nowrap}
+.eqm-showcase-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.eqm-showcase-card{min-width:0;overflow:hidden;border:1px solid #e0e7ed;border-radius:12px;background:#fff;box-shadow:0 4px 14px rgba(23,53,75,.045)}
+.eqm-showcase-image{display:block;position:relative;width:100%;aspect-ratio:16/10;overflow:hidden;background:#eef3f5}
+.eqm-showcase-image img{display:block;width:100%;height:100%;object-fit:cover}
+.eqm-showcase-placeholder{display:grid;place-items:center;width:100%;height:100%;color:#7b8b98;font-weight:800;letter-spacing:.08em}
+.eqm-showcase-tag{position:absolute;top:9px;left:9px;padding:5px 7px;border-radius:5px;background:#f2eadb;color:#74541f;font-size:9px;font-weight:900;letter-spacing:.06em}
+.eqm-showcase-body{padding:13px}
+.eqm-showcase-category{margin:0 0 7px;color:#617487;font-size:10px;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+.eqm-showcase-card h3{margin:0 0 8px;color:#17354b;font-size:14px;line-height:1.35}
+.eqm-showcase-description{margin:0 0 10px;color:#5f7180;font-size:11px;line-height:1.55}
+.eqm-showcase-meta{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:9px 0;color:#344e60;font-size:10px;font-weight:700}
+.eqm-showcase-tags{display:flex;gap:5px;flex-wrap:wrap;margin:8px 0}
+.eqm-showcase-tags span{padding:4px 6px;border-radius:5px;background:#f0f4f6;color:#607381;font-size:9px}
+.eqm-showcase-notice{margin:10px 0 0;padding:8px;border-left:3px solid #c7a66a;border-radius:4px;background:#fbf7ef;color:#6d552d;font-size:10px;line-height:1.45}
+.eqm-showcase-cta{display:inline-block;margin-top:9px;color:#1f5b4a;font-size:10px;font-weight:900}
+.eqm-showcase-credit{margin-top:8px;color:#87939c;font-size:9px}
+.eqm-showcase-footnote{margin:12px 0 0;color:#6e7d88;font-size:10px;line-height:1.5}
+.eqm-showcase-overview{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:18px 0}
+.eqm-showcase-overview a{display:block;padding:12px;border:1px solid #e1e8ed;border-radius:10px;background:#fff;color:#17354b;text-decoration:none}
+.eqm-showcase-overview b{display:block;margin-bottom:4px;font-size:12px}
+.eqm-showcase-overview small{color:#687b89;font-size:10px}
+@media(max-width:1050px){.eqm-showcase-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.eqm-showcase-overview{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){.eqm-showcase-section{padding:13px;margin:22px 0 14px}.eqm-showcase-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.eqm-showcase-body{padding:9px}.eqm-showcase-card h3{font-size:12px}.eqm-showcase-description{font-size:10px}.eqm-showcase-overview{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:380px){.eqm-showcase-grid{grid-template-columns:1fr}}
+
+.eqm-live-product-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.eqm-live-product-card{padding:16px;border:1px solid #dce5eb;border-radius:12px;background:#fff}.eqm-live-product-label{margin-bottom:9px;color:#23614d;font-size:9px;font-weight:900;letter-spacing:.07em}.eqm-live-product-card h3{margin:0 0 8px;color:#17354b;font-size:14px}.eqm-live-product-card p{margin:0 0 10px;color:#607281;font-size:11px;line-height:1.5}.eqm-live-product-card strong{display:block;color:#17354b;font-size:13px}.eqm-live-product-card small{display:block;margin-top:5px;color:#82909a;font-size:10px}@media(max-width:700px){.eqm-live-product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:380px){.eqm-live-product-grid{grid-template-columns:1fr}}
