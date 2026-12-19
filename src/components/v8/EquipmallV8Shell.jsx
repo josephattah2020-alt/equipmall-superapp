@@ -39,6 +39,8 @@ const SubscriptionGateModal = lazy(() => import('./SubscriptionBillingHub.jsx').
 const SocialSyndicationModal = lazy(() => import('./SocialSyndicationModal.jsx'));
 const AiSmartSourcingModal = lazy(() => import('./AiSmartSourcingModal.jsx'));
 const SellerSpacePanel = lazy(() => import('./SellerSpacePanel.jsx'));
+const UnifiedAccountPortal = lazy(() => import('./UnifiedAccountPortal.jsx'));
+import { AUTH_EVENT, loadAuthUser } from '../../services/equipmallCloudSync';
 const DeliveryPodPanel = lazy(() => import('./DeliveryPodPanel.jsx'));
 import EquipmallProFooter from './EquipmallProFooter.jsx';
 const EquipmallEarnHub = lazy(() => import('./EquipmallEarnHub.jsx'));
@@ -496,6 +498,18 @@ export default function EquipmallV8Shell({
   const [showAdminOverlay, setShowAdminOverlay] = useState(false);
   const [v11SyncTick, setV11SyncTick] = useState(0);
   const [accountSubView, setAccountSubView] = useState('seller'); // seller | plans | pod | audit
+  const [headerUser, setHeaderUser] = useState(() => loadAuthUser());
+  useEffect(() => {
+    const syncAuth = () => setHeaderUser(loadAuthUser());
+    window.addEventListener(AUTH_EVENT, syncAuth);
+    try {
+      const u = new URL(window.location.href);
+      if (u.searchParams.get('tab') === 'account' || window.location.hash.includes('access_token=')) {
+        setTab('account');
+      }
+    } catch {}
+    return () => window.removeEventListener(AUTH_EVENT, syncAuth);
+  }, []);
 
   useEffect(() => {
     const t = window.setTimeout(() => {
@@ -1391,12 +1405,31 @@ export default function EquipmallV8Shell({
             </button>
               <button
                 type="button"
-                onClick={openAdminAction}
-                title="Tour de Contrôle Admin (PIN)"
-                aria-label="Ouvrir Admin"
-                style={{ width: 34, height: 34, borderRadius: 9, border: '1px solid #334155', background: '#1e293b', color: '#e2e8f0', fontSize: 14, cursor: 'pointer', display: 'grid', placeItems: 'center' }}
+                onClick={() => {
+                  setTab('account');
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }}
+                title={headerUser ? `Connecté : ${headerUser.fullName}` : 'Connexion / Inscription (Tous acteurs & Admin)'}
+                aria-label="Mon compte et connexion"
+                style={{
+                  height: 34,
+                  padding: '0 10px',
+                  borderRadius: 9,
+                  border: '1px solid rgba(255,255,255,0.22)',
+                  background: headerUser ? 'linear-gradient(135deg,#4f46e5,#7c3aed)' : '#1e293b',
+                  color: '#fff',
+                  fontSize: 12,
+                  fontWeight: 800,
+                  cursor: 'pointer',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: 5,
+                  whiteSpace: 'nowrap',
+                  flexShrink: 0,
+                }}
               >
-                ⚙️
+                <Icon name="user" size={14} />
+                <span>{headerUser ? String(headerUser.fullName || 'Compte').split(' ')[0].slice(0, 10) : tV8(activeLang, 'navAccount')}</span>
               </button>
               <button
                 type="button"
@@ -2794,22 +2827,20 @@ export default function EquipmallV8Shell({
         {/* VUE COMPTE, ADMIN & AUDIT */}
         {tab === 'account' && (
           <section style={{ display: 'grid', gap: 14 }}>
-            <div style={{ background: '#0f172a', color: '#fff', borderRadius: 16, padding: 14, display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 10 }}>
-              <div>
-                <div style={{ fontSize: 14, fontWeight: 800 }}>Administration EQUIPMALL</div>
-                <div style={{ fontSize: 11.5, color: '#94a3b8' }}>Catalogue 15 divisions, EULE, Finance, Connect & Gouvernance</div>
-              </div>
-              <div style={{ display: 'flex', gap: 8 }}>
-                <button
-                  type="button"
-                  onClick={openAdminAction}
-                  style={{ padding: '8px 14px', borderRadius: 10, border: 'none', background: '#4f46e5', color: '#fff', fontSize: 12, fontWeight: 700, cursor: 'pointer' }}
-                >
-                  Ouvrir Admin
-                </button>
-
-              </div>
-            </div>
+            <SafeBoundary>
+              <Suspense fallback={<LazyFallback />}>
+                <UnifiedAccountPortal
+                  defaultCountry={localCountry}
+                  onSelectSubView={(v) => setAccountSubView(v)}
+                  onOpenAdmin={openAdminAction}
+                  onOpenBilling={() => {
+                    setTab('billing');
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  }}
+                  onNotify={showToast}
+                />
+              </Suspense>
+            </SafeBoundary>
 
             <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
               {[

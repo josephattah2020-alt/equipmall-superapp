@@ -1,3 +1,4 @@
+import { signInWithEmailPassword, startOAuthLogin, getSupabaseEnv } from '../services/equipmallCloudSync';
 import React, { useState, useEffect, useMemo, useRef } from 'react';
 import '../styles/adminEnterprise.css';
 import { ADS_INIT, ADMINS_INIT, MKTS_INIT } from '../data/adminSeed.js';
@@ -16,7 +17,7 @@ import AdminEulePanel from './admin/AdminEulePanel.jsx';
 import AdminV6LegacySuitePanel from './admin/AdminV6LegacySuitePanel.jsx';
 import AdminEnterpriseControlTower, { ENTERPRISE_ROLES_V9 } from './admin/AdminEnterpriseControlTower.jsx';
 import AdminEcosystem50Modules, { NATIVE_MODULES_50, loadNative50State } from './admin/AdminEcosystem50Modules.jsx';
-import { loadSecurityPolicy } from '../services/transversalEngine.ts';
+import { loadSecurityPolicy, saveSecurityPolicy } from '../services/transversalEngine.ts';
 import AdminV11TotalControlTower from './admin/AdminV11TotalControlTower.jsx';
 import AdminV6BridgePanel from './admin/AdminV6BridgePanel.jsx';
 import AdminV12IndustrialPanel from './admin/AdminV12IndustrialPanel.jsx';
@@ -129,6 +130,22 @@ export default function AdminSuite({ products = [], setProducts, onExit, onClose
   const [activeRole, setActiveRole] = useState('super_admin');
   const [pinInput, setPinInput] = useState('');
   const [pinError, setPinError] = useState('');
+  const [admEmail, setAdmEmail] = useState('');
+  const [admPassword, setAdmPassword] = useState('');
+  const [admCaptcha, setAdmCaptcha] = useState(() => {
+    const a = 3 + Math.floor(Math.random() * 8);
+    const b = 2 + Math.floor(Math.random() * 9);
+    return { a, b, sum: a + b };
+  });
+  const [admCaptchaAns, setAdmCaptchaAns] = useState('');
+  const [admFailCount, setAdmFailCount] = useState(0);
+  const [admLockUntil, setAdmLockUntil] = useState(0);
+  const [admBusy, setAdmBusy] = useState(false);
+  const [showPinModal, setShowPinModal] = useState(false);
+  const [curPinInput, setCurPinInput] = useState('');
+  const [newPinInput, setNewPinInput] = useState('');
+  const [confirmPinInput, setConfirmPinInput] = useState('');
+  const [pinChangeMsg, setPinChangeMsg] = useState('');
   const [unlocked, setUnlocked] = useState(() => {
     try {
       const pol = loadSecurityPolicy();
@@ -338,6 +355,14 @@ export default function AdminSuite({ products = [], setProducts, onExit, onClose
         >
           🔒 Verrouiller Console (PIN)
         </button>
+        <button
+          type="button"
+          className="eqm-btn"
+          onClick={() => { setShowPinModal(true); setPinChangeMsg(''); setCurPinInput(''); setNewPinInput(''); setConfirmPinInput(''); }}
+          style={{ width: '100%', marginTop: 6, background: '#1e293b', color: '#fde68a', border: '1px solid #475569' }}
+        >
+          🔑 Changer le PIN Admin
+        </button>
       </div>
       <input
         value={menuSearch}
@@ -402,39 +427,146 @@ export default function AdminSuite({ products = [], setProducts, onExit, onClose
 
   if (!unlocked) {
     const policy = loadSecurityPolicy();
-    const handleUnlock = (e) => {
-      e.preventDefault();
-      if (pinInput.trim() === String(policy.adminPin || '2025')) {
-        try { sessionStorage.setItem('eqm_v9_admin_unlocked', '1'); } catch {}
-        setUnlocked(true);
-        setPinError('');
-        setPinInput('');
-        addLog(`Console déverrouillée par PIN (${activeRole})`);
-      } else {
-        setPinError('Code PIN incorrect (PIN par défaut : 2025).');
-      }
+    const expectedPin = String(policy.adminPin || '2025');
+    const sbEnv = getSupabaseEnv();
+
+    const refreshAdmCaptcha = () => {
+      const a = 3 + Math.floor(Math.random() * 8);
+      const b = 2 + Math.floor(Math.random() * 9);
+      setAdmCaptcha({ a, b, sum: a + b });
+      setAdmCaptchaAns('');
     };
+
+    const handleUnlock = async (e) => {
+      e.preventDefault();
+      setPinError('');
+      if (Date.now() < admLockUntil) {
+        const secs = Math.ceil((admLockUntil - Date.now()) / 1000);
+        setPinError(`Trop de tentatives. Réessayez dans ${secs} s.`);
+        return;
+      }
+      if (Number(admCaptchaAns.trim()) !== admCaptcha.sum) {
+        setPinError('Vérification CAPTCHA incorrecte.');
+        refreshAdmCaptcha();
+        return;
+      }
+      if (!admEmail.trim().includes('@') || admPassword.length < 6) {
+        setPinError('Adresse email administrateur et mot de passe (6+ caractères) requis.');
+        refreshAdmCaptcha();
+        return;
+      }
+      if (pinInput.trim() !== expectedPin) {
+        const nextFails = admFailCount + 1;
+        setAdmFailCount(nextFails);
+        if (nextFails >= 5) {
+          setAdmLockUntil(Date.now() + 30000);
+          setAdmFailCount(0);
+          setPinError('5 échecs consécutifs — accès temporairement verrouillé (30 s).');
+        } else {
+          setPinError('Identifiants ou code PIN administrateur incorrects.');
+        }
+        setPinInput('');
+        refreshAdmCaptcha();
+        return;
+      }
+
+      if (sbEnv.configured) {
+        setAdmBusy(true);
+        const sbRes = await signInWithEmailPassword(admEmail, admPassword);
+        setAdmBusy(false);
+        if (!sbRes.ok) {
+          setPinError(sbRes.error || 'Authentification email/mot de passe refusée par EQUIPMALL-CORE.');
+          refreshAdmCaptcha();
+          return;
+        }
+      }
+
+      try { sessionStorage.setItem('eqm_v9_admin_unlocked', '1'); } catch {}
+      setUnlocked(true);
+      setPinError('');
+      setPinInput('');
+      setAdmPassword('');
+      setAdmFailCount(0);
+      addLog(`Console déverrouillée par authentification forte (${activeRole} · ${admEmail.trim()})`);
+    };
+
     return (
-      <div style={{ minHeight: '80vh', display: 'grid', placeItems: 'center', background: '#0b1120', color: '#fff', padding: 20 }}>
-        <form onSubmit={handleUnlock} style={{ width: '100%', maxWidth: 380, background: '#111827', border: '1px solid #334155', borderRadius: 18, padding: 24, display: 'grid', gap: 12 }}>
-          <div style={{ fontSize: 11, fontWeight: 800, color: '#fde68a', letterSpacing: 0.6 }}>EQUIPMALL V9.0 · ACCÈS SÉCURISÉ</div>
+      <div style={{ minHeight: '82vh', display: 'grid', placeItems: 'center', background: '#0b1120', color: '#fff', padding: 18 }}>
+        <form onSubmit={handleUnlock} style={{ width: '100%', maxWidth: 400, background: '#111827', border: '1px solid #334155', borderRadius: 18, padding: 24, display: 'grid', gap: 11 }}>
+          <div style={{ fontSize: 11, fontWeight: 800, color: '#fde68a', letterSpacing: 0.6 }}>EQUIPMALL V12.10 · ACCÈS ADMINISTRATEUR RENFORCÉ</div>
           <h2 style={{ margin: 0, fontSize: 20, fontWeight: 900 }}>🔒 Tour de Contrôle Admin</h2>
-          <div style={{ fontSize: 12.5, color: '#94a3b8' }}>Sélectionnez votre profil et entrez le code PIN administrateur (défaut : <strong>2025</strong>).</div>
+          <div style={{ fontSize: 12, color: '#94a3b8' }}>Authentification requise : Email, Mot de passe, Code PIN personnel & CAPTCHA.</div>
+
           <select value={activeRole} onChange={(e) => setActiveRole(e.target.value)} style={{ padding: 10, borderRadius: 10, background: '#1e293b', color: '#fff', border: '1px solid #334155', fontWeight: 700 }}>
             {ENTERPRISE_ROLES_V9.map((r) => <option key={r.id} value={r.id}>{r.label}</option>)}
           </select>
+
+          <input
+            type="email"
+            autoComplete="username"
+            value={admEmail}
+            onChange={(e) => setAdmEmail(e.target.value)}
+            placeholder="Adresse email administrateur *"
+            required
+            style={{ padding: 10, borderRadius: 10, background: '#1e293b', color: '#fff', border: '1px solid #475569', fontSize: 13 }}
+          />
+          <input
+            type="password"
+            autoComplete="current-password"
+            value={admPassword}
+            onChange={(e) => setAdmPassword(e.target.value)}
+            placeholder="Mot de passe *"
+            required
+            style={{ padding: 10, borderRadius: 10, background: '#1e293b', color: '#fff', border: '1px solid #475569', fontSize: 13 }}
+          />
           <input
             type="password"
             inputMode="numeric"
+            autoComplete="off"
             value={pinInput}
             onChange={(e) => setPinInput(e.target.value)}
-            placeholder="Code PIN (ex: 2025)"
-            style={{ padding: 11, borderRadius: 10, background: '#1e293b', color: '#fff', border: '1px solid #475569', fontSize: 15, letterSpacing: 4, textAlign: 'center', fontWeight: 800 }}
+            placeholder="Code PIN administrateur *"
+            required
+            style={{ padding: 10, borderRadius: 10, background: '#1e293b', color: '#fff', border: '1px solid #475569', fontSize: 14, letterSpacing: 4, textAlign: 'center', fontWeight: 800 }}
           />
+
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8, background: '#1e293b', padding: '8px 10px', borderRadius: 10, border: '1px solid #334155' }}>
+            <span style={{ fontSize: 12, fontWeight: 800, color: '#fde68a' }}>🛡️ {admCaptcha.a} + {admCaptcha.b} =</span>
+            <input
+              type="number"
+              inputMode="numeric"
+              value={admCaptchaAns}
+              onChange={(e) => setAdmCaptchaAns(e.target.value)}
+              placeholder="?"
+              required
+              style={{ flex: 1, padding: '6px 8px', borderRadius: 8, background: '#0f172a', color: '#fff', border: '1px solid #475569', fontWeight: 800, textAlign: 'center' }}
+            />
+            <button type="button" onClick={refreshAdmCaptcha} style={{ padding: '6px 10px', borderRadius: 8, border: '1px solid #475569', background: '#0f172a', color: '#cbd5e1', cursor: 'pointer' }}>↻</button>
+          </div>
+
           {pinError && <div style={{ color: '#f87171', fontSize: 12, fontWeight: 700 }}>{pinError}</div>}
-          <button type="submit" style={{ padding: 11, borderRadius: 10, border: 'none', background: '#6d28d9', color: '#fff', fontWeight: 800, fontSize: 14, cursor: 'pointer' }}>
-            Déverrouiller la Console
+
+          <button type="submit" disabled={admBusy} style={{ padding: 11, borderRadius: 10, border: 'none', background: '#6d28d9', color: '#fff', fontWeight: 800, fontSize: 14, cursor: 'pointer' }}>
+            {admBusy ? 'Vérification...' : 'Déverrouiller la Console'}
           </button>
+
+          <button
+            type="button"
+            onClick={() => {
+              const r = startOAuthLogin('google', 'admin');
+              if (!r.started) setPinError(r.message);
+            }}
+            style={{ padding: 10, borderRadius: 10, border: '1px solid #475569', background: '#fff', color: '#0f172a', fontWeight: 800, fontSize: 13, cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8 }}
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="#4285F4" d="M23.5 12.27c0-.85-.08-1.67-.22-2.45H12v4.64h6.46a5.52 5.52 0 0 1-2.4 3.62v3h3.88c2.27-2.09 3.56-5.17 3.56-8.81z" />
+              <path fill="#34A853" d="M12 24c3.24 0 5.95-1.07 7.94-2.91l-3.88-3c-1.08.72-2.45 1.15-4.06 1.15-3.12 0-5.77-2.11-6.72-4.95H1.28v3.1A12 12 0 0 0 12 24z" />
+              <path fill="#FBBC05" d="M5.28 14.29A7.18 7.18 0 0 1 4.9 12c0-.8.14-1.57.38-2.29V6.61H1.28A12 12 0 0 0 0 12c0 1.94.46 3.77 1.28 5.39l4-3.1z" />
+              <path fill="#EA4335" d="M12 4.76c1.76 0 3.34.61 4.58 1.8l3.44-3.44C17.95 1.19 15.24 0 12 0A12 12 0 0 0 1.28 6.61l4 3.1C6.23 6.87 8.88 4.76 12 4.76z" />
+            </svg>
+            Continuer avec Google
+          </button>
+
           {typeof handleExit === 'function' && (
             <button type="button" onClick={handleExit} style={{ padding: 9, borderRadius: 10, border: '1px solid #334155', background: 'transparent', color: '#cbd5e1', fontWeight: 700, cursor: 'pointer' }}>
               ← Retour au site
@@ -714,6 +846,47 @@ export default function AdminSuite({ products = [], setProducts, onExit, onClose
         subtitle={lightbox?.subtitle}
         onClose={() => setLightbox(null)}
       />
+      {showPinModal && (
+        <div style={{ position: 'fixed', inset: 0, background: 'rgba(2,6,23,0.75)', zIndex: 9999, display: 'grid', placeItems: 'center', padding: 16 }}>
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              const pol = loadSecurityPolicy();
+              const activePin = String(pol.adminPin || '2025');
+              if (curPinInput.trim() !== activePin) {
+                setPinChangeMsg('❌ Code PIN actuel incorrect.');
+                return;
+              }
+              if (!/^\d{4,8}$/.test(newPinInput.trim())) {
+                setPinChangeMsg('❌ Le nouveau PIN doit contenir 4 à 8 chiffres.');
+                return;
+              }
+              if (newPinInput.trim() !== confirmPinInput.trim()) {
+                setPinChangeMsg('❌ La confirmation ne correspond pas.');
+                return;
+              }
+              saveSecurityPolicy({ ...pol, adminPin: newPinInput.trim(), requirePinOnOpen: true });
+              addLog('Code PIN administrateur modifié avec succès');
+              setPinChangeMsg('✅ Nouveau code PIN enregistré !');
+              setCurPinInput('');
+              setNewPinInput('');
+              setConfirmPinInput('');
+              setTimeout(() => setShowPinModal(false), 1200);
+            }}
+            style={{ width: '100%', maxWidth: 360, background: '#111827', color: '#fff', border: '1px solid #334155', borderRadius: 16, padding: 20, display: 'grid', gap: 10 }}
+          >
+            <h3 style={{ margin: 0, fontSize: 16, fontWeight: 900 }}>🔑 Modifier le code PIN Admin</h3>
+            <input type="password" inputMode="numeric" value={curPinInput} onChange={(e) => setCurPinInput(e.target.value)} placeholder="PIN actuel *" required style={{ padding: 10, borderRadius: 9, background: '#1e293b', color: '#fff', border: '1px solid #475569' }} />
+            <input type="password" inputMode="numeric" value={newPinInput} onChange={(e) => setNewPinInput(e.target.value)} placeholder="Nouveau PIN (4 à 8 chiffres) *" required style={{ padding: 10, borderRadius: 9, background: '#1e293b', color: '#fff', border: '1px solid #475569' }} />
+            <input type="password" inputMode="numeric" value={confirmPinInput} onChange={(e) => setConfirmPinInput(e.target.value)} placeholder="Confirmer le nouveau PIN *" required style={{ padding: 10, borderRadius: 9, background: '#1e293b', color: '#fff', border: '1px solid #475569' }} />
+            {pinChangeMsg && <div style={{ fontSize: 12, fontWeight: 700, color: pinChangeMsg.startsWith('✅') ? '#4ade80' : '#f87171' }}>{pinChangeMsg}</div>}
+            <div style={{ display: 'flex', gap: 8 }}>
+              <button type="submit" style={{ flex: 1, padding: 10, borderRadius: 9, border: 'none', background: '#4f46e5', color: '#fff', fontWeight: 800, cursor: 'pointer' }}>Enregistrer</button>
+              <button type="button" onClick={() => setShowPinModal(false)} style={{ padding: '10px 14px', borderRadius: 9, border: '1px solid #475569', background: 'transparent', color: '#cbd5e1', fontWeight: 700, cursor: 'pointer' }}>Fermer</button>
+            </div>
+          </form>
+        </div>
+      )}
     </div>
   );
 }

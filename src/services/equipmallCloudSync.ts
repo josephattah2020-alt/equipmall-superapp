@@ -172,3 +172,125 @@ export async function pushTableRowToCloud(table: string, row: Record<string, any
 export function signOutUser(): void {
   saveAuthUser(null);
 }
+
+
+/* ============================================================================
+ * V12.10 — Connexion Email/Mot de passe + OAuth (Google, Apple, Facebook) Supabase
+ * ============================================================================ */
+
+export async function signInWithEmailPassword(
+  email: string,
+  password: string
+): Promise<{ ok: boolean; user?: EquipmallUserProfile; accessToken?: string; error?: string }> {
+  const env = getSupabaseEnv();
+  const cleanEmail = String(email || '').trim().toLowerCase();
+  if (!cleanEmail.includes('@') || !password || password.length < 6) {
+    return { ok: false, error: 'Adresse email valide et mot de passe (6+ caractères) requis.' };
+  }
+  if (!env.configured) {
+    return { ok: false, error: 'Connexion Cloud Supabase non configurée sur cet environnement.' };
+  }
+  try {
+    const res = await fetch(`${env.url}/auth/v1/token?grant_type=password`, {
+      method: 'POST',
+      headers: {
+        apikey: env.anonKey,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ email: cleanEmail, password }),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || !data?.access_token) {
+      return {
+        ok: false,
+        error: data?.error_description || data?.msg || 'Identifiants email ou mot de passe invalides.',
+      };
+    }
+    const meta = data?.user?.user_metadata || {};
+    const existing = loadAuthUser();
+    const profile: EquipmallUserProfile = {
+      id: data?.user?.id || existing?.id || `USR-${Date.now().toString(36).toUpperCase()}`,
+      fullName: String(meta.full_name || existing?.fullName || cleanEmail.split('@')[0]),
+      companyName: String(meta.company_name || existing?.companyName || ''),
+      email: cleanEmail,
+      phone: String(meta.phone || existing?.phone || ''),
+      country: String(meta.country || existing?.country || 'TG'),
+      city: String(meta.city || existing?.city || ''),
+      role: (meta.role || existing?.role || 'client') as EquipmallUserProfile['role'],
+      kybStatus: existing?.kybStatus || 'pending',
+      nif: existing?.nif || '',
+      accessToken: data.access_token,
+      cloudSynced: true,
+      createdAt: existing?.createdAt || new Date().toISOString(),
+    };
+    saveAuthUser(profile);
+    return { ok: true, user: profile, accessToken: data.access_token };
+  } catch {
+    return { ok: false, error: 'Erreur réseau lors de la connexion. Vérifiez votre connexion internet.' };
+  }
+}
+
+export function startOAuthLogin(
+  provider: 'google' | 'facebook' | 'apple',
+  desiredRole: string = 'client'
+): { started: boolean; message: string } {
+  const env = getSupabaseEnv();
+  try {
+    sessionStorage.setItem('eqm_v1210_pending_role', desiredRole);
+  } catch {}
+  if (!env.configured) {
+    return {
+      started: false,
+      message: `Connexion ${provider.toUpperCase()} prête : configurez VITE_SUPABASE_URL / VITE_SUPABASE_ANON_KEY et activez le fournisseur ${provider} dans Supabase Auth.`,
+    };
+  }
+  const redirectTo = `${window.location.origin}/?tab=account&oauth=${provider}`;
+  const authUrl = `${env.url}/auth/v1/authorize?provider=${encodeURIComponent(provider)}&redirect_to=${encodeURIComponent(redirectTo)}`;
+  window.location.href = authUrl;
+  return { started: true, message: `Redirection vers ${provider}...` };
+}
+
+export async function consumeOAuthCallbackIfPresent(): Promise<EquipmallUserProfile | null> {
+  if (typeof window === 'undefined') return null;
+  const hash = window.location.hash || '';
+  if (!hash.includes('access_token=')) return null;
+  const params = new URLSearchParams(hash.replace(/^#/, ''));
+  const accessToken = params.get('access_token');
+  if (!accessToken) return null;
+  const env = getSupabaseEnv();
+  if (!env.configured) return null;
+  try {
+    const res = await fetch(`${env.url}/auth/v1/user`, {
+      headers: {
+        apikey: env.anonKey,
+        Authorization: `Bearer ${accessToken}`,
+      },
+    });
+    if (!res.ok) return null;
+    const u = await res.json();
+    const meta = u?.user_metadata || {};
+    let pendingRole = 'client';
+    try { pendingRole = sessionStorage.getItem('eqm_v1210_pending_role') || 'client'; } catch {}
+    const mappedRole = (['client', 'seller', 'driver', 'admin'].includes(pendingRole) ? pendingRole : 'client') as EquipmallUserProfile['role'];
+    const profile: EquipmallUserProfile = {
+      id: u.id || `OAUTH-${Date.now().toString(36).toUpperCase()}`,
+      fullName: String(meta.full_name || meta.name || u.email?.split('@')[0] || 'Utilisateur EQUIPMALL'),
+      companyName: String(meta.company_name || ''),
+      email: String(u.email || ''),
+      phone: String(u.phone || meta.phone || ''),
+      country: String(meta.country || 'TG'),
+      city: String(meta.city || ''),
+      role: mappedRole,
+      kybStatus: 'pending',
+      accessToken,
+      cloudSynced: true,
+      createdAt: new Date().toISOString(),
+    };
+    saveAuthUser(profile);
+    // Nettoyer le token de l'URL
+    window.history.replaceState({}, document.title, window.location.pathname + '?tab=account');
+    return profile;
+  } catch {
+    return null;
+  }
+}
