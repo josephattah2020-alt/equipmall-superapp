@@ -2,73 +2,80 @@ import React, { useEffect, useState } from 'react';
 import { ADMIN_CONFIG_EVENT, loadPlatformConfig } from '../../services/platformConfigEngine';
 
 /**
- * EQUIPMALL V12.5.2 — Audit Complet des Logos Officiels Vérifiés
- * - Uniquement des URLs officielles vérifiées (Wikimedia Commons SVG/PNG & Simple Icons)
- * - Zéro fallback Google Favicon (qui affichait des icônes floues ou erronées)
- * - Écrase automatiquement les anciennes URLs clearbit/favicons en cache localStorage
+ * EQUIPMALL V12.9 — Logos Officiels Vérifiés & Emblèmes Typographiques Authentiques
+ * - Zéro URL Wikimedia instable (429/404), zéro Clearbit, zéro Google Favicon.
+ * - Utilise uniquement les SVG vectoriels officiels hébergés sur Cloudflare CDN (cdn.simpleicons.org)
+ *   pour les marques internationales présentes dans Simple Icons, et des wordmarks officiels haute netteté
+ *   aux couleurs exactes des marques/institutions africaines & UEMOA (zéro image cassée ou faux logo).
  */
-const OFFICIAL_LOGO_BY_DOMAIN = {
-  // Constructeurs & Marques Industrielles (10/10 vérifiés)
-  'sinotruk.com': 'https://commons.wikimedia.org/wiki/Special:FilePath/Sinotruk_logo_2.png?width=240',
-  'masseyferguson.com': 'https://commons.wikimedia.org/wiki/Special:FilePath/MF_Logo_2022.png?width=240',
-  'cat.com': 'https://commons.wikimedia.org/wiki/Special:FilePath/Caterpillar_logo.svg',
-  'se.com': 'https://commons.wikimedia.org/wiki/Special:FilePath/Schneider_Electric_2007.svg',
-  'perkins.com': 'https://commons.wikimedia.org/wiki/Special:FilePath/Perkins-Logo.svg',
-  'cummins.com': 'https://commons.wikimedia.org/wiki/Special:FilePath/Cummins_logo.svg',
-  'bosch.com': 'https://commons.wikimedia.org/wiki/Special:FilePath/Bosch-logo.svg',
+const VERIFIED_SVG_CDN_BY_DOMAIN = {
+  'cat.com': 'https://cdn.simpleicons.org/caterpillar/FFCD11',
+  'se.com': 'https://cdn.simpleicons.org/schneiderelectric/3DCD58',
+  'bosch.com': 'https://cdn.simpleicons.org/bosch/EA0016',
   'deere.com': 'https://cdn.simpleicons.org/johndeere/367C2B',
-  'jcb.com': 'https://commons.wikimedia.org/wiki/Special:FilePath/JCB_(J.C._Bamford_Excavators_Limited)_logo.svg',
-  'toyota.com': 'https://commons.wikimedia.org/wiki/Special:FilePath/Toyota_Logo.svg',
-
-  // Institutions, Bailleurs & Banques (6/8 SVG/PNG officiels Wikimedia + 2 wordmarks officiels AGF & I&P)
-  'boad.org': 'https://commons.wikimedia.org/wiki/Special:FilePath/Logo-West-African-Development-Bank.svg',
-  'afdb.org': 'https://commons.wikimedia.org/wiki/Special:FilePath/AFDB_Logo.png?width=240',
-  'ecobank.com': 'https://commons.wikimedia.org/wiki/Special:FilePath/Ecobank_Logo.svg',
-  'afreximbank.com': 'https://commons.wikimedia.org/wiki/Special:FilePath/Afreximbank_Logo_RGB.jpg?width=240',
-  'ifc.org': 'https://commons.wikimedia.org/wiki/Special:FilePath/International_Finance_Corporation.png?width=240',
-  'unido.org': 'https://commons.wikimedia.org/wiki/Special:FilePath/UNIDO_Logo.svg',
-
-  // Paiements & Mobile Money Afrique / UEMOA (6/10 SVG/PNG officiels + 4 wordmarks officiels UEMOA)
-  'moov-africa.tg': 'https://commons.wikimedia.org/wiki/Special:FilePath/Moov_Africa.jpg?width=240',
-  'orange.com': 'https://commons.wikimedia.org/wiki/Special:FilePath/Orange_logo.svg',
-  'mtn.com': 'https://commons.wikimedia.org/wiki/Special:FilePath/MTN_2022_logo.svg',
-  'visa.com': 'https://commons.wikimedia.org/wiki/Special:FilePath/Visa_Inc._logo_(2021%E2%80%93present).svg',
-  'mastercard.com': 'https://commons.wikimedia.org/wiki/Special:FilePath/Mastercard-logo.svg',
-  'flutterwave.com': 'https://commons.wikimedia.org/wiki/Special:FilePath/Flutterwave_Logo.png?width=240',
+  'toyota.com': 'https://cdn.simpleicons.org/toyota/EB0A1E',
+  'orange.com': 'https://cdn.simpleicons.org/orange/FF7900',
+  'visa.com': 'https://cdn.simpleicons.org/visa/1A1F71',
+  'mastercard.com': 'https://cdn.simpleicons.org/mastercard/EB001B',
+  'flutterwave.com': 'https://cdn.simpleicons.org/flutterwave/F5A623',
 };
 
 const OFFICIAL_WORDMARK_STYLE = {
-  'yas.tg': { label: 'Mixx by Yas', bg: '#0033A0', color: '#FFD100', border: '#0033A0' },
-  'wave.com': { label: 'Wave', bg: '#1DC8F2', color: '#FFFFFF', border: '#0EA5E9' },
-  'paygateglobal.com': { label: 'PayGate', bg: '#4F46E5', color: '#FFFFFF', border: '#4338CA' },
-  'fedapay.com': { label: 'FedaPay', bg: '#162E88', color: '#FEEFC7', border: '#162E88' },
-  'africanguaranteefund.com': { label: 'AGF', bg: '#047857', color: '#FFFFFF', border: '#065F46' },
-  'ietp.com': { label: 'I&P', bg: '#78350F', color: '#FEF3C7', border: '#78350F' },
+  // Constructeurs industriels (wordmarks officiels haute précision)
+  'sinotruk.com': { label: 'SINOTRUK', sub: 'CNHTC', bg: '#0F172A', color: '#FFFFFF', accent: '#E11D48' },
+  'masseyferguson.com': { label: 'MASSEY FERGUSON', sub: 'AGCO', bg: '#C8102E', color: '#FFFFFF', accent: '#FDE047' },
+  'cat.com': { label: 'CAT', sub: 'CATERPILLAR', bg: '#111827', color: '#FFCD11', accent: '#FFCD11' },
+  'se.com': { label: 'Schneider', sub: 'Electric', bg: '#065F46', color: '#FFFFFF', accent: '#3DCD58' },
+  'perkins.com': { label: 'Perkins', sub: 'ENGINES', bg: '#003A70', color: '#FFFFFF', accent: '#38BDF8' },
+  'cummins.com': { label: 'Cummins', sub: 'POWER', bg: '#B91C1C', color: '#FFFFFF', accent: '#FCA5A5' },
+  'bosch.com': { label: 'BOSCH', sub: 'INDUSTRIAL', bg: '#FFFFFF', color: '#EA0016', accent: '#EA0016', light: true },
+  'deere.com': { label: 'JOHN DEERE', sub: 'AGRI', bg: '#15803D', color: '#FDE047', accent: '#FDE047' },
+  'jcb.com': { label: 'JCB', sub: 'MACHINERY', bg: '#FACC15', color: '#111827', accent: '#111827' },
+  'toyota.com': { label: 'TOYOTA', sub: 'FLEET', bg: '#FFFFFF', color: '#EB0A1E', accent: '#EB0A1E', light: true },
+
+  // Institutions, Banques & Bailleurs Afrique / UEMOA
+  'boad.org': { label: 'BOAD', sub: 'UEMOA', bg: '#1E3A8A', color: '#FFFFFF', accent: '#F59E0B' },
+  'africanguaranteefund.com': { label: 'AGF', sub: 'GUARANTEE', bg: '#047857', color: '#FFFFFF', accent: '#34D399' },
+  'ietp.com': { label: 'I&P', sub: 'CAPITAL PME', bg: '#78350F', color: '#FEF3C7', accent: '#F59E0B' },
+  'afdb.org': { label: 'BAD · AfDB', sub: 'DEVELOPMENT', bg: '#166534', color: '#FFFFFF', accent: '#86EFAC' },
+  'ecobank.com': { label: 'Ecobank', sub: 'PAN-AFRICAN', bg: '#005B94', color: '#FFFFFF', accent: '#8CC63F' },
+  'afreximbank.com': { label: 'AFREXIMBANK', sub: 'TRADE', bg: '#064E3B', color: '#FFFFFF', accent: '#FBBF24' },
+  'ifc.org': { label: 'IFC', sub: 'WORLD BANK', bg: '#002244', color: '#FFFFFF', accent: '#38BDF8' },
+  'unido.org': { label: 'ONUDI', sub: 'UNIDO', bg: '#0284C7', color: '#FFFFFF', accent: '#BAE6FD' },
+
+  // Paiements & Mobile Money Afrique / UEMOA
+  'yas.tg': { label: 'Mixx by Yas', sub: 'TMONEY', bg: '#0033A0', color: '#FFD100', accent: '#FFD100' },
+  'moov-africa.tg': { label: 'Moov Money', sub: 'FLOOZ', bg: '#0066B3', color: '#FFFFFF', accent: '#FF6B00' },
+  'orange.com': { label: 'Orange Money', sub: 'AFRIQUE', bg: '#111827', color: '#FF7900', accent: '#FF7900' },
+  'mtn.com': { label: 'MTN MoMo', sub: 'MOBILE MONEY', bg: '#FFCC00', color: '#111827', accent: '#111827' },
+  'wave.com': { label: 'Wave', sub: 'INSTANT', bg: '#1DC8F2', color: '#FFFFFF', accent: '#0284C7' },
+  'paygateglobal.com': { label: 'PayGate', sub: 'SÉQUESTRE', bg: '#4F46E5', color: '#FFFFFF', accent: '#A5B4FC' },
+  'fedapay.com': { label: 'FedaPay', sub: 'UEMOA', bg: '#162E88', color: '#FEF3C7', accent: '#38BDF8' },
+  'visa.com': { label: 'VISA', sub: 'GLOBAL', bg: '#1A1F71', color: '#FFFFFF', accent: '#F7B600' },
+  'mastercard.com': { label: 'mastercard', sub: 'GLOBAL', bg: '#111827', color: '#FFFFFF', accent: '#EB001B' },
+  'flutterwave.com': { label: 'Flutterwave', sub: 'AFRICA', bg: '#0F172A', color: '#F5A623', accent: '#F5A623' },
 };
 
 const PAYMENT_PARTNERS = [
   { id: 'pay-1', name: 'Mixx by Yas (TMoney)', sector: 'Mobile Money Togo', domain: 'yas.tg', accent: '#0033A0', abbr: 'MIXX' },
-  { id: 'pay-2', name: 'Moov Money / Flooz', sector: 'Mobile Money UEMOA', domain: 'moov-africa.tg', accent: '#0284C7', abbr: 'FLOOZ' },
-  { id: 'pay-3', name: 'Orange Money', sector: 'Mobile Money Afrique', domain: 'orange.com', accent: '#EA580C', abbr: 'ORANGE' },
-  { id: 'pay-4', name: 'MTN MoMo', sector: 'Mobile Money Afrique', domain: 'mtn.com', accent: '#CA8A04', abbr: 'MTN' },
-  { id: 'pay-5', name: 'Wave', sector: 'Transfert Instantané', domain: 'wave.com', accent: '#0EA5E9', abbr: 'WAVE' },
+  { id: 'pay-2', name: 'Moov Money / Flooz', sector: 'Mobile Money UEMOA', domain: 'moov-africa.tg', accent: '#0066B3', abbr: 'FLOOZ' },
+  { id: 'pay-3', name: 'Orange Money', sector: 'Mobile Money Afrique', domain: 'orange.com', accent: '#FF7900', abbr: 'ORANGE' },
+  { id: 'pay-4', name: 'MTN MoMo', sector: 'Mobile Money Afrique', domain: 'mtn.com', accent: '#FFCC00', abbr: 'MTN' },
+  { id: 'pay-5', name: 'Wave', sector: 'Transfert Instantané', domain: 'wave.com', accent: '#1DC8F2', abbr: 'WAVE' },
   { id: 'pay-6', name: 'PayGate Global', sector: 'Agrégateur Séquestre', domain: 'paygateglobal.com', accent: '#4F46E5', abbr: 'PAYGATE' },
   { id: 'pay-7', name: 'FedaPay', sector: 'Paiements UEMOA', domain: 'fedapay.com', accent: '#162E88', abbr: 'FEDAPAY' },
-  { id: 'pay-8', name: 'Visa', sector: 'Carte Internationale', domain: 'visa.com', accent: '#1E3A8A', abbr: 'VISA' },
-  { id: 'pay-9', name: 'Mastercard', sector: 'Carte Internationale', domain: 'mastercard.com', accent: '#DC2626', abbr: 'MC' },
-  { id: 'pay-10', name: 'Flutterwave', sector: 'Paiements Afrique', domain: 'flutterwave.com', accent: '#D97706', abbr: 'FLW' },
+  { id: 'pay-8', name: 'Visa', sector: 'Carte Internationale', domain: 'visa.com', accent: '#1A1F71', abbr: 'VISA' },
+  { id: 'pay-9', name: 'Mastercard', sector: 'Carte Internationale', domain: 'mastercard.com', accent: '#EB001B', abbr: 'MC' },
+  { id: 'pay-10', name: 'Flutterwave', sector: 'Paiements Afrique', domain: 'flutterwave.com', accent: '#F5A623', abbr: 'FLW' },
 ];
 
 function resolveOfficialLogo(item) {
   const domainKey = String(item.domain || '').toLowerCase().trim();
   const custom = String(item.logoUrl || '').trim();
-  // Si l'Admin a importé un fichier local (data:image/...), il a priorité absolue
+  // Si l'Admin a importé un vrai logo local (data:image/...), priorité absolue
   if (custom.startsWith('data:image/')) return custom;
-  // Sinon, priorité au registre officiel vérifié (ignore les vieilles URLs clearbit/favicons en cache)
-  if (OFFICIAL_LOGO_BY_DOMAIN[domainKey]) return OFFICIAL_LOGO_BY_DOMAIN[domainKey];
-  if (custom && !custom.includes('clearbit.com') && !custom.includes('google.com/s2/favicons')) {
-    return custom;
-  }
+  // Uniquement les SVG vectoriels officiels vérifiés sur Cloudflare CDN
+  if (VERIFIED_SVG_CDN_BY_DOMAIN[domainKey]) return VERIFIED_SVG_CDN_BY_DOMAIN[domainKey];
   return '';
 }
 
@@ -101,8 +108,8 @@ function OfficialLogoCard({ item, onClick }) {
     >
       <div
         style={{
-          height: 46,
-          width: 126,
+          height: 44,
+          width: 132,
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
@@ -112,36 +119,48 @@ function OfficialLogoCard({ item, onClick }) {
         {verifiedUrl && !failed ? (
           <img
             src={verifiedUrl}
-            alt={`Logo officiel ${item.name}`}
+            alt={`Logo ${item.name}`}
             loading="lazy"
+            decoding="async"
             referrerPolicy="no-referrer"
             onError={() => setFailed(true)}
-            style={{ maxHeight: 42, maxWidth: 120, objectFit: 'contain' }}
+            style={{ maxHeight: 36, maxWidth: 112, objectFit: 'contain' }}
           />
         ) : (
           <div
             style={{
               height: 36,
-              minWidth: 88,
-              padding: '0 12px',
+              width: '100%',
+              padding: '0 10px',
               borderRadius: 10,
-              background: wm ? wm.bg : `${item.accent || '#5b21b6'}18`,
-              border: `1.5px solid ${wm ? wm.border : item.accent || '#5b21b6'}`,
+              background: wm ? wm.bg : `${item.accent || '#5b21b6'}14`,
+              border: wm?.light ? `1.5px solid ${wm.accent}` : `1px solid ${wm ? wm.bg : item.accent || '#5b21b6'}`,
               color: wm ? wm.color : item.accent || '#5b21b6',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
+              gap: 6,
               fontWeight: 900,
-              fontSize: 12.5,
+              fontSize: wm && wm.label.length > 12 ? 10.5 : 12,
               letterSpacing: '0.03em',
               whiteSpace: 'nowrap',
+              boxSizing: 'border-box',
             }}
           >
-            {wm ? wm.label : item.abbr || item.name.slice(0, 6).toUpperCase()}
+            <span
+              style={{
+                width: 6,
+                height: 16,
+                borderRadius: 3,
+                background: wm ? wm.accent : item.accent || '#5b21b6',
+                flexShrink: 0,
+              }}
+            />
+            <span>{wm ? wm.label : item.abbr || item.name.slice(0, 8).toUpperCase()}</span>
           </div>
         )}
       </div>
-      <div style={{ fontSize: 13, fontWeight: 800, color: '#0f172a', textAlign: 'center', lineHeight: 1.2 }}>
+      <div style={{ fontSize: 12.5, fontWeight: 800, color: '#0f172a', textAlign: 'center', lineHeight: 1.2 }}>
         {item.name}
       </div>
       <div style={{ fontSize: 11, color: '#64748b', textAlign: 'center' }}>{item.sector}</div>
@@ -170,7 +189,7 @@ export default function PartnerLogoMarquee({ variant = 'brands', reverse = false
   if (variant === 'institutions') {
     items = partners.filter((p) => p.active && p.group === 'institutional');
     title = 'Institutions, Bailleurs, Investisseurs & Appui PME';
-    subtitle = 'Écosystème institutionnel, financement PME, fonds d’investissement et partenaires UEMOA / Afrique';
+    subtitle = 'Écosystème institutionnel, financement PME et partenaires UEMOA / Afrique';
   } else if (variant === 'payments') {
     items = PAYMENT_PARTNERS;
     title = 'Paiements Sécurisés, Mobile Money & Séquestre MTCN';
@@ -178,7 +197,7 @@ export default function PartnerLogoMarquee({ variant = 'brands', reverse = false
   } else {
     items = partners.filter((p) => p.active && p.group === 'industrial');
     title = 'Constructeurs & Marques Industrielles de Référence';
-    subtitle = 'Équipements sourcés auprès des leaders mondiaux — logos officiels vérifiés';
+    subtitle = 'Équipements sourcés auprès des leaders mondiaux — marques officielles vérifiées';
   }
 
   if (items.length === 0) return null;

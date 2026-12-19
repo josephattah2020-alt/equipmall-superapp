@@ -124,10 +124,10 @@ export const DEFAULT_PLATFORM_CONFIG: PlatformAdminConfig = {
     metaDescription: 'Achetez, louez, financez par e-Livret séquestré et sourcez vos équipements industriels, machines, pièces détachées, matériaux, services et fret en Afrique de l’Ouest.',
     keywords: 'EQUIPMALL, HorizonXpert, marketplace B2B Afrique, machines industrielles Togo, Mali, UEMOA, pièces de rechange, location engins BTP, e-Livret tontine, paiement séquestre MTCN, annuaire entreprises Afrique',
     robotsDirective: 'index, follow, max-image-preview:large',
-    canonicalUrl: 'https://equipmall-horizonxpert.netlify.app/',
+    canonicalUrl: 'https://equipmall-superapp.phattah6.workers.dev/',
     ogTitle: 'EQUIPMALL — 10 Marketplaces Professionnelles & e-Livret Séquestré',
     ogDescription: 'Produits, Machines, Matériaux, Pièces & SAV, Services, Location, Fret, Appels d’Offres, Emplois et SaaS sur un seul écosystème vérifié.',
-    ogImage: 'https://equipmall-horizonxpert.netlify.app/assets/marketplaces/items/preset-prj-01.jpg',
+    ogImage: 'https://equipmall-superapp.phattah6.workers.dev/assets/marketplaces/items/preset-prj-01.jpg',
     ogType: 'website',
     twitterCard: 'summary_large_image',
     twitterHandle: '@equipmall',
@@ -216,7 +216,13 @@ export function loadPlatformConfig(): PlatformAdminConfig {
         seoSocial: { ...DEFAULT_PLATFORM_CONFIG.seoSocial, ...(parsed.seoSocial || {}) },
         aiSourcing: { ...DEFAULT_PLATFORM_CONFIG.aiSourcing, ...(parsed.aiSourcing || {}) },
         cloud: { ...DEFAULT_PLATFORM_CONFIG.cloud, ...(parsed.cloud || {}) },
-        partners: Array.isArray(parsed.partners) && parsed.partners.length ? parsed.partners : DEFAULT_PARTNERS_V11,
+        partners: Array.isArray(parsed.partners) && parsed.partners.length
+          ? parsed.partners.map((p: any) => {
+              const u = String(p?.logoUrl || '');
+              const isStale = u && !u.startsWith('data:image/') && (u.includes('clearbit.com') || u.includes('google.com/s2/favicons') || u.includes('wikimedia.org'));
+              return isStale ? { ...p, logoUrl: '' } : p;
+            })
+          : DEFAULT_PARTNERS_V11,
         planOverrides: parsed.planOverrides || {},
       };
     }

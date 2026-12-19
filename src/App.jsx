@@ -1,11 +1,11 @@
 import EquipmallV8Shell from './components/v8/EquipmallV8Shell.jsx';
-import EcosystemV8Hub from './components/v8/EcosystemV8Hub.jsx';
+const EcosystemV8Hub = React.lazy(() => import('./components/v8/EcosystemV8Hub.jsx'));
 import { formatProductPrice, isQuoteProduct, getQuoteLabel } from './utils/pricingEngine.ts';
 import { langForCountry } from './utils/countryLangMap.js';
 import { setAutoI18nLang } from './utils/autoI18nEngine.js';
 import { matchesProduct } from './utils/discoveryCore.js';
-import AdminAuthGate from './components/AdminAuthGate.jsx';
-import AdminSuite from './components/AdminSuite.jsx';
+const AdminAuthGate = React.lazy(() => import('./components/AdminAuthGate.jsx'));
+const AdminSuite = React.lazy(() => import('./components/AdminSuite.jsx'));
 import BrandsBar from './components/BrandsBar.jsx';
 import BrandLogo from './components/BrandLogo.jsx';
 import React, { useEffect, useMemo, useState } from 'react';
@@ -16,7 +16,7 @@ import ProductDetailModal, { prodImg } from './components/ProductDetailModal.jsx
 import Footer from './components/Footer.jsx';
 import ShowcaseSections from './components/ShowcaseSections.jsx';
 import AdvancedServicesBar from './components/AdvancedServicesBar.jsx';
-import AdminDashboard from './components/AdminDashboard.jsx';
+const AdminDashboard = React.lazy(() => import('./components/AdminDashboard.jsx'));
 import VerifyModal from './components/VerifyModal.jsx';
 import PublicationModal from './components/PublicationModal.jsx';
 import { loadI18n } from './utils/i18nEngine.js';
@@ -33,7 +33,7 @@ export default function App(){
   useEffect(() => { setAutoI18nLang(lang); }, [lang]);const tU=UT[lang]||['Catalogue EQUIPMALL','Marketplace Produits','Services Pro','Emplois','SaaS','Annuaire','Produit, secteur, pays...'];
   const [activePub,setActivePub]=useState(null);const [hz,setHz]=useState(true);const [tax,setTax]=useState({});
   const [verifyRef,setVerifyRef]=useState(()=>((location.hash.match(/verify\/([^/?]+)/)||[])[1]||''));
-  useEffect(()=>{loadI18n();},[]);
+  useEffect(()=>{if(lang&&lang!=='fr')loadI18n();},[lang]);
   const [market,setMarket]=useState(LOCAL_MARKETS[0]);
   useEffect(() => {
     const targetLang = langForCountry(market?.code || market?.name);
@@ -77,7 +77,7 @@ if(tax.country&&p.country!==tax.country)return false;if(tax.stock==='local'&&!lo
       return matchesProduct(p,q);
     }).sort((a,b)=>((b.imageUrl||(b.img&&b.img!=='photo-pending.svg'))?1:0)-((a.imageUrl||(a.img&&a.img!=='photo-pending.svg'))?1:0)).slice(0,60);
   },[products,tab,avail,market,cat,q,tax]);
-  if(nav==='admin') return <AdminAuthGate onExit={()=>setNav('home')}><AdminSuite products={products} setProducts={setProducts} onExit={()=>setNav('home')}/></AdminAuthGate>;
+  if(nav==='admin') return <React.Suspense fallback={<div style={{padding:28,textAlign:'center'}}>Chargement Admin...</div>}><AdminAuthGate onExit={()=>setNav('home')}><AdminSuite products={products} setProducts={setProducts} onExit={()=>setNav('home')}/></AdminAuthGate></React.Suspense>;
     if (v8NativeHome && !(typeof showAdmin !== 'undefined' && showAdmin)) {
     return (
       <EquipmallV8Shell
@@ -163,7 +163,7 @@ if(tax.country&&p.country!==tax.country)return false;if(tax.stock==='local'&&!lo
       {nav==='cats'&&<div><h3>Catégories</h3><div className="mkt-grid">{cats.map(c=><button key={c} className="mkt-card" onClick={()=>{setCat(c);go('home','eqm');}}>{c}</button>)}</div></div>}
       {nav==='msg'&&<AlibabaChat threads={threads} activeId={activeChat} onSelect={setActiveChat} onSend={(id,s)=>setThreads(th=>th.map(x=>x.id===id?{...x,msgs:[...x.msgs,{id:Date.now(),txt:s,me:true},{id:Date.now()+1,txt:'Message reçu. Paiement sécurisé via Escrow EQUIPMALL.'}]}:x))}/>}
       {nav==='cart'&&<div><h3>Panier ({cart.length})</h3>{cart.map((c,i)=><div key={i} className="m-box"><b>{c.name}</b> · Qté: {c.qty}</div>)}</div>}
-      {nav==='admin'&&<AdminDashboard onBack={()=>go('home','eqm')} onAddProd={p=>setProducts(x=>[p,...x])}/>}
+      {nav==='admin'&&<React.Suspense fallback={null}><AdminDashboard onBack={()=>go('home','eqm')} onAddProd={p=>setProducts(x=>[p,...x])}/></React.Suspense>}
       {nav==='acc'&&<div><WalletPanel cur={market.cur}/><PlansPanel cur={market.cur}/></div>}
     </main>
     {nav!=='msg'&&<><div className="hero" style={{margin:12,padding:14,color:'#fff',borderRadius:14,display:'flex',justifyContent:'space-between',alignItems:'center'}}><b>Produit introuvable ? Sourcing 249 pays</b><button onClick={()=>setLoiItem({name:'Sourcing sur mesure',price:0})} style={{background:'#EA580C',color:'#fff',border:'none',borderRadius:8,padding:'8px 12px'}}>Importer</button></div><VerifyModal refId={verifyRef} onClose={()=>setVerifyRef("")}/><ShowcaseSections lang={lang} onExplore={()=>window.scrollTo(0,0)}/><Footer onNav={(x)=>go(x)}/></>}
@@ -194,14 +194,14 @@ if(tax.country&&p.country!==tax.country)return false;if(tax.stock==='local'&&!lo
         🌐 Écosystème V8
       </button>
       {showV8Hub && (
-        <EcosystemV8Hub
+        <React.Suspense fallback={null}><EcosystemV8Hub
           rawProducts={typeof products !== 'undefined' ? products : []}
           lang={typeof lang !== 'undefined' ? lang : 'fr'}
           currency={typeof market !== 'undefined' && market?.currency ? market.currency : 'XOF'}
           countryCode={typeof market !== 'undefined' && market?.code ? market.code : 'TG'}
           onClose={() => setShowV8Hub(false)}
           onAddToCart={typeof addToCart === 'function' ? addToCart : undefined}
-        />
+        /></React.Suspense>
       )}
 </div>);
 }

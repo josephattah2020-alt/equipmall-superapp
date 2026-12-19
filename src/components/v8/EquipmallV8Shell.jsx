@@ -32,17 +32,25 @@ import { applyOgMultiFormatsToHead, loadOgMultiFormats } from '../../services/so
 const RfqAndLoiCenter = lazy(() => import('./RfqAndLoiCenter.jsx'));
 const CrossBorderAndLifecyclePanel = lazy(() => import('./CrossBorderAndLifecyclePanel.jsx'));
 const AccountCentersHub = lazy(() => import('./AccountCentersHub.jsx'));
-import DirectoryProPanel from './DirectoryProPanel.jsx';
-import ELivretAndTontinePanel from './ELivretAndTontinePanel.jsx';
-import SubscriptionBillingHub, { SubscriptionGateModal } from './SubscriptionBillingHub.jsx';
-import SocialSyndicationModal from './SocialSyndicationModal.jsx';
-import AiSmartSourcingModal from './AiSmartSourcingModal.jsx';
-import SellerSpacePanel from './SellerSpacePanel.jsx';
-import DeliveryPodPanel from './DeliveryPodPanel.jsx';
+const DirectoryProPanel = lazy(() => import('./DirectoryProPanel.jsx'));
+const ELivretAndTontinePanel = lazy(() => import('./ELivretAndTontinePanel.jsx'));
+const SubscriptionBillingHub = lazy(() => import('./SubscriptionBillingHub.jsx'));
+const SubscriptionGateModal = lazy(() => import('./SubscriptionBillingHub.jsx').then((m) => ({ default: m.SubscriptionGateModal })));
+const SocialSyndicationModal = lazy(() => import('./SocialSyndicationModal.jsx'));
+const AiSmartSourcingModal = lazy(() => import('./AiSmartSourcingModal.jsx'));
+const SellerSpacePanel = lazy(() => import('./SellerSpacePanel.jsx'));
+const DeliveryPodPanel = lazy(() => import('./DeliveryPodPanel.jsx'));
 import EquipmallProFooter from './EquipmallProFooter.jsx';
-import EquipmallEarnHub from './EquipmallEarnHub.jsx';
+const EquipmallEarnHub = lazy(() => import('./EquipmallEarnHub.jsx'));
 import EquipmallGrowthLayer from './EquipmallGrowthLayer.jsx';
-import IndustrialB2BHub from './IndustrialB2BHub.jsx';
+const IndustrialB2BHub = lazy(() => import('./IndustrialB2BHub.jsx'));
+import {
+  computeLocalPriorityRank,
+  detectVisitorGeoAuto,
+  hasManualCountryOverride,
+  hasRealProductImage,
+  markManualCountryOverride,
+} from '../../services/autoGeoEngine.ts';
 import { syncAllFromSupabaseCloud } from '../../services/industrialCloudEngine';
 import { loadSyncedSellerListingsAsRawCatalog, SELLER_LISTINGS_EVENT } from '../../services/sellerMarketplaceEngine';
 import { ADMIN_CONFIG_EVENT } from '../../services/platformConfigEngine';
@@ -441,6 +449,32 @@ export default function EquipmallV8Shell({
     } catch {}
     return String(lang || 'fr').toLowerCase();
   });
+  const [detectedGeo, setDetectedGeo] = useState(null);
+
+  // V12.9 — Détection automatique de la localisation visiteur (IP HTTPS, non-bloquante)
+  useEffect(() => {
+    if (hasManualCountryOverride()) return;
+    let cancelled = false;
+    detectVisitorGeoAuto().then((geo) => {
+      if (cancelled || !geo || !geo.countryCode) return;
+      const matched = getWorldCountry(geo.countryCode);
+      if (!matched || !matched.code) return;
+      setDetectedGeo(geo);
+      setLocalCountry(matched.code);
+      try {
+        if (!localStorage.getItem('eqm_v89_currency') && matched.currency) {
+          setActiveCurrency(matched.currency);
+        }
+        if (!localStorage.getItem('eqm_v89_lang') && matched.defaultLang) {
+          const autoL = String(matched.defaultLang).toLowerCase();
+          setActiveLang(autoL);
+          if (typeof setLang === 'function') setLang(autoL);
+        }
+      } catch {}
+    });
+    return () => { cancelled = true; };
+  }, []);
+
   // Connexion active au moteur universel EULE (traduction 100 % site + catalogue + DOM + RTL)
   useEffect(() => {
     const euleCode = activeLang === 'zh' ? 'zh-CN' : activeLang;
@@ -580,6 +614,7 @@ export default function EquipmallV8Shell({
 
   const handleCountryChange = (nextCode) => {
     const code = String(nextCode || 'TG').toUpperCase();
+    markManualCountryOverride();
     const c = getWorldCountry(code);
     setLocalCountry(code);
     setActiveCurrency(c.currency || 'USD');
@@ -886,7 +921,16 @@ export default function EquipmallV8Shell({
     if (sortBy === 'name_asc') {
       return [...filtered].sort((a, b) => a.name.localeCompare(b.name, 'fr'));
     }
-    return filtered;
+    // V12.9 — Tri Prioritaire Local-First :
+    // 1) En stock dans le pays du visiteur -> 2) Sur devis/commande dans ce pays -> 3) Sourcing mondial & autres pays (tous visibles)
+    return [...filtered].sort((a, b) => {
+      const ra = computeLocalPriorityRank(a, localCountry);
+      const rb = computeLocalPriorityRank(b, localCountry);
+      if (ra !== rb) return ra - rb;
+      const ia = hasRealProductImage(a) ? 1 : 0;
+      const ib = hasRealProductImage(b) ? 1 : 0;
+      return ib - ia;
+    });
   }, [
     catalogV8,
     query,
@@ -1190,14 +1234,23 @@ export default function EquipmallV8Shell({
       byDiv.get(key).push(p);
     }
     const blocks = [];
-    // Si aucun filtre division actif, créer un premier bloc "Sélection Commerciale & Stock Local"
+    // V12.9 — Premier rayon dynamique Local-First selon le pays détecté ou sélectionné
     if (!activeDivision && !query && results.length > 12) {
-      const localFeatured = results.filter((p) => p.offers?.[0]?.stockStatus === 'in_stock').slice(0, 18);
+      const countryStock = results.filter((p) => computeLocalPriorityRank(p, localCountry) === 0);
+      const countryQuote = results.filter((p) => computeLocalPriorityRank(p, localCountry) === 1);
+      const fallbackStock = results.filter((p) => computeLocalPriorityRank(p, localCountry) >= 2 && p.offers?.[0]?.stockStatus === 'in_stock');
+      const localFeatured = [...countryStock, ...countryQuote, ...fallbackStock].slice(0, 18);
       if (localFeatured.length >= 4) {
+        const hasLocalHits = countryStock.length + countryQuote.length > 0;
+        const geoLabel = detectedGeo?.city && detectedGeo?.countryCode === localCountry
+          ? `${activeCountryObj.flag} ${detectedGeo.city}, ${activeCountryObj.nameFr}`
+          : `${activeCountryObj.flag} ${activeCountryObj.nameFr}`;
         blocks.push({
           id: '__featured_local__',
-          title: 'Sélection Commerciale & Stock Local Immédiat',
-          badge: 'TOP VENTES • STOCK LOCAL',
+          title: hasLocalHits
+            ? `Disponible en priorité — ${geoLabel}`
+            : `Sélection Commerciale & Sourcing vers ${geoLabel}`,
+          badge: countryStock.length > 0 ? `STOCK LOCAL ${localCountry} • PRIORITAIRE` : `SOURCING & ÉCOSYSTÈME`,
           division: '',
           items: localFeatured,
         });
@@ -1213,7 +1266,7 @@ export default function EquipmallV8Shell({
       });
     }
     return blocks;
-  }, [results, activeDivision, query]);
+  }, [results, activeDivision, query, localCountry, activeCountryObj, detectedGeo]);
 
   const orderedShelfBlocks = useMemo(() => {
     if (!shelfOrder.length) return rawShelfBlocks;
@@ -2664,10 +2717,14 @@ export default function EquipmallV8Shell({
 
                 {/* VUE ABONNEMENTS PRO, FACTURATION OHADA & FEATURE GATING (V9.17) */}
         {tab === 'billing' && (
-          <SubscriptionBillingHub
-            initialPlanId={billingTargetPlan}
-            onNotify={showToast}
-          />
+          <SafeBoundary>
+            <Suspense fallback={<LazyFallback />}>
+              <SubscriptionBillingHub
+                initialPlanId={billingTargetPlan}
+                onNotify={showToast}
+              />
+            </Suspense>
+          </SafeBoundary>
         )}
 
         {/* VUE ANNUAIRE PRO AUTONOME */}
@@ -2715,7 +2772,9 @@ export default function EquipmallV8Shell({
         {/* VUE IMPORT & CYCLE DE VIE */}
         {tab === 'industrial' && (
           <SafeBoundary>
-            <IndustrialB2BHub onBack={() => setTab('home')} />
+            <Suspense fallback={<LazyFallback />}>
+              <IndustrialB2BHub onBack={() => setTab('home')} />
+            </Suspense>
           </SafeBoundary>
         )}
 
@@ -2781,7 +2840,8 @@ export default function EquipmallV8Shell({
 
             {accountSubView === 'seller' && (
               <SafeBoundary>
-                <SellerSpacePanel
+                <Suspense fallback={<LazyFallback />}>
+                  <SellerSpacePanel
                   onOpenPlans={() => setAccountSubView('plans')}
                   onRequireUpgrade={(fk) => setGateFeatureKey(fk)}
                   onOpenProduct={(pid) => {
@@ -2789,12 +2849,15 @@ export default function EquipmallV8Shell({
                     setTab('home');
                   }}
                 />
+                </Suspense>
               </SafeBoundary>
             )}
 
             {accountSubView === 'pod' && (
               <SafeBoundary>
-                <DeliveryPodPanel />
+                <Suspense fallback={<LazyFallback />}>
+                  <DeliveryPodPanel />
+                </Suspense>
               </SafeBoundary>
             )}
 
@@ -2830,7 +2893,7 @@ export default function EquipmallV8Shell({
             </div>
           </section>
         )}
-        <EquipmallEarnHub catalogV8={catalogV8} onOpenProduct={openProductComparator} />
+        <Suspense fallback={null}><EquipmallEarnHub catalogV8={catalogV8} onOpenProduct={openProductComparator} /></Suspense>
         <EquipmallGrowthLayer activeTab={tab} cartCount={Array.isArray(cartItems) ? cartItems.length : 0} onSelectCategory={(cat) => setTab(cat)} />
         <EquipmallProFooter onNavigateTab={(t) => setTab(t)} onOpenAdmin={openAdminAction} />
       </main>
@@ -3210,7 +3273,7 @@ export default function EquipmallV8Shell({
       </nav>
     
             {showAiSourcing && (
-        <AiSmartSourcingModal
+        <Suspense fallback={null}><AiSmartSourcingModal
           catalogProducts={catalogV8}
           onClose={() => setShowAiSourcing(false)}
           onSelectProduct={(p) => openProductComparator(p)}
@@ -3220,17 +3283,21 @@ export default function EquipmallV8Shell({
             window.scrollTo({ top: 0, behavior: 'smooth' });
           }}
           onNotify={showToast}
-        />
+        /></Suspense>
       )}
 
-      <SubscriptionGateModal
-        featureKey={gateFeatureKey}
-        onClose={() => setGateFeatureKey(null)}
-        onOpenBilling={(planId) => openBillingView(planId)}
-      />
+      {gateFeatureKey && (
+        <Suspense fallback={null}>
+          <SubscriptionGateModal
+            featureKey={gateFeatureKey}
+            onClose={() => setGateFeatureKey(null)}
+            onOpenBilling={(planId) => openBillingView(planId)}
+          />
+        </Suspense>
+      )}
 
       {socialModalItem && (
-        <SocialSyndicationModal
+        <Suspense fallback={null}><SocialSyndicationModal
           item={socialModalItem}
           onClose={() => setSocialModalItem(null)}
           onRequireUpgrade={(fk) => {
@@ -3238,7 +3305,7 @@ export default function EquipmallV8Shell({
             setGateFeatureKey(fk);
           }}
           onNotify={showToast}
-        />
+        /></Suspense>
       )}
 
       {/* MODALE TERMES & CONDITIONS / FICHE MÉTIER SPÉCIALISÉE (V9.15) */}
