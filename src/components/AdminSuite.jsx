@@ -22,6 +22,7 @@ import AdminV11TotalControlTower from './admin/AdminV11TotalControlTower.jsx';
 import AdminV6BridgePanel from './admin/AdminV6BridgePanel.jsx';
 import AdminV12IndustrialPanel from './admin/AdminV12IndustrialPanel.jsx';
 import AdminMarketplacePresetsPanel from './admin/AdminMarketplacePresetsPanel.jsx';
+import AdminLiveAnalyticsPanel from './admin/AdminLiveAnalyticsPanel.jsx';
 
 const GROUPS = [
   [
@@ -57,6 +58,7 @@ const GROUPS = [
     'Pilotage',
     [
       ['overview', '🏠 Vue générale'],
+      ['live_analytics', '📊 Visiteurs & Trafic Live'],
       ['admins', '👥 Multi-Admins & Rôles'],
       ['audit', '📜 Journal d’audit'],
     ],
@@ -817,6 +819,7 @@ export default function AdminSuite({ products = [], setProducts, onExit, onClose
           {sec === 'v11_v6_bridge' && <AdminV6BridgePanel addLog={addLog} />}
           {sec === 'v12_industrial_cloud' && <AdminV12IndustrialPanel addLog={addLog} />}
           {sec === 'v11_presets_10mkts' && <AdminMarketplacePresetsPanel addLog={addLog} />}
+          {sec === 'live_analytics' && <AdminLiveAnalyticsPanel />}
           <AdminEnterpriseControlTower
             sec={sec}
             products={products}

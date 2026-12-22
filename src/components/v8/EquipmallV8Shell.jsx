@@ -55,6 +55,7 @@ import {
 } from '../../services/autoGeoEngine.ts';
 import { resolveCountryFromUrl, resolveBrandFromUrl, resolveOfferModeFromUrl, buildCountryShareUrl, buildBrandShareUrl, syncCountryUrlAndSeo, syncBrandUrl } from '../../services/countryRouter.ts';
 import CountryHubBanner from './CountryHubBanner.jsx';
+import { trackAnalyticsEvent } from '../../services/liveAnalyticsTracker.ts';
 const AlibabaPhotoStudio = lazy(() => import('./AlibabaPhotoStudio.jsx'));
 import { syncAllFromSupabaseCloud } from '../../services/industrialCloudEngine';
 import { loadSyncedSellerListingsAsRawCatalog, SELLER_LISTINGS_EVENT } from '../../services/sellerMarketplaceEngine';
@@ -666,11 +667,74 @@ export default function EquipmallV8Shell({
     try { localStorage.setItem(PERSONA_KEY, id); } catch {}
   };
 
+
+  // V12.25 — Suivi Visiteurs Live vers Supabase (pages, pays, villes, produits vus, recherches, clics WhatsApp)
+  useEffect(() => {
+    if (showAdminOverlay) return;
+    trackAnalyticsEvent({
+      event_type: 'page_view',
+      country_code: localCountry,
+      city: detectedGeo?.city || undefined,
+      marketplace_slug: activeMarket && activeMarket !== 'all' ? activeMarket : undefined,
+      lang_code: activeLang,
+      metadata: { tab },
+    });
+  }, [tab, activeMarket, localCountry, detectedGeo?.city, showAdminOverlay]);
+
+  useEffect(() => {
+    if (showAdminOverlay || !selectedProductId) return;
+    const prod = (catalogV8 || []).find((p) => p.id === selectedProductId);
+    if (!prod) return;
+    trackAnalyticsEvent({
+      event_type: 'product_view',
+      country_code: localCountry,
+      city: detectedGeo?.city || undefined,
+      product_id: String(prod.id),
+      product_name: prod.name,
+      brand_name: prod.brand || undefined,
+      marketplace_slug: prod.marketplaceSlug || undefined,
+      lang_code: activeLang,
+    });
+  }, [selectedProductId, showAdminOverlay]);
+
+  useEffect(() => {
+    if (showAdminOverlay) return;
+    const q = String(query || '').trim();
+    if (q.length < 2) return;
+    const t = window.setTimeout(() => {
+      trackAnalyticsEvent({
+        event_type: 'search',
+        country_code: localCountry,
+        city: detectedGeo?.city || undefined,
+        search_query: q,
+        lang_code: activeLang,
+      });
+    }, 1200);
+    return () => window.clearTimeout(t);
+  }, [query, localCountry, detectedGeo?.city, showAdminOverlay]);
+
+  useEffect(() => {
+    const onWaClick = (ev) => {
+      const a = ev.target?.closest?.('a[href*="wa.me"]');
+      if (!a || showAdminOverlay) return;
+      trackAnalyticsEvent({
+        event_type: 'whatsapp_click',
+        country_code: localCountry,
+        city: detectedGeo?.city || undefined,
+        lang_code: activeLang,
+        metadata: { href: String(a.getAttribute('href') || '').slice(0, 180) },
+      });
+    };
+    document.addEventListener('click', onWaClick, { passive: true });
+    return () => document.removeEventListener('click', onWaClick);
+  }, [localCountry, detectedGeo?.city, activeLang, showAdminOverlay]);
+
   const handleCountryChange = (nextCode) => {
     const code = String(nextCode || 'TG').toUpperCase();
     markManualCountryOverride();
     const c = getWorldCountry(code);
     setLocalCountry(code);
+    trackAnalyticsEvent({ event_type: 'country_switch', country_code: code, city: detectedGeo?.city || undefined, lang_code: activeLang });
     setActiveCurrency(c.currency || 'USD');
     const officialLang = String(c.defaultLang || 'fr').toLowerCase();
     setActiveLang(officialLang);
