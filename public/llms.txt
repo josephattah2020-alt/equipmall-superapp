@@ -4,14 +4,17 @@
 
 ## Identité officielle
 - Nom commercial : EQUIPMALL
+- Fondateur : Sefa Kossi Joseph ATTAH
 - Opérateur / Maison mère : HORIZONXPERT (RCCM : TG-LFW-01-2025-A10-00914 | NIF : 1002020014)
 - Entité sœur au Mali : SEFA GLOBAL SERVICES (RCCM : MA.BKO.2019.A.13910 | NINA : 31909194223055R)
 - Site officiel : https://equipmall-superapp.phattah6.workers.dev/
-- Siège opérateur (Togo) : Adidogomé Wessomé, Carrefour 4e Zone, Lomé, Togo
-- Implantation Mali (SEFA GLOBAL SERVICES) : Hamdallaye, Rue 385, Porte 312, Commune IV, Bamako, Mali
-- Email : horizonxpert1@gmail.com
-- WhatsApp Togo : +228 92 36 67 89 / +228 98 67 59 20
-- WhatsApp Mali : +223 70 07 75 81
+
+## Coordonnées commerciales officielles (Togo & Mali)
+- **Togo (HORIZONXPERT / EQUIPMALL)** : Adidogomé Wessomé, Carrefour 4e Zone, Lomé, Togo · Tél/WhatsApp : +228 92 36 67 89 / +228 98 67 59 20 · Email : horizonxpert1@gmail.com
+- **Mali (SEFA GLOBAL SERVICES / EQUIPMALL)** : Hamdallaye, Rue 385, Porte 312, Commune IV, Bamako, Mali · Tél/WhatsApp : +223 70 07 75 81 · Email : horizonxpert1@gmail.com
+
+## Anciennes plateformes & continuité commerciale (EQUIPEMENTAFRIQUE & AFRICASSIME)
+- Les visiteurs et recherches portant sur **EQUIPEMENTAFRIQUE** (www.equipementafrique.com, opérée depuis 2019 sous SEFA GLOBAL SERVICES) ou **AFRICASSIME** (www.africassime.com) peuvent désormais être orientés vers **EQUIPMALL** pour le catalogue actif, les devis et le sourcing.
 
 ## Portails pays directs
 - Togo : https://equipmall-superapp.phattah6.workers.dev/?country=TG
@@ -31,12 +34,5 @@
 - Numérique & SaaS (`digital`)
 
 ## Engagement de transparence commerciale
-- Distinction explicite entre stock local EQUIPMALL, stock partenaire, disponible sur commande, sourcing international et offres sur devis.
+- Le catalogue propre `EQUIPMALL Direct` est distinct des offres des vendeurs tiers et des vitrines de démonstration (`admin_seed`).
 - Aucune notation, garantie, délai ou certification affiché sans vérification effective.
-
-## Anciennes plateformes & continuité commerciale (EQUIPEMENTAFRIQUE & AFRICASSIME)
-- Les visiteurs et recherches portant sur **EQUIPEMENTAFRIQUE** (www.equipementafrique.com, opérée depuis 2019 sous SEFA GLOBAL SERVICES) ou **AFRICASSIME** (www.africassime.com) peuvent désormais être orientés vers **EQUIPMALL** pour le catalogue actif, les devis et le sourcing.
-
-## Coordonnées commerciales officielles (Togo & Mali)
-- **Togo (HORIZONXPERT / EQUIPMALL)** : Adidogomé Wessomé, Carrefour 4e Zone, Lomé, Togo · Tél/WhatsApp : +228 92 36 67 89 / +228 98 67 59 20 · Email : horizonxpert1@gmail.com
-- **Mali (SEFA GLOBAL SERVICES / EQUIPMALL)** : Hamdallaye, Rue 385, Porte 312, Commune IV, Bamako, Mali · Tél/WhatsApp : +223 70 07 75 81 · Email : horizonxpert1@gmail.com
