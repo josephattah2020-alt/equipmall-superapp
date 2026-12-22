@@ -22,6 +22,10 @@ import AdminV11TotalControlTower from './admin/AdminV11TotalControlTower.jsx';
 import AdminV6BridgePanel from './admin/AdminV6BridgePanel.jsx';
 import AdminV12IndustrialPanel from './admin/AdminV12IndustrialPanel.jsx';
 import AdminMarketplacePresetsPanel from './admin/AdminMarketplacePresetsPanel.jsx';
+import AdminImageAiStudio from './admin/AdminImageAiStudio.jsx';
+import AdminGrowthMarketingPanel from './admin/AdminGrowthMarketingPanel.jsx';
+import AdminEarnAffiliatePanel from './admin/AdminEarnAffiliatePanel.jsx';
+import AdminApiIntegrationsHub from './admin/AdminApiIntegrationsHub.jsx';
 import AdminLiveAnalyticsPanel from './admin/AdminLiveAnalyticsPanel.jsx';
 
 const GROUPS = [
@@ -58,6 +62,7 @@ const GROUPS = [
     'Pilotage',
     [
       ['overview', '🏠 Vue générale'],
+      ['api_hub_18', '🔌 Hub API-Ready & Contrôle Écosystème (18)'],
       ['live_analytics', '📊 Visiteurs & Trafic Live'],
       ['admins', '👥 Multi-Admins & Rôles'],
       ['audit', '📜 Journal d’audit'],
@@ -86,6 +91,7 @@ const GROUPS = [
     'Commerce & Finance',
     [
       ['products', '📦 Catalogue & Offres'],
+      ['image_ai_studio', '📸 Studio Photo IA Produits'],
       ['taxonomy', '🗂 Référentiel (15 Div · 90 Sec)'],
       ['pricing', '🧮 Coût rendu Import'],
       ['finance_v6', '💳 Finance & Payouts UEMOA'],
@@ -105,6 +111,8 @@ const GROUPS = [
     [
       ['bi', '📊 BI & Leads B2B'],
       ['ads', '📣 Publicités IAB'],
+      ['earn_affiliate', '💸 Affiliation & Boutiques Partenaires'],
+      ['growth_automation', '🚀 Growth Automation, Leads & Push'],
       ['seo', '🔎 Social & SEO Studio'],
       ['connect', '💬 Messagerie CONNECT'],
       ['connectors', '🔌 Connecteurs Cloud & PSP'],
@@ -819,6 +827,19 @@ export default function AdminSuite({ products = [], setProducts, onExit, onClose
           {sec === 'v11_v6_bridge' && <AdminV6BridgePanel addLog={addLog} />}
           {sec === 'v12_industrial_cloud' && <AdminV12IndustrialPanel addLog={addLog} />}
           {sec === 'v11_presets_10mkts' && <AdminMarketplacePresetsPanel addLog={addLog} />}
+          {sec === 'api_hub_18' && <AdminApiIntegrationsHub addLog={addLog} />}
+          {sec === 'earn_affiliate' && <AdminEarnAffiliatePanel addLog={addLog} />}
+          {sec === 'growth_automation' && <AdminGrowthMarketingPanel addLog={addLog} />}
+          {sec === 'image_ai_studio' && (
+            <AdminImageAiStudio
+              products={products}
+              addLog={addLog}
+              onApplyToProduct={(pid, dataUrl) => {
+                setProducts((prev) => prev.map((x) => (x.id === pid ? { ...x, img: dataUrl, image: dataUrl } : x)));
+                addLog(`Photo studio IA appliquée au produit ${pid}`);
+              }}
+            />
+          )}
           {sec === 'live_analytics' && <AdminLiveAnalyticsPanel />}
           <AdminEnterpriseControlTower
             sec={sec}
