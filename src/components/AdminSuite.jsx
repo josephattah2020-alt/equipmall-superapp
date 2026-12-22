@@ -121,6 +121,8 @@ const GROUPS = [
 ];
 
 export default function AdminSuite({ products = [], setProducts, onExit, onClose }) {
+  const [darkModeV14, setDarkModeV14] = useState(false);
+  const [showContextV14, setShowContextV14] = useState(false);
   const handleExit = onExit || onClose;
   const [sec, setSecState] = useState('v11_subs_gating');
   const secHistoryRef = useRef([]);
