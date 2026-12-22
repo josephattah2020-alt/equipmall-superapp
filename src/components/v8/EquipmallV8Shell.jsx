@@ -53,7 +53,7 @@ import {
   hasRealProductImage,
   markManualCountryOverride,
 } from '../../services/autoGeoEngine.ts';
-import { resolveCountryFromUrl, buildCountryShareUrl, syncCountryUrlAndSeo } from '../../services/countryRouter.ts';
+import { resolveCountryFromUrl, resolveBrandFromUrl, resolveOfferModeFromUrl, buildCountryShareUrl, buildBrandShareUrl, syncCountryUrlAndSeo, syncBrandUrl } from '../../services/countryRouter.ts';
 import CountryHubBanner from './CountryHubBanner.jsx';
 const AlibabaPhotoStudio = lazy(() => import('./AlibabaPhotoStudio.jsx'));
 import { syncAllFromSupabaseCloud } from '../../services/industrialCloudEngine';
@@ -407,7 +407,7 @@ export default function EquipmallV8Shell({
   const [query, setQuery] = useState('');
   const [personaFilterActive, setPersonaFilterActive] = useState(false);
   const [universe, setUniverse] = useState('all'); // all | equipmall_direct | marketplace
-  const [offerModeFilter, setOfferModeFilter] = useState('all'); // all | local | international | on_order | quote_sourcing
+  const [offerModeFilter, setOfferModeFilter] = useState(() => resolveOfferModeFromUrl()); // all | local | international | on_order | quote_sourcing
   const [activeMarket, setActiveMarket] = useState('all');
   const [activeDivision, setActiveDivision] = useState('');
   const [activeSector, setActiveSector] = useState('');
@@ -416,7 +416,7 @@ export default function EquipmallV8Shell({
   const [originCountryFilter, setOriginCountryFilter] = useState('all');
   const [includeGlobalSourcing, setIncludeGlobalSourcing] = useState(true);
   const [activeSupplier, setActiveSupplier] = useState('');
-  const [activeBrand, setActiveBrand] = useState('');
+  const [activeBrand, setActiveBrand] = useState(() => resolveBrandFromUrl());
   const [sortBy, setSortBy] = useState('default');
   const [viewMode, setViewMode] = useState('shelves');
   const [fallbackRawProducts, setFallbackRawProducts] = useState([]);
@@ -433,6 +433,22 @@ export default function EquipmallV8Shell({
   const [showTradeMessenger, setShowTradeMessenger] = useState(false);
   const [chatInput, setChatInput] = useState('');
   const [chatHistory, setChatHistory] = useState(() => loadStoredChats());
+  // V12.19 — Sélection propre d'une marque avec lien URL partageable (?brand=...)
+  const handleSelectBrand = (brandName) => {
+    const clean = String(brandName || '').trim();
+    setActiveBrand(clean);
+    if (clean) {
+      setQuery('');
+      setOriginCountryFilter('all');
+      setViewMode('grid');
+      setVisibleCount(24);
+      syncBrandUrl(clean);
+      showToast(`Marque sélectionnée : ${clean}`);
+    } else {
+      syncBrandUrl('');
+    }
+  };
+
   const [localCountry, setLocalCountry] = useState(() => {
     const fromUrl = resolveCountryFromUrl();
     if (fromUrl?.code) return fromUrl.code;
@@ -959,7 +975,7 @@ export default function EquipmallV8Shell({
         }
       }
       if (activeSupplier && (primary?.sellerName || '') !== activeSupplier) return false;
-      if (activeBrand && (p.brand || '') !== activeBrand) return false;
+      if (activeBrand && (p.brand || '').trim().toLowerCase() !== activeBrand.trim().toLowerCase()) return false;
       if (offerModeFilter !== 'all') {
         const hasMode = p.offers.some((o) => {
           const m = resolveOfferModeV3(o, localCountry);
@@ -2615,10 +2631,10 @@ export default function EquipmallV8Shell({
                           {bIdx === 0 && (
                             <PartnerLogoMarquee
                               variant="brands"
-                              onSelectBrand={(brandName) => {
-                                setQuery(brandName);
-                                setViewMode('grid');
-                              }}
+                              brandsList={brandsList}
+                              activeBrand={activeBrand}
+                              countryCode={localCountry}
+                              onSelectBrand={handleSelectBrand}
                             />
                           )}
                           {bIdx === 1 && <VideoCommercialAdSlot onAction={handleAdAction} />}
@@ -2637,7 +2653,10 @@ export default function EquipmallV8Shell({
                         <>
                           <PartnerLogoMarquee
                             variant="brands"
-                            onSelectBrand={(brandName) => setQuery(brandName)}
+                            brandsList={brandsList}
+                            activeBrand={activeBrand}
+                            countryCode={localCountry}
+                            onSelectBrand={handleSelectBrand}
                           />
                           <VideoCommercialAdSlot onAction={handleAdAction} />
                         </>
@@ -2648,6 +2667,64 @@ export default function EquipmallV8Shell({
 
                 return (
                 <>
+                  {activeBrand && (
+                    <div
+                      style={{
+                        display: 'flex',
+                        flexWrap: 'wrap',
+                        alignItems: 'center',
+                        justifyContent: 'space-between',
+                        gap: 10,
+                        padding: '10px 14px',
+                        marginBottom: 10,
+                        borderRadius: 12,
+                        background: '#EEF2FF',
+                        border: '1px solid #C7D2FE',
+                      }}
+                    >
+                      <div style={{ fontSize: 13, fontWeight: 800, color: '#312E81' }}>
+                        Marque : {activeBrand} · {results.length} offre{results.length > 1 ? 's' : ''}
+                      </div>
+                      <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            const url = buildBrandShareUrl(activeBrand, localCountry);
+                            navigator.clipboard?.writeText(url).catch(() => {});
+                            showToast(`Lien marque copié : ${url}`);
+                          }}
+                          style={{
+                            padding: '6px 12px',
+                            borderRadius: 999,
+                            border: '1px solid #4F46E5',
+                            background: '#4F46E5',
+                            color: '#FFFFFF',
+                            fontSize: 12,
+                            fontWeight: 700,
+                            cursor: 'pointer',
+                          }}
+                        >
+                          Copier le lien marque
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => handleSelectBrand('')}
+                          style={{
+                            padding: '6px 12px',
+                            borderRadius: 999,
+                            border: '1px solid #CBD5E1',
+                            background: '#FFFFFF',
+                            color: '#0F172A',
+                            fontSize: 12,
+                            fontWeight: 700,
+                            cursor: 'pointer',
+                          }}
+                        >
+                          Toutes les marques
+                        </button>
+                      </div>
+                    </div>
+                  )}
                   <div
                     className="eqm8-prod-grid"
                     style={
@@ -2667,7 +2744,10 @@ export default function EquipmallV8Shell({
                   </div>
                   <PartnerLogoMarquee
                     variant="brands"
-                    onSelectBrand={(brandName) => setQuery(brandName)}
+                    brandsList={brandsList}
+                    activeBrand={activeBrand}
+                    countryCode={localCountry}
+                    onSelectBrand={handleSelectBrand}
                   />
                   <VideoCommercialAdSlot onAction={handleAdAction} />
 

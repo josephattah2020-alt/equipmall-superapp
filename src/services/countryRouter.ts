@@ -177,22 +177,94 @@ export function resolveCountryFromUrl(loc?: {
   return null;
 }
 
-export function buildCountryShareUrl(countryCode: string): string {
-  const code = String(countryCode || 'TG').toLowerCase();
+/**
+ * V12.19 — Lecture du filtre marque dans l'URL (?brand=Samsung ou ?marque=RAF)
+ */
+export function resolveBrandFromUrl(): string {
+  if (typeof window === 'undefined') return '';
+  try {
+    const sp = new URLSearchParams(window.location.search);
+    return (sp.get('brand') || sp.get('marque') || '').trim();
+  } catch {
+    return '';
+  }
+}
+
+/**
+ * V12.19 — Lecture du filtre de disponibilité / mode dans l'URL (?mode=local|on_order|international)
+ */
+export function resolveOfferModeFromUrl(): string {
+  if (typeof window === 'undefined') return 'all';
+  try {
+    const sp = new URLSearchParams(window.location.search);
+    const m = (sp.get('mode') || '').trim().toLowerCase();
+    if (m === 'local' || m === 'on_order' || m === 'international') return m;
+    return 'all';
+  } catch {
+    return 'all';
+  }
+}
+
+/**
+ * V12.19 — URL directe partageable regroupant toutes les offres d'un même pays
+ */
+export function buildCountryShareUrl(countryCode: string, mode?: string): string {
+  const code = String(countryCode || 'TG').toUpperCase();
+  const modeQs = mode && mode !== 'all' ? `&mode=${encodeURIComponent(mode)}` : '';
   if (typeof window === 'undefined') {
-    return `https://equipmall-superapp.phattah6.workers.dev/?country=${code.toUpperCase()}`;
+    return `https://equipmall-superapp.phattah6.workers.dev/?country=${code}${modeQs}`;
   }
   const { protocol, host, hostname } = window.location;
   const hostParts = hostname.toLowerCase().split('.').filter(Boolean);
-  // If already on a country ccTLD matching the selected country, return root
-  if (hostParts.length >= 2 && hostParts[hostParts.length - 1] === code) {
-    return `${protocol}//${host}/`;
+  if (hostParts.length >= 2 && hostParts[hostParts.length - 1] === code.toLowerCase()) {
+    return mode && mode !== 'all'
+      ? `${protocol}//${host}/?mode=${encodeURIComponent(mode)}`
+      : `${protocol}//${host}/`;
   }
-  // If on workers.dev, use ?country=CODE so direct links never 404 even without SPA fallback rules
+  // Toujours utiliser ?country=CODE sur workers.dev pour garantir 0 erreur 404
   if (hostname.endsWith('.workers.dev')) {
-    return `${protocol}//${host}/?country=${code.toUpperCase()}`;
+    return `${protocol}//${host}/?country=${code}${modeQs}`;
   }
-  return `${protocol}//${host}/${code}`;
+  const q = mode && mode !== 'all' ? `?mode=${encodeURIComponent(mode)}` : '';
+  return `${protocol}//${host}/${code.toLowerCase()}${q}`;
+}
+
+/**
+ * V12.19 — URL directe partageable regroupant toutes les offres d'une même marque
+ */
+export function buildBrandShareUrl(brandName: string, countryCode?: string): string {
+  const cleanBrand = String(brandName || '').trim();
+  const sp = new URLSearchParams();
+  if (countryCode) sp.set('country', String(countryCode).toUpperCase());
+  if (cleanBrand) sp.set('brand', cleanBrand);
+  const qs = sp.toString() ? `?${sp.toString()}` : '';
+  if (typeof window === 'undefined') {
+    return `https://equipmall-superapp.phattah6.workers.dev/${qs}`;
+  }
+  return `${window.location.protocol}//${window.location.host}/${qs}`;
+}
+
+/**
+ * V12.19 — Synchronise ?brand=... dans la barre d'adresse sans effacer ?country=...
+ */
+export function syncBrandUrl(brandName: string): void {
+  if (typeof window === 'undefined') return;
+  try {
+    const sp = new URLSearchParams(window.location.search);
+    const clean = String(brandName || '').trim();
+    if (clean) {
+      sp.set('brand', clean);
+      sp.delete('marque');
+    } else {
+      sp.delete('brand');
+      sp.delete('marque');
+    }
+    const qs = sp.toString();
+    const nextUrl = `${window.location.pathname}${qs ? `?${qs}` : ''}`;
+    if (`${window.location.pathname}${window.location.search}` !== nextUrl) {
+      window.history.replaceState(window.history.state, '', nextUrl);
+    }
+  } catch {}
 }
 
 export function buildCountryWhatsAppShareLink(country: { code: string; nameFr?: string; flag?: string }): string {
@@ -216,16 +288,16 @@ export function syncCountryUrlAndSeo(country: { code: string; nameFr?: string; f
     const segs = currentPath.replace(/^\/+/, '').split('/').filter(Boolean);
     const isRootOrCountry = segs.length === 0 || (segs.length === 1 && segs[0].length === 2 && KNOWN_ISO2.has(segs[0].toUpperCase()));
 
+    // Préserve tous les autres paramètres (?brand=..., ?mode=..., etc.)
+    const sp = new URLSearchParams(window.location.search);
+
     if (hostname.endsWith('.workers.dev')) {
-      // Keep root path + ?country=XX on workers.dev so refresh/share never triggers a 404
-      const sp = new URLSearchParams(window.location.search);
       if (sp.get('country')?.toUpperCase() !== codeUpper || !isRootOrCountry) {
         sp.set('country', codeUpper);
         const nextUrl = `/?${sp.toString()}`;
         window.history.replaceState(window.history.state, '', nextUrl);
       }
     } else if (isRootOrCountry) {
-      const sp = new URLSearchParams(window.location.search);
       sp.delete('country');
       sp.delete('pays');
       const qs = sp.toString() ? `?${sp.toString()}` : '';
