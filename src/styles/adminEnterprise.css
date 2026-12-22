@@ -213,3 +213,29 @@
   display: flex;
   flex-direction: column;
 }
+
+/* V14_SIDEBAR_SCROLL_FIX */
+.eqm-drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  height: 100dvh;
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+.eqm-adm-sidebar {
+  height: 100%;
+  max-height: 100dvh;
+  overflow-y: auto !important;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+  padding-bottom: 110px !important;
+  box-sizing: border-box;
+}
+.eqm-adm-sidebar summary {
+  padding: 6px 8px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.04);
+  margin-bottom: 4px;
+  user-select: none;
+}

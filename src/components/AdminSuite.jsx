@@ -329,8 +329,8 @@ export default function AdminSuite({ products = [], setProducts, onExit, onClose
     <aside className={`eqm-adm-sidebar ${isMobile ? '' : 'eqm-adm-sidebar-desktop'}`}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 }}>
         <div>
-          <div style={{ fontSize: 13, fontWeight: 900, letterSpacing: 0.6, color: '#fff' }}>EQUIPMALL CORE</div>
-          <div style={{ fontSize: 10, color: '#fde68a', fontWeight: 800 }}>CONTROL TOWER V9.0 · ENTERPRISE</div>
+          <div style={{ fontSize: 12.5, fontWeight: 900, letterSpacing: 0.6, color: '#fff' }}>EQUIPMALL CORE</div>
+          <div style={{ fontSize: 10, color: '#fde68a', fontWeight: 800 }}>CONTROL CENTER V14.0 · 27 DOMAINES</div>
         </div>
         {isMobile && (
           <button
@@ -394,7 +394,7 @@ export default function AdminSuite({ products = [], setProducts, onExit, onClose
       />
 
       {filteredGroups.map(([grp, items]) => (
-        <details key={grp} open style={{ marginBottom: 12 }}>
+        <details key={grp} open={Boolean(menuSearch.trim()) || items.some(([k]) => k === sec) || grp.startsWith("A.") || grp.startsWith("T.")} style={{ marginBottom: 8 }}>
           <summary style={{ cursor: 'pointer', fontSize: 10, fontWeight: 800, color: '#94a3b8', letterSpacing: 0.8, textTransform: 'uppercase' }}>
             {grp}
           </summary>
@@ -411,14 +411,14 @@ export default function AdminSuite({ products = [], setProducts, onExit, onClose
                   display: 'block',
                   width: '100%',
                   textAlign: 'left',
-                  padding: '9px 11px',
-                  marginTop: 4,
+                  padding: '6px 10px',
+                  marginTop: 2,
                   borderRadius: 10,
                   border: 'none',
                   background: sec === k ? '#4f46e5' : 'transparent',
                   color: sec === k ? '#fff' : '#cbd5e1',
                   fontWeight: sec === k ? 800 : 600,
-                  fontSize: 13,
+                  fontSize: 12.5,
                   cursor: 'pointer',
                 }}
               >
@@ -568,7 +568,7 @@ export default function AdminSuite({ products = [], setProducts, onExit, onClose
               const r = startOAuthLogin('google', 'admin');
               if (!r.started) setPinError(r.message);
             }}
-            style={{ padding: 10, borderRadius: 10, border: '1px solid #475569', background: '#fff', color: '#0f172a', fontWeight: 800, fontSize: 13, cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8 }}
+            style={{ padding: 10, borderRadius: 10, border: '1px solid #475569', background: '#fff', color: '#0f172a', fontWeight: 800, fontSize: 12.5, cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8 }}
           >
             <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
               <path fill="#4285F4" d="M23.5 12.27c0-.85-.08-1.67-.22-2.45H12v4.64h6.46a5.52 5.52 0 0 1-2.4 3.62v3h3.88c2.27-2.09 3.56-5.17 3.56-8.81z" />
@@ -601,7 +601,7 @@ export default function AdminSuite({ products = [], setProducts, onExit, onClose
             ☰ Menu
           </button>
           <div style={{ minWidth: 0 }}>
-            <div style={{ fontSize: 13, fontWeight: 900, letterSpacing: 0.4 }}>EQUIPMALL ADMIN</div>
+            <div style={{ fontSize: 12.5, fontWeight: 900, letterSpacing: 0.4 }}>EQUIPMALL ADMIN</div>
             <div style={{ fontSize: 11, color: '#94a3b8', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
               {breadcrumb}
             </div>
@@ -669,7 +669,7 @@ export default function AdminSuite({ products = [], setProducts, onExit, onClose
                   CONSOLE EXECUTIVE UNIFIÉE · V7.6 EULE
                 </div>
                 <h2 style={{ margin: '6px 0 4px', fontSize: 22 }}>Pilotage global de l’écosystème EQUIPMALL</h2>
-                <div style={{ fontSize: 13, opacity: 0.9 }}>
+                <div style={{ fontSize: 12.5, opacity: 0.9 }}>
                   15 Divisions · 90 Secteurs · EULE (BCP 47 / CLDR / 150+ langues) · Finance V6 & FedaPay · CONNECT R162
                 </div>
               </div>
