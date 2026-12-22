@@ -53,6 +53,8 @@ import {
   hasRealProductImage,
   markManualCountryOverride,
 } from '../../services/autoGeoEngine.ts';
+import { resolveCountryFromUrl, buildCountryShareUrl, syncCountryUrlAndSeo } from '../../services/countryRouter.ts';
+const AlibabaPhotoStudio = lazy(() => import('./AlibabaPhotoStudio.jsx'));
 import { syncAllFromSupabaseCloud } from '../../services/industrialCloudEngine';
 import { loadSyncedSellerListingsAsRawCatalog, SELLER_LISTINGS_EVENT } from '../../services/sellerMarketplaceEngine';
 import { ADMIN_CONFIG_EVENT } from '../../services/platformConfigEngine';
@@ -431,6 +433,8 @@ export default function EquipmallV8Shell({
   const [chatInput, setChatInput] = useState('');
   const [chatHistory, setChatHistory] = useState(() => loadStoredChats());
   const [localCountry, setLocalCountry] = useState(() => {
+    const fromUrl = resolveCountryFromUrl();
+    if (fromUrl?.code) return fromUrl.code;
     try {
       const saved = localStorage.getItem('eqm_v89_country');
       if (saved) return saved.toUpperCase();
@@ -455,7 +459,7 @@ export default function EquipmallV8Shell({
 
   // V12.9 — Détection automatique de la localisation visiteur (IP HTTPS, non-bloquante)
   useEffect(() => {
-    if (hasManualCountryOverride()) return;
+    if (resolveCountryFromUrl() || hasManualCountryOverride()) return;
     let cancelled = false;
     detectVisitorGeoAuto().then((geo) => {
       if (cancelled || !geo || !geo.countryCode) return;
@@ -482,6 +486,7 @@ export default function EquipmallV8Shell({
     const euleCode = activeLang === 'zh' ? 'zh-CN' : activeLang;
     setEuleLanguage(euleCode, localCountry);
     applyUniversalDomTranslation(euleCode);
+    syncCountryUrlAndSeo(getWorldCountry(localCountry));
   }, [activeLang, localCountry]);
 
   const [showAllMarkets, setShowAllMarkets] = useState(false);
@@ -1468,6 +1473,29 @@ export default function EquipmallV8Shell({
                 </optgroup>
               ))}
             </select>
+
+            <button
+              type="button"
+              onClick={() => {
+                const url = buildCountryShareUrl(localCountry);
+                navigator.clipboard?.writeText(url).catch(() => {});
+                showToast(`Lien pays copié : ${url}`);
+              }}
+              title={`Copier le lien direct ${localCountry} (/${String(localCountry).toLowerCase()})`}
+              style={{
+                padding: '6px 10px',
+                borderRadius: 9,
+                border: '1px solid rgba(255,255,255,0.22)',
+                background: 'rgba(255,255,255,0.1)',
+                color: '#FFFFFF',
+                fontSize: 12,
+                fontWeight: 700,
+                cursor: 'pointer',
+                whiteSpace: 'nowrap',
+              }}
+            >
+              🔗 /{String(localCountry).toLowerCase()}
+            </button>
 
             <select
               aria-label="Devise"
@@ -2847,6 +2875,7 @@ export default function EquipmallV8Shell({
                 ['seller', '🏪 Mon Espace Vendeur'],
                 ['plans', '💳 Abonnements & Facturation'],
                 ['pod', '🚚 Portail Livreur POD'],
+                ['photo_studio', '📸 Studio Photo IA (Alibaba)'],
                 ['audit', '⚙️ Centre Compte & Audit'],
               ].map(([id, label]) => (
                 <button
@@ -2888,6 +2917,14 @@ export default function EquipmallV8Shell({
               <SafeBoundary>
                 <Suspense fallback={<LazyFallback />}>
                   <DeliveryPodPanel />
+                </Suspense>
+              </SafeBoundary>
+            )}
+
+            {accountSubView === 'photo_studio' && (
+              <SafeBoundary>
+                <Suspense fallback={<LazyFallback />}>
+                  <AlibabaPhotoStudio defaultCountry={localCountry} onNotify={showToast} />
                 </Suspense>
               </SafeBoundary>
             )}
