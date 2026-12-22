@@ -22,6 +22,7 @@ import AdminV11TotalControlTower from './admin/AdminV11TotalControlTower.jsx';
 import AdminV6BridgePanel from './admin/AdminV6BridgePanel.jsx';
 import AdminV12IndustrialPanel from './admin/AdminV12IndustrialPanel.jsx';
 import AdminMarketplacePresetsPanel from './admin/AdminMarketplacePresetsPanel.jsx';
+import AdminServerOperationsCenter from './admin/AdminServerOperationsCenter.jsx';
 import AdminImageAiStudio from './admin/AdminImageAiStudio.jsx';
 import AdminGrowthMarketingPanel from './admin/AdminGrowthMarketingPanel.jsx';
 import AdminEarnAffiliatePanel from './admin/AdminEarnAffiliatePanel.jsx';
@@ -62,6 +63,7 @@ const GROUPS = [
     'Pilotage',
     [
       ['overview', '🏠 Vue générale'],
+      ['server_ops_10', '🏛️ Opérations Serveur 100% Supabase'],
       ['api_hub_18', '🔌 Hub API-Ready & Contrôle Écosystème (18)'],
       ['live_analytics', '📊 Visiteurs & Trafic Live'],
       ['admins', '👥 Multi-Admins & Rôles'],
@@ -827,6 +829,7 @@ export default function AdminSuite({ products = [], setProducts, onExit, onClose
           {sec === 'v11_v6_bridge' && <AdminV6BridgePanel addLog={addLog} />}
           {sec === 'v12_industrial_cloud' && <AdminV12IndustrialPanel addLog={addLog} />}
           {sec === 'v11_presets_10mkts' && <AdminMarketplacePresetsPanel addLog={addLog} />}
+          {sec === 'server_ops_10' && <AdminServerOperationsCenter addLog={addLog} />}
           {sec === 'api_hub_18' && <AdminApiIntegrationsHub addLog={addLog} />}
           {sec === 'earn_affiliate' && <AdminEarnAffiliatePanel addLog={addLog} />}
           {sec === 'growth_automation' && <AdminGrowthMarketingPanel addLog={addLog} />}
