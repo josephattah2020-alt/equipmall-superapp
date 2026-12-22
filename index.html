@@ -182,7 +182,91 @@
       }
     </style>
 <!-- EQUIPMALL_V12_5_1_LAYOUT_END -->
-  </head><body>
+  <!-- À coller dans la balise <head> de equipmall-v7/index.html -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://horizonxpert-portal.phattah6.workers.dev/#organization",
+      "name": "HORIZONXPERT",
+      "url": "https://horizonxpert-portal.phattah6.workers.dev/",
+      "email": "horizonxpert1@gmail.com",
+      "telephone": "+22892366789",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Adidogomé Wessomé, Carrefour 4e Zone",
+        "addressLocality": "Lomé",
+        "addressCountry": "TG"
+      },
+      "identifier": [
+        { "@type": "PropertyValue", "name": "RCCM", "value": "TG-LFW-01-2025-A10-00914" },
+        { "@type": "PropertyValue", "name": "NIF", "value": "1002020014" }
+      ],
+      "subOrganization": [
+        { "@id": "https://equipmall-superapp.phattah6.workers.dev/#organization" },
+        { "@id": "https://horizonxpert-portal.phattah6.workers.dev/#nenyo" }
+      ]
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://equipmall-superapp.phattah6.workers.dev/#organization",
+      "name": "EQUIPMALL",
+      "url": "https://equipmall-superapp.phattah6.workers.dev/",
+      "description": "Marketplace multisectorielle B2B/B2C d'équipements, machines industrielles, matériaux et services pour l'Afrique de l'Ouest (Togo, Mali, Bénin).",
+      "parentOrganization": { "@id": "https://horizonxpert-portal.phattah6.workers.dev/#organization" },
+      "areaServed": [
+        { "@type": "Country", "name": "Togo" },
+        { "@type": "Country", "name": "Mali" },
+        { "@type": "Country", "name": "Benin" }
+      ],
+      "contactPoint": [
+        {
+          "@type": "ContactPoint",
+          "telephone": "+22892366789",
+          "contactType": "sales",
+          "areaServed": "TG",
+          "availableLanguage": ["fr", "en"]
+        },
+        {
+          "@type": "ContactPoint",
+          "telephone": "+22370077581",
+          "contactType": "sales",
+          "areaServed": "ML",
+          "availableLanguage": ["fr"]
+        }
+      ]
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://horizonxpert-portal.phattah6.workers.dev/#sefa-global-services",
+      "name": "SEFA Global Services",
+      "address": { "@type": "PostalAddress", "addressCountry": "ML" },
+      "telephone": "+22370077581",
+      "areaServed": { "@type": "Country", "name": "Mali" }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://horizonxpert-portal.phattah6.workers.dev/#nenyo",
+      "name": "NENYO",
+      "applicationCategory": "BusinessApplication",
+      "description": "Plateforme et OS territorial souverain développé par HORIZONXPERT.",
+      "creator": { "@id": "https://horizonxpert-portal.phattah6.workers.dev/#organization" }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://equipmall-superapp.phattah6.workers.dev/#website",
+      "url": "https://equipmall-superapp.phattah6.workers.dev/",
+      "name": "EQUIPMALL",
+      "publisher": { "@id": "https://equipmall-superapp.phattah6.workers.dev/#organization" },
+      "inLanguage": "fr"
+    }
+  ]
+}
+</script>
+
+</head><body>
 <!-- EQUIPMALL_V12_4_SPLASH_START -->
     <div id="eqm-splash-screen" role="status" aria-label="Chargement EQUIPMALL">
       <div class="eqm-sp-icon-wrap">

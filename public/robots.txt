@@ -1,3 +1,23 @@
 User-agent: *
 Allow: /
+
+# Crawlers IA & moteurs de réponse (GEO / AEO)
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
 Sitemap: https://equipmall-superapp.phattah6.workers.dev/sitemap.xml
