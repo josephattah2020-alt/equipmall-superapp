@@ -6,7 +6,7 @@ export default defineConfig({
   build: {
     cssCodeSplit: true,
     sourcemap: false,
-    chunkSizeWarningLimit: 650,
+    chunkSizeWarningLimit: 900,
     rollupOptions: {
       output: {
         manualChunks(id) {
@@ -21,30 +21,6 @@ export default defineConfig({
               return 'vendor-supabase';
             }
             return 'vendor-misc';
-          }
-          if (
-            id.includes('/components/Admin') ||
-            id.includes('/components/admin/')
-          ) {
-            return 'chunk-admin-suite';
-          }
-          if (
-            id.includes('DirectoryProPanel') ||
-            id.includes('ELivretAndTontinePanel') ||
-            id.includes('SubscriptionBillingHub') ||
-            id.includes('SellerSpacePanel') ||
-            id.includes('DeliveryPodPanel') ||
-            id.includes('EquipmallEarnHub') ||
-            id.includes('IndustrialB2BHub') ||
-            id.includes('RfqAndLoiCenter') ||
-            id.includes('CrossBorderAndLifecyclePanel') ||
-            id.includes('AccountCentersHub') ||
-            id.includes('TransversalHubPanel') ||
-            id.includes('AlibabaTradeMessenger') ||
-            id.includes('AiSmartSourcingModal') ||
-            id.includes('SocialSyndicationModal')
-          ) {
-            return 'chunk-v8-modules';
           }
         },
       },

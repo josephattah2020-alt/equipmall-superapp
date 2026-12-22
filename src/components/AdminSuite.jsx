@@ -82,7 +82,7 @@ const GROUPS = [
     'E. Finance & Monétisation (19–21)',
     [
       ['v6_finance_adv', '19. Financial Management Center'],
-      ['monetization_8', '20. Revenue & Monetization (8 Sources)'],
+      ['monetization_rules', '20. Revenue & Monetization (8 Sources)'],
       ['v6_subs_monet', '21. Payments & Subscriptions'],
     ],
   ],
