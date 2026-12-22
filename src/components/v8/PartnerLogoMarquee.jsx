@@ -1,72 +1,81 @@
-import React, { useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 
-const REAL_BRAND_LOGOS = [
-  { name: 'Bosch', tag: 'Outillage & Pro', svg: 'https://cdn.simpleicons.org/bosch/EA0016' },
-  { name: 'Schneider Electric', tag: 'Énergie & Solaire', svg: 'https://cdn.simpleicons.org/schneiderelectric/3DCD58' },
-  { name: 'Samsung', tag: 'Électroménager & Tech', svg: 'https://cdn.simpleicons.org/samsung/1428A0' },
-  { name: 'LG', tag: 'Froid & Climatisation', svg: 'https://cdn.simpleicons.org/lg/A50034' },
-  { name: 'Caterpillar', tag: 'BTP & Groupes', svg: 'https://cdn.simpleicons.org/caterpillar/111827' },
-  { name: 'John Deere', tag: 'Agriculture', svg: 'https://cdn.simpleicons.org/johndeere/367C2B' },
-  { name: 'Toyota', tag: 'Utilitaires & Flottes', svg: 'https://cdn.simpleicons.org/toyota/EB0A1E' },
-  { name: 'Siemens', tag: 'Industrie & Automatisme', svg: 'https://cdn.simpleicons.org/siemens/009999' },
-  { name: 'HP', tag: 'Informatique Pro', svg: 'https://cdn.simpleicons.org/hp/0096D6' },
-  { name: 'Dell', tag: 'Postes & Serveurs', svg: 'https://cdn.simpleicons.org/dell/007DB8' },
-  { name: 'Cisco', tag: 'Réseaux & Télécoms', svg: 'https://cdn.simpleicons.org/cisco/1BA0D7' },
-  { name: 'Lenovo', tag: 'Bureautique Pro', svg: 'https://cdn.simpleicons.org/lenovo/E2231A' },
-  { name: 'Epson', tag: 'Impression & Scan', svg: 'https://cdn.simpleicons.org/epson/003399' },
-  { name: 'Xiaomi', tag: 'Smart Tech', svg: 'https://cdn.simpleicons.org/xiaomi/FF6900' },
-  { name: 'Huawei', tag: 'Télécoms & Solaire', svg: 'https://cdn.simpleicons.org/huawei/CF0A2C' },
-  { name: 'Philips', tag: 'Éclairage & Santé', svg: 'https://cdn.simpleicons.org/philips/0B5ED7' },
-  { name: 'Panasonic', tag: 'Électronique & Pro', svg: 'https://cdn.simpleicons.org/panasonic/0054A6' },
-  { name: 'Sony', tag: 'Audio & Vidéo Pro', svg: 'https://cdn.simpleicons.org/sony/0F172A' },
+/**
+ * EQUIPMALL V12.22 — Vrais logos officiels en grand format des marques publiées au catalogue.
+ * - Fusionne les wordmarks officiels vérifiés (Sharp, Beko, Samsung, LG, Midea, HP, Dell, Lenovo, Apple, Cummins, Tecno...)
+ *   avec les logos de marques déjà enregistrés dans /data/logos_registry.json (Roch, Nasco, etc.).
+ * - Ignore totalement `institutions` (zéro faux partenaire institutionnel).
+ * - Si un logo échoue au chargement, la carte est masquée proprement (jamais de faux rectangle coloré).
+ */
+const OFFICIAL_CATALOG_BRANDS = [
+  { name: 'Sharp', tag: 'Électroménager & TV', src: 'https://commons.wikimedia.org/wiki/Special:FilePath/Sharp_logo.svg' },
+  { name: 'Beko', tag: 'Électroménager', src: 'https://commons.wikimedia.org/wiki/Special:FilePath/Beko_logo.svg' },
+  { name: 'Samsung', tag: 'Électroménager & Tech', src: 'https://commons.wikimedia.org/wiki/Special:FilePath/Samsung_Logo.svg' },
+  { name: 'LG', tag: 'Froid & Climatisation', src: 'https://commons.wikimedia.org/wiki/Special:FilePath/LG_logo_(2014).svg' },
+  { name: 'Midea', tag: 'Climatisation & Froid', src: 'https://commons.wikimedia.org/wiki/Special:FilePath/Midea_corporate_logo.svg' },
+  { name: 'HP', tag: 'Informatique Pro', src: 'https://commons.wikimedia.org/wiki/Special:FilePath/HP_logo_2012.svg' },
+  { name: 'Dell', tag: 'Postes & Serveurs', src: 'https://commons.wikimedia.org/wiki/Special:FilePath/Dell_Logo.svg' },
+  { name: 'Lenovo', tag: 'Bureautique Pro', src: 'https://commons.wikimedia.org/wiki/Special:FilePath/Lenovo_logo_2015.svg' },
+  { name: 'Apple', tag: 'Tech & Mobile', src: 'https://commons.wikimedia.org/wiki/Special:FilePath/Apple_logo_black.svg' },
+  { name: 'Tecno', tag: 'Smartphones & Tech', src: 'https://commons.wikimedia.org/wiki/Special:FilePath/Tecno_Mobile_logo.svg' },
+  { name: 'Cummins', tag: 'Groupes & Moteurs', src: 'https://commons.wikimedia.org/wiki/Special:FilePath/Cummins_logo.svg' },
+  { name: 'Bosch', tag: 'Outillage & Industrie', src: 'https://commons.wikimedia.org/wiki/Special:FilePath/Bosch-logo.svg' },
+  { name: 'Schneider Electric', tag: 'Énergie & Solaire', src: 'https://commons.wikimedia.org/wiki/Special:FilePath/Schneider_Electric_2007.svg' },
+  { name: 'Caterpillar', tag: 'BTP & Groupes', src: 'https://commons.wikimedia.org/wiki/Special:FilePath/Caterpillar_logo.svg' },
+  { name: 'Toyota', tag: 'Utilitaires & Flottes', src: 'https://commons.wikimedia.org/wiki/Special:FilePath/Toyota_Logo.svg' },
 ];
 
 const PAYMENT_METHODS = [
   { name: 'Mixx by Yas (T-Money)', region: 'Togo' },
   { name: 'Moov Money (Flooz)', region: 'Togo · UEMOA' },
   { name: 'Wave', region: 'UEMOA' },
-  { name: 'Orange Money', region: 'Afrique', svg: 'https://cdn.simpleicons.org/orange/FF7900' },
-  { name: 'MTN MoMo', region: 'Afrique' },
-  { name: 'Visa', region: 'Carte 3DS', svg: 'https://cdn.simpleicons.org/visa/1A1F71' },
-  { name: 'Mastercard', region: 'Carte 3DS', svg: 'https://cdn.simpleicons.org/mastercard/EB001B' },
+  { name: 'Orange Money', region: 'Afrique', svg: 'https://commons.wikimedia.org/wiki/Special:FilePath/Orange_logo.svg' },
+  { name: 'MTN MoMo', region: 'Afrique', svg: 'https://commons.wikimedia.org/wiki/Special:FilePath/MTN_2022_logo.svg' },
+  { name: 'Visa', region: 'Carte 3DS', svg: 'https://commons.wikimedia.org/wiki/Special:FilePath/Visa_Inc._logo_(2021%E2%80%93present).svg' },
+  { name: 'Mastercard', region: 'Carte 3DS', svg: 'https://commons.wikimedia.org/wiki/Special:FilePath/Mastercard-logo.svg' },
 ];
 
-function BrandCard({ item, onSelectBrand }) {
+function BrandLogoCard({ item, onSelectBrand }) {
   const [failed, setFailed] = useState(false);
-  if (failed || !item.svg) return null;
+  if (failed || !item.src) return null;
 
   return (
     <button
       type="button"
       onClick={() => onSelectBrand?.(item.name)}
-      title={`Voir les produits ${item.name}`}
+      title={`Voir toutes les offres ${item.name}`}
       style={{
-        display: 'inline-flex',
+        display: 'flex',
+        flexDirection: 'column',
         alignItems: 'center',
-        gap: 10,
-        padding: '10px 16px',
+        justifyContent: 'center',
+        gap: 6,
+        minWidth: 152,
+        height: 82,
+        padding: '10px 18px',
         borderRadius: 14,
         border: '1px solid #E2E8F0',
         background: '#FFFFFF',
         cursor: 'pointer',
         flexShrink: 0,
-        boxShadow: '0 1px 3px rgba(15,23,42,0.05)',
+        boxShadow: '0 2px 6px rgba(15,23,42,0.05)',
       }}
     >
       <img
-        src={item.svg}
+        src={item.src}
         alt={item.name}
         loading="lazy"
         onError={() => setFailed(true)}
-        style={{ width: 26, height: 26, objectFit: 'contain', display: 'block', flexShrink: 0 }}
+        style={{
+          height: 38,
+          maxWidth: 132,
+          width: 'auto',
+          objectFit: 'contain',
+          display: 'block',
+        }}
       />
-      <span style={{ textAlign: 'left', lineHeight: 1.15 }}>
-        <strong style={{ display: 'block', fontSize: 13, fontWeight: 800, color: '#0F172A', whiteSpace: 'nowrap' }}>
-          {item.name}
-        </strong>
-        <small style={{ display: 'block', fontSize: 10.5, color: '#64748B', whiteSpace: 'nowrap' }}>
-          {item.tag}
-        </small>
+      <span style={{ fontSize: 11, fontWeight: 700, color: '#475569', whiteSpace: 'nowrap' }}>
+        {item.name}
       </span>
     </button>
   );
@@ -79,8 +88,8 @@ function PaymentPill({ item }) {
       style={{
         display: 'inline-flex',
         alignItems: 'center',
-        gap: 7,
-        padding: '7px 12px',
+        gap: 8,
+        padding: '8px 14px',
         borderRadius: 999,
         border: '1px solid #E2E8F0',
         background: '#FFFFFF',
@@ -97,7 +106,7 @@ function PaymentPill({ item }) {
           alt={item.name}
           loading="lazy"
           onError={() => setFailed(true)}
-          style={{ width: 18, height: 18, objectFit: 'contain', display: 'block' }}
+          style={{ height: 20, width: 'auto', maxWidth: 44, objectFit: 'contain', display: 'block' }}
         />
       )}
       <span>{item.name}</span>
@@ -107,6 +116,51 @@ function PaymentPill({ item }) {
 }
 
 export default function PartnerLogoMarquee({ variant = 'brands', onSelectBrand }) {
+  const [registryBrands, setRegistryBrands] = useState([]);
+
+  useEffect(() => {
+    if (variant !== 'brands') return;
+    let alive = true;
+    fetch('/data/logos_registry.json')
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (!alive || !d) return;
+        const raw = Array.isArray(d) ? d : (d.brands || d.marques || []);
+        const cleaned = raw
+          .map((x) => ({
+            name: String(x?.name || x?.brand || x?.label || '').trim(),
+            tag: String(x?.tag || x?.sector || 'Catalogue EQUIPMALL').trim(),
+            src: String(x?.logo || x?.src || x?.url || x?.img || '').trim(),
+          }))
+          .filter(
+            (x) =>
+              x.name &&
+              x.src &&
+              !x.src.includes('clearbit.com') &&
+              !x.src.includes('google.com/s2/favicons') &&
+              !x.src.includes('ui-avatars.com'),
+          );
+        setRegistryBrands(cleaned);
+      })
+      .catch(() => {});
+    return () => {
+      alive = false;
+    };
+  }, [variant]);
+
+  const mergedBrands = useMemo(() => {
+    const byKey = new Map();
+    for (const item of registryBrands) {
+      byKey.set(item.name.toLowerCase(), item);
+    }
+    for (const item of OFFICIAL_CATALOG_BRANDS) {
+      if (!byKey.has(item.name.toLowerCase())) {
+        byKey.set(item.name.toLowerCase(), item);
+      }
+    }
+    return Array.from(byKey.values());
+  }, [registryBrands]);
+
   if (variant === 'institutions') return null;
 
   if (variant === 'payments') {
@@ -115,11 +169,9 @@ export default function PartnerLogoMarquee({ variant = 'brands', onSelectBrand }
         aria-label="Moyens de paiement"
         style={{ background: '#F8FAFC', border: '1px solid #E2E8F0', borderRadius: 16, padding: '12px 14px', margin: '10px 0', display: 'grid', gap: 10 }}
       >
-        <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: 6 }}>
-          <strong style={{ fontSize: 13.5, fontWeight: 800, color: '#0F172A' }}>
-            Moyens de paiement (Togo, UEMOA & International)
-          </strong>
-        </div>
+        <strong style={{ fontSize: 13.5, fontWeight: 800, color: '#0F172A' }}>
+          Moyens de paiement (Togo, UEMOA & International)
+        </strong>
         <div style={{ display: 'flex', gap: 8, overflowX: 'auto', paddingBottom: 2 }}>
           {PAYMENT_METHODS.map((pm) => (
             <PaymentPill key={pm.name} item={pm} />
@@ -129,40 +181,40 @@ export default function PartnerLogoMarquee({ variant = 'brands', onSelectBrand }
     );
   }
 
-  const doubled = [...REAL_BRAND_LOGOS, ...REAL_BRAND_LOGOS];
+  const doubled = [...mergedBrands, ...mergedBrands];
 
   return (
     <section
-      aria-label="Marques disponibles en catalogue ou sur sourcing"
+      aria-label="Marques officielles disponibles sur EQUIPMALL"
       style={{ background: '#F8FAFC', border: '1px solid #E2E8F0', borderRadius: 16, padding: '14px', margin: '12px 0', overflow: 'hidden' }}
     >
       <style>{`
-        @keyframes eqmRealLogoScroll {
+        @keyframes eqmBigLogoScroll {
           0% { transform: translateX(0); }
           100% { transform: translateX(-50%); }
         }
-        .eqm-real-marquee-track {
+        .eqm-big-marquee-track {
           display: flex;
-          gap: 10px;
+          gap: 12px;
           width: max-content;
-          animation: eqmRealLogoScroll 38s linear infinite;
+          animation: eqmBigLogoScroll 42s linear infinite;
         }
-        .eqm-real-marquee-track:hover {
+        .eqm-big-marquee-track:hover {
           animation-play-state: paused;
         }
       `}</style>
       <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: 6, marginBottom: 10 }}>
-        <strong style={{ fontSize: 13.5, fontWeight: 800, color: '#0F172A' }}>
-          Marques disponibles en catalogue & sur commande
+        <strong style={{ fontSize: 14, fontWeight: 800, color: '#0F172A' }}>
+          Marques disponibles sur EQUIPMALL
         </strong>
         <span style={{ fontSize: 11.5, color: '#64748B' }}>
-          Cliquez sur une marque pour filtrer
+          Cliquez sur un logo pour voir toutes les offres de la marque
         </span>
       </div>
       <div style={{ overflow: 'hidden', width: '100%' }}>
-        <div className="eqm-real-marquee-track">
+        <div className="eqm-big-marquee-track">
           {doubled.map((b, i) => (
-            <BrandCard key={`${b.name}-${i}`} item={b} onSelectBrand={onSelectBrand} />
+            <BrandLogoCard key={`${b.name}-${i}`} item={b} onSelectBrand={onSelectBrand} />
           ))}
         </div>
       </div>
