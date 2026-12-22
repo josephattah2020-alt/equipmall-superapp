@@ -254,11 +254,45 @@ export function normalizeCatalogToProductsAndOffers(rawList: Record<string, any>
       (raw.channel !== 'marketplace' &&
         (!sellerRaw || /equipmall|horizonxpert|equipements?\s*expert|equipementafrique/i.test(sellerRaw)));
 
+    const isPreset = Boolean(raw.isAdminPreset || raw.contentOrigin === 'admin_seed' || raw.origin === 'admin_seed');
+    const contentOrigin = isPreset ? 'admin_seed' : isDirect ? 'direct_owned' : 'third_party';
+
     const supplierDisplay = manufRaw && !/^equipmall\s*\(/i.test(manufRaw)
       ? manufRaw
       : isDirect
       ? (countryCode === 'INTL' ? 'EQUIPMALL Sourcing International' : `EQUIPMALL Direct (${countryCode})`)
-      : sellerRaw || (brandRaw ? `Distributeur ${brandRaw} (${countryCode})` : `Vendeur Vérifié (${countryCode})`);
+      : isPreset
+      ? `Offre préconfigurée (${countryCode})`
+      : sellerRaw || (brandRaw ? `Distributeur ${brandRaw} (${countryCode})` : `Opérateur indépendant (${countryCode})`);
+
+    // V12.16 P0 : Aucune vérification, note, garantie ni délai inventé sans justificatif réel
+    const realVerified = Boolean(raw.sellerVerified === true || raw.kybVerified === true || raw.verifiedAt);
+    const realRating = typeof raw.sellerRating === 'number' && Number.isFinite(raw.sellerRating) && raw.sellerRating > 0
+      ? raw.sellerRating
+      : undefined;
+    const realLeadTime = typeof raw.leadTimeDays === 'number' && Number.isFinite(raw.leadTimeDays) && raw.leadTimeDays > 0
+      ? raw.leadTimeDays
+      : undefined;
+    const realWarranty = typeof raw.warrantyMonths === 'number' && Number.isFinite(raw.warrantyMonths) && raw.warrantyMonths > 0
+      ? raw.warrantyMonths
+      : undefined;
+
+    // V12.16 P0 : 7 statuts commerciaux honnêtes alignés avec MASTER ECOSYSTEM SPECIFICATION V1.0
+    const rawAvailText = String(raw.availabilityStatus || raw.availabilityType || raw.stockStatus || '').toLowerCase();
+    const availabilityStatus =
+      raw.unavailable === true || /indisponible|suspendu|unavailable/.test(rawAvailText)
+        ? 'unavailable'
+        : audit.isQuote && !isLocalStock
+        ? 'quote_only'
+        : isLocalStock && isDirect
+        ? 'stock_equipmall'
+        : isLocalStock
+        ? 'stock_partner'
+        : /sourcing/.test(rawAvailText)
+        ? 'sourcing'
+        : /sur commande|on_order/.test(rawAvailText)
+        ? 'on_order'
+        : 'import';
 
     const primaryOffer: MarketOfferV8 = {
       id: `off-${id}-main`,
@@ -268,16 +302,17 @@ export function normalizeCatalogToProductsAndOffers(rawList: Record<string, any>
       sellerName: supplierDisplay,
       sellerCountry: countryCode,
       sellerCity: String(raw.city || (countryCode === 'TG' ? 'Lomé' : countryCode === 'INTL' ? 'Sourcing International' : '')),
-      sellerVerified: true,
-      sellerRating: isDirect ? 4.9 : 4.6,
+      sellerVerified: realVerified,
+      sellerRating: realRating as any,
       pricingMode,
       priceXof: audit.isQuote ? 0 : audit.sanitizedXof,
       currency: 'XOF',
-      stockStatus: isLocalStock ? 'in_stock' : 'import',
-      leadTimeDays: isLocalStock ? 2 : 21,
-      warrantyMonths: marketplaceSlug === 'industrial' ? 12 : 6,
+      stockStatus: availabilityStatus === 'stock_equipmall' || availabilityStatus === 'stock_partner' ? 'in_stock' : 'import',
+      leadTimeDays: realLeadTime as any,
+      warrantyMonths: realWarranty as any,
       incoterm: isLocalStock ? 'EXW' : 'CIF',
       condition: raw.condition === 'Occasion' ? 'used' : raw.condition === 'Reconditionné' ? 'refurbished' : 'new',
+      ...( { contentOrigin, availabilityStatus } as Record<string, any> ),
     };
 
     const extraOffers: MarketOfferV8[] = Array.isArray(raw.offers) ? raw.offers : [];
@@ -298,6 +333,7 @@ export function normalizeCatalogToProductsAndOffers(rawList: Record<string, any>
       description: String(raw.desc || raw.description || ''),
       longDescription: String(raw.longDescription || raw.extendedDescription || raw.desc || raw.description || ''),
       marketplaceSlug,
+      ...( { contentOrigin, isAdminPreset: isPreset } as Record<string, any> ),
       offers: [primaryOffer, ...extraOffers],
     };
   });

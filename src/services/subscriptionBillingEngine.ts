@@ -39,7 +39,7 @@ export interface SubscriptionPlanSpec {
 export interface ActiveSubscriptionState {
   planId: SubscriptionPlanId;
   billingCycle: 'monthly' | 'annual';
-  status: 'active' | 'cancelled';
+  status: 'active' | 'pending_payment' | 'cancelled';
   startedAt: string;
   renewsAt: string;
   paymentMethod: string;
@@ -317,15 +317,20 @@ export function activateSubscriptionPlan(params: {
   const renews = new Date(now);
   renews.setDate(renews.getDate() + (params.billingCycle === 'annual' ? 365 : 30));
 
+  // V12.16 P0 (Spec Ch. 9.5 & 10) : Aucun abonnement payant n'est activé ni marqué PAYÉ côté navigateur.
+  // Seule la confirmation serveur d'un prestataire de paiement (PayGate / FedaPay) autorise le passage à 'active' / 'PAYÉE'.
+  const amount = params.billingCycle === 'annual' ? spec.annualXof : spec.monthlyXof;
+  const isPaidPlan = amount > 0 && spec.id !== 'free';
+
   const subscription: ActiveSubscriptionState = {
     planId: spec.id,
     billingCycle: params.billingCycle,
-    status: 'active',
+    status: isPaidPlan ? 'pending_payment' : 'active',
     startedAt: now.toISOString(),
     renewsAt: spec.id === 'free' ? '' : renews.toISOString(),
     paymentMethod: params.paymentMethod || 'Mobile Money',
     companyName: params.companyName || 'Compte EQUIPMALL Pro',
-    nif: params.nif || 'N/A',
+    nif: params.nif || 'Non renseigné',
   };
 
   try {
@@ -333,8 +338,7 @@ export function activateSubscriptionPlan(params: {
   } catch {}
 
   let invoice: SubscriptionInvoice | null = null;
-  const amount = params.billingCycle === 'annual' ? spec.annualXof : spec.monthlyXof;
-  if (amount > 0) {
+  if (isPaidPlan) {
     const existing = loadSubscriptionInvoices();
     const seq = String(existing.length + 1).padStart(4, '0');
     invoice = {
@@ -347,7 +351,7 @@ export function activateSubscriptionPlan(params: {
       companyName: params.companyName || 'Client EQUIPMALL',
       nif: params.nif || 'Non renseigné',
       issuedAt: now.toISOString(),
-      status: 'PAYÉE',
+      status: 'EN ATTENTE',
     };
     try {
       localStorage.setItem(SUBSCRIPTION_INVOICES_KEY, JSON.stringify([invoice, ...existing]));
@@ -372,8 +376,8 @@ export function computeListingVisibilityScore(prod: any, activePlanId?: Subscrip
   if (!explicitTier) {
     if (seller.includes('equipmall') || seller.includes('horizonxpert')) {
       tier = activePlanId === 'enterprise' ? 'enterprise' : 'business_gold';
-    } else if (prod?.isAdminPreset) {
-      tier = 'starter_pro';
+    } else if (prod?.isAdminPreset || prod?.contentOrigin === 'admin_seed') {
+      tier = 'free';
     }
   }
   const spec = getPlanSpec(tier);

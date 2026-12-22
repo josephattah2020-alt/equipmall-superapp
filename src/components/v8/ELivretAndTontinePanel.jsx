@@ -308,6 +308,20 @@ export default function ELivretAndTontinePanel({
 
   return (
     <div style={{ maxWidth: 1120, margin: '0 auto', padding: '12px 14px 120px', display: 'flex', flexDirection: 'column', gap: 16 }}>
+      <div
+        role="note"
+        style={{
+          background: '#FFFBEB',
+          border: '1px solid #F59E0B',
+          borderRadius: 12,
+          padding: '10px 14px',
+          fontSize: 12.5,
+          lineHeight: 1.45,
+          color: '#78350F',
+        }}
+      >
+        <strong>Mode aperçu / simulation (non bancaire) :</strong> EQUIPMALL n’est ni une banque ni un dépositaire de fonds. Les soldes et objectifs affichés dans ce navigateur sont indicatifs tant que le circuit serveur et le partenaire de paiement habilité ne sont pas confirmés.
+      </div>
       {/* En-tête Wallet Client Séquestré + EQUIPMALL Credit Score */}
       <div style={{ background: 'linear-gradient(135deg, #130D2E 0%, #3B0764 55%, #0F766E 100%)', color: '#fff', borderRadius: 18, padding: '18px 20px', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 14 }}>
         <div>

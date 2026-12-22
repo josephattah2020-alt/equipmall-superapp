@@ -1025,6 +1025,9 @@ export function loadActiveAdminPresetsAsRawCatalog(): Record<string, any>[] {
   return loadAdminPresets()
     .filter((p) => p.active !== false)
     .map((p) => ({
+      contentOrigin: 'admin_seed',
+      isAdminPreset: true,
+      excludeFromTractionKpis: true,
       ...p,
       img: p.imageUrl,
       image: p.imageUrl,
