@@ -1,3 +1,4 @@
+import AdminEnterpriseToolsV13_1 from './admin/AdminEnterpriseToolsV13_1.jsx';
 import { signInWithEmailPassword, startOAuthLogin, getSupabaseEnv } from '../services/equipmallCloudSync';
 import React, { useState, useEffect, useMemo, useRef } from 'react';
 import '../styles/adminEnterprise.css';
@@ -118,6 +119,17 @@ const GROUPS = [
       ['seo', '🔎 Social & SEO Studio'],
       ['connect', '💬 Messagerie CONNECT'],
       ['connectors', '🔌 Connecteurs Cloud & PSP'],
+    ],
+  ],
+  [
+    'T. Outils Transversaux V13.1 (No-Code · 4-Eyes · Recette)',
+    [
+      ['enterprise_approvals_4eyes', 'T1. Approval Center (Double Validation 4-Eyes)'],
+      ['enterprise_forms_rules', 'T2. Form Builder & Rules Engine'],
+      ['enterprise_workflows', 'T3. Workflow Builder (Versionné)'],
+      ['enterprise_data_quality', 'T4. Data Quality Center (Audit Live)'],
+      ['enterprise_simulations', 'T5. Scenario & Simulation Center'],
+      ['enterprise_recette', 'T6. Recette & Conformité (REC-001→020)'],
     ],
   ],
 ];
@@ -844,6 +856,12 @@ export default function AdminSuite({ products = [], setProducts, onExit, onClose
             />
           )}
           {sec === 'live_analytics' && <AdminLiveAnalyticsPanel />}
+                    {sec === 'enterprise_approvals_4eyes' && <AdminEnterpriseToolsV13_1 initialSection="approvals" />}
+          {sec === 'enterprise_forms_rules' && <AdminEnterpriseToolsV13_1 initialSection="forms_rules" />}
+          {sec === 'enterprise_workflows' && <AdminEnterpriseToolsV13_1 initialSection="workflows" />}
+          {sec === 'enterprise_data_quality' && <AdminEnterpriseToolsV13_1 initialSection="data_quality" />}
+          {sec === 'enterprise_simulations' && <AdminEnterpriseToolsV13_1 initialSection="simulations" />}
+          {sec === 'enterprise_recette' && <AdminEnterpriseToolsV13_1 initialSection="recette" />}
           <AdminEnterpriseControlTower
             sec={sec}
             products={products}
