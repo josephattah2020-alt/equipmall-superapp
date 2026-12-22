@@ -181,8 +181,8 @@ class SafeBoundary extends Component {
     super(props);
     this.state = { hasError: false };
   }
-  static getDerivedStateFromError() {
-    return { hasError: true };
+  static getDerivedStateFromError(err) {
+    return { hasError: true, errorMsg: String(err?.stack || err?.message || err || "") };
   }
   render() {
     if (this.state.hasError) {
