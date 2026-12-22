@@ -16,6 +16,9 @@ const RTL_LANGS = new Set(['ar', 'he', 'fa', 'ur']);
 // Mémorise le texte source exact de chaque nœud DOM pour restaurer FR proprement
 const originalTextMap = new WeakMap<Node, string>();
 const originalAttrMap = new WeakMap<Element, Record<string, string>>();
+const lastTranslatedTextMap = new WeakMap<Node, string>();
+const lastTranslatedAttrMap = new WeakMap<Element, Record<string, string>>();
+let hasTranslatedAwayFromFr = false;
 
 // Dictionnaire instantané hors-ligne EN (et expressions clés multi-langues)
 const INSTANT_EN: Record<string, string> = {
@@ -367,7 +370,9 @@ function scheduleOnlineBatch(targetLang: string): void {
           nodes.forEach((node) => {
             const origFull = originalTextMap.get(node);
             if (origFull && node.nodeType === Node.TEXT_NODE && currentTargetLang === targetLang) {
-              node.nodeValue = origFull.replace(origTrimmed, tr);
+              const nextVal = origFull.replace(origTrimmed, tr);
+              node.nodeValue = nextVal;
+              lastTranslatedTextMap.set(node, nextVal);
             }
           });
         }
@@ -398,6 +403,9 @@ function isExcludedElement(el: Element | null): boolean {
 
 function translateSubtree(root: Node, targetLang: string): void {
   if (!root || typeof document === 'undefined') return;
+  // Si on reste en français sans traduction active, ne jamais écraser les mises à jour dynamiques React (ex: changement de pays)
+  if (targetLang === 'fr' && !hasTranslatedAwayFromFr) return;
+
   isMutating = true;
   try {
     const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
@@ -406,16 +414,25 @@ function translateSubtree(root: Node, targetLang: string): void {
       const parent = node.parentElement;
       if (!parent || isExcludedElement(parent)) continue;
 
-      let orig = originalTextMap.get(node);
-      if (orig === undefined) {
-        orig = node.nodeValue || '';
-        if (shouldSkipText(orig)) continue;
-        originalTextMap.set(node, orig);
-      }
+      const curVal = node.nodeValue || '';
+      const prevTr = lastTranslatedTextMap.get(node);
 
       if (targetLang === 'fr') {
-        if (node.nodeValue !== orig) node.nodeValue = orig;
+        if (prevTr !== undefined && curVal === prevTr) {
+          const orig = originalTextMap.get(node);
+          if (orig !== undefined && curVal !== orig) node.nodeValue = orig;
+        } else {
+          originalTextMap.set(node, curVal);
+        }
+        lastTranslatedTextMap.delete(node);
         continue;
+      }
+
+      let orig = originalTextMap.get(node);
+      if (orig === undefined || (prevTr !== undefined ? curVal !== prevTr : curVal !== orig)) {
+        orig = curVal;
+        if (shouldSkipText(orig)) continue;
+        originalTextMap.set(node, orig);
       }
 
       const trimmed = orig.trim();
@@ -424,6 +441,7 @@ function translateSubtree(root: Node, targetLang: string): void {
       const localHit = lookupLocalTranslation(orig, targetLang);
       if (localHit) {
         if (node.nodeValue !== localHit) node.nodeValue = localHit;
+        lastTranslatedTextMap.set(node, localHit);
       } else {
         if (!pendingNodes.has(trimmed)) pendingNodes.set(trimmed, new Set());
         pendingNodes.get(trimmed)!.add(node);
@@ -436,25 +454,35 @@ function translateSubtree(root: Node, targetLang: string): void {
       const els = container.querySelectorAll('input[placeholder], textarea[placeholder], [title]');
       els.forEach((el) => {
         if (isExcludedElement(el)) return;
-        let saved = originalAttrMap.get(el);
-        if (!saved) {
-          saved = {};
-          const ph = el.getAttribute('placeholder');
-          const ti = el.getAttribute('title');
-          if (ph) saved.placeholder = ph;
-          if (ti) saved.title = ti;
-          originalAttrMap.set(el, saved);
-        }
+        let saved = originalAttrMap.get(el) || {};
+        let prevTrAttrs = lastTranslatedAttrMap.get(el) || {};
+
         for (const attr of ['placeholder', 'title'] as const) {
-          const origAttr = saved[attr];
-          if (!origAttr || shouldSkipText(origAttr)) continue;
+          const curAttr = el.getAttribute(attr);
+          if (!curAttr) continue;
           if (targetLang === 'fr') {
-            if (el.getAttribute(attr) !== origAttr) el.setAttribute(attr, origAttr);
+            if (prevTrAttrs[attr] && curAttr === prevTrAttrs[attr] && saved[attr]) {
+              el.setAttribute(attr, saved[attr]);
+            } else {
+              saved[attr] = curAttr;
+            }
+            delete prevTrAttrs[attr];
           } else {
+            if (!saved[attr] || (prevTrAttrs[attr] ? curAttr !== prevTrAttrs[attr] : curAttr !== saved[attr])) {
+              saved[attr] = curAttr;
+            }
+            const origAttr = saved[attr];
+            if (!origAttr || shouldSkipText(origAttr)) continue;
             const hit = lookupLocalTranslation(origAttr, targetLang);
-            if (hit && el.getAttribute(attr) !== hit) el.setAttribute(attr, hit);
+            if (hit) {
+              if (el.getAttribute(attr) !== hit) el.setAttribute(attr, hit);
+              prevTrAttrs[attr] = hit;
+            }
           }
         }
+        originalAttrMap.set(el, saved);
+        if (Object.keys(prevTrAttrs).length > 0) lastTranslatedAttrMap.set(el, prevTrAttrs);
+        else lastTranslatedAttrMap.delete(el);
       });
     }
   } finally {
@@ -476,7 +504,9 @@ export function applyUniversalDomTranslation(langCode: string): void {
   document.documentElement.dir = RTL_LANGS.has(norm) ? 'rtl' : 'ltr';
 
   pendingNodes.clear();
+  if (norm !== 'fr') hasTranslatedAwayFromFr = true;
   translateSubtree(document.body, norm);
+  if (norm === 'fr') hasTranslatedAwayFromFr = false;
 
   if (!observer) {
     observer = new MutationObserver(() => {
