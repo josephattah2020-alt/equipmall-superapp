@@ -6,8 +6,8 @@
 
 function getEnv() {
   const env = (import.meta && import.meta.env) || {};
-  const url = String(env.VITE_SUPABASE_URL || '').replace(/\/+$/, '');
-  const anonKey = String(env.VITE_SUPABASE_ANON_KEY || '').trim();
+  const url = String(import.meta.env.VITE_SUPABASE_URL || '').replace(/\/+$/, '');
+  const anonKey = String(import.meta.env.VITE_SUPABASE_ANON_KEY || '').trim();
   return { url, anonKey };
 }
 

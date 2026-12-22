@@ -57,8 +57,8 @@ export function purgeLegacyBusinessLocalStorage(): { removedKeys: string[] } {
 
 function getSupabaseConfig(): { url: string; anonKey: string } | null {
   const env = (import.meta as unknown as { env?: Record<string, string | undefined> }).env ?? {};
-  const url = String(env.VITE_SUPABASE_URL || '').replace(/\/+$/, '');
-  const anonKey = String(env.VITE_SUPABASE_ANON_KEY || '').trim();
+  const url = String(import.meta.env.VITE_SUPABASE_URL || '').replace(/\/+$/, '');
+  const anonKey = String(import.meta.env.VITE_SUPABASE_ANON_KEY || '').trim();
   if (!url || !anonKey) return null;
   return { url, anonKey };
 }
