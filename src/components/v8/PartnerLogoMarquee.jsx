@@ -9,22 +9,18 @@ import React, { useEffect, useMemo, useState } from 'react';
  */
 const OFFICIAL_CATALOG_BRANDS = [
   { name: 'LOVOL', tag: 'Tracteurs & Agriculture', src: 'https://commons.wikimedia.org/wiki/Special:FilePath/Weichai_Lovol_logo.png' },
-  { name: 'Oraimo', tag: 'Accessoires & Tech', src: 'https://commons.wikimedia.org/wiki/Special:FilePath/Oraimo_Logo.png' },
-  { name: 'Sharp', tag: 'Électroménager & TV', src: 'https://commons.wikimedia.org/wiki/Special:FilePath/Sharp_logo.svg' },
-  { name: 'Beko', tag: 'Électroménager', src: 'https://commons.wikimedia.org/wiki/Special:FilePath/Beko_logo.svg' },
-  { name: 'Samsung', tag: 'Électroménager & Tech', src: 'https://commons.wikimedia.org/wiki/Special:FilePath/Samsung_Logo.svg' },
-  { name: 'LG', tag: 'Froid & Climatisation', src: 'https://commons.wikimedia.org/wiki/Special:FilePath/LG_logo_(2014).svg' },
-  { name: 'Midea', tag: 'Climatisation & Froid', src: 'https://commons.wikimedia.org/wiki/Special:FilePath/Midea_corporate_logo.svg' },
   { name: 'HP', tag: 'Informatique Pro', src: 'https://commons.wikimedia.org/wiki/Special:FilePath/HP_logo_2012.svg' },
-  { name: 'Dell', tag: 'Postes & Serveurs', src: 'https://commons.wikimedia.org/wiki/Special:FilePath/Dell_Logo.svg' },
-  { name: 'Lenovo', tag: 'Bureautique Pro', src: 'https://commons.wikimedia.org/wiki/Special:FilePath/Lenovo_logo_2015.svg' },
+  { name: 'LG', tag: 'Froid & Climatisation', src: 'https://commons.wikimedia.org/wiki/Special:FilePath/LG_logo_(2014).svg' },
+  { name: 'Sharp', tag: 'Électroménager & TV', src: 'https://commons.wikimedia.org/wiki/Special:FilePath/Sharp_logo.svg' },
+  { name: 'Samsung', tag: 'Électroménager & Tech', src: 'https://commons.wikimedia.org/wiki/Special:FilePath/Samsung_Logo.svg' },
   { name: 'Apple', tag: 'Tech & Mobile', src: 'https://commons.wikimedia.org/wiki/Special:FilePath/Apple_logo_black.svg' },
-  { name: 'Tecno', tag: 'Smartphones & Tech', src: 'https://commons.wikimedia.org/wiki/Special:FilePath/Tecno_Mobile_logo.svg' },
   { name: 'Cummins', tag: 'Groupes & Moteurs', src: 'https://commons.wikimedia.org/wiki/Special:FilePath/Cummins_logo.svg' },
-  { name: 'Bosch', tag: 'Outillage & Industrie', src: 'https://commons.wikimedia.org/wiki/Special:FilePath/Bosch-logo.svg' },
+  { name: 'Midea', tag: 'Climatisation & Froid', src: 'https://commons.wikimedia.org/wiki/Special:FilePath/Midea_corporate_logo.svg' },
+  { name: 'Oraimo', tag: 'Accessoires & Tech', src: 'https://commons.wikimedia.org/wiki/Special:FilePath/Oraimo_Logo.png' },
+  { name: 'Lenovo', tag: 'Bureautique Pro', src: 'https://commons.wikimedia.org/wiki/Special:FilePath/Lenovo_logo_2015.svg' },
+  { name: 'Tecno', tag: 'Smartphones & Tech', src: 'https://commons.wikimedia.org/wiki/Special:FilePath/Tecno_Mobile_logo.svg' },
+  { name: 'Dell', tag: 'Postes & Serveurs', src: 'https://commons.wikimedia.org/wiki/Special:FilePath/Dell_Logo.svg' },
   { name: 'Schneider Electric', tag: 'Énergie & Solaire', src: 'https://commons.wikimedia.org/wiki/Special:FilePath/Schneider_Electric_2007.svg' },
-  { name: 'Caterpillar', tag: 'BTP & Groupes', src: 'https://commons.wikimedia.org/wiki/Special:FilePath/Caterpillar_logo.svg' },
-  { name: 'Toyota', tag: 'Utilitaires & Flottes', src: 'https://commons.wikimedia.org/wiki/Special:FilePath/Toyota_Logo.svg' },
 ];
 
 const PAYMENT_METHODS = [
