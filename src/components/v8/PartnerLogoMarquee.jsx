@@ -8,6 +8,8 @@ import React, { useEffect, useMemo, useState } from 'react';
  * - Si un logo échoue au chargement, la carte est masquée proprement (jamais de faux rectangle coloré).
  */
 const OFFICIAL_CATALOG_BRANDS = [
+  { name: 'LOVOL', tag: 'Tracteurs & Agriculture', src: 'https://commons.wikimedia.org/wiki/Special:FilePath/Weichai_Lovol_logo.png' },
+  { name: 'Oraimo', tag: 'Accessoires & Tech', src: 'https://commons.wikimedia.org/wiki/Special:FilePath/Oraimo_Logo.png' },
   { name: 'Sharp', tag: 'Électroménager & TV', src: 'https://commons.wikimedia.org/wiki/Special:FilePath/Sharp_logo.svg' },
   { name: 'Beko', tag: 'Électroménager', src: 'https://commons.wikimedia.org/wiki/Special:FilePath/Beko_logo.svg' },
   { name: 'Samsung', tag: 'Électroménager & Tech', src: 'https://commons.wikimedia.org/wiki/Special:FilePath/Samsung_Logo.svg' },
