@@ -23,6 +23,9 @@ import AdminV11TotalControlTower from './admin/AdminV11TotalControlTower.jsx';
 import AdminV6BridgePanel from './admin/AdminV6BridgePanel.jsx';
 import AdminV12IndustrialPanel from './admin/AdminV12IndustrialPanel.jsx';
 import AdminMarketplacePresetsPanel from './admin/AdminMarketplacePresetsPanel.jsx';
+import AdminControlCenterV13Modules from './admin/AdminControlCenterV13Modules.jsx';
+import AdminPremiumStudiosV14 from './admin/AdminPremiumStudiosV14.jsx';
+import { AdminGlobalTopbarV14, AdminContextPanelV14 } from './admin/AdminTopbarAndContextV14.jsx';
 import AdminServerOperationsCenter from './admin/AdminServerOperationsCenter.jsx';
 import AdminImageAiStudio from './admin/AdminImageAiStudio.jsx';
 import AdminGrowthMarketingPanel from './admin/AdminGrowthMarketingPanel.jsx';
@@ -32,104 +35,87 @@ import AdminLiveAnalyticsPanel from './admin/AdminLiveAnalyticsPanel.jsx';
 
 const GROUPS = [
   [
-    '🚀 Tour de Contrôle Totale V11',
+    'A. Pilotage & Intelligence (01–03)',
     [
-      ['v11_subs_gating', '💳 Abonnements, Tarifs & Feature Gating'],
-      ['v11_escrow_elivret', '🔐 Wallet Séquestré, e-Livret & MTCN'],
-      ['v11_directory_pj', '📒 Annuaire Pro Pages Jaunes (GPS & KYB)'],
-      ['v11_sellers_sync', '🏪 Espace Vendeurs & Sync Nomenclature'],
-      ['v11_presets_10mkts', '📦 Publications 10 Marketplaces (EQUIPMALL)'],
-      ['v11_seo_social_partners', '🌐 SEO, Réseaux Sociaux & Logos Partenaires'],
-      ['v11_delivery_pod', '🚚 Logistique Terrain & Preuves POD'],
-      ['v11_cloud_psp_ai', '☁️ Cloud Supabase, PSP, WhatsApp, IA & PWA'],
-      ['v11_v6_bridge', '⚡ Pont Live · CSV · CMS · Payouts · Anti-Fraude'],
-      ['v12_industrial_cloud', '🏭 Suite Industrielle & Sync Cloud V12'],
+      ['overview', '01. Executive Dashboard'],
+      ['live_analytics', '02. BI & Visiteurs Live (Supabase)'],
+      ['alerts_center', '03. Control Tower & Alertes'],
+      ['bi', '02b. BI & Leads B2B'],
     ],
   ],
   [
-    'Operations & Sécurité Enterprise',
+    'B. Offre & 10 Marketplaces (04–08)',
     [
-      ['v9_core_ops', '⚡ CORE Live & Marketplaces ON/OFF'],
-      ['modules50', '🧩 50 Modules Natifs EQUIPMALL'],
-      ['v9_devops', '👨‍💻 DevOps · API · Webhooks · Flags'],
-      ['v9_cybersec', '🛡️ Cybersécurité (CISO / SOC · SHA-256)'],
-      ['v9_disputes_escrow', '🔐 Escrow MTCN & Médiation Litiges'],
-      ['v9_ai_media', '🤖 Copilote IA & Bibliothèque Média'],
-      ['v9_publications_ads', '📰 Publications & Régie Pub Vidéo'],
-      ['v9_theme_live', '🎨 Studio Thème Live (1 clic)'],
-      ['v9_integrations_pro', '🔌 Hub 16+ Intégrations Mondiales'],
+      ['products', '04. EQUIPMALL Direct & Catalogue'],
+      ['v11_presets_10mkts', '05. 10 Marketplaces & Presets (admin_seed)'],
+      ['v9_core_ops', '05b. Marketplaces ON/OFF'],
+      ['v6_publish', '06. PIM · Publication Rapide'],
+      ['v6_csv_import', '06b. PIM · Import CSV Masse'],
+      ['taxonomy', '07. Taxonomy & Nomenclature (15 Div · 90 Sec)'],
+      ['search_admin', '08. Global Search Administration'],
     ],
   ],
   [
-    'Pilotage',
+    'C. Utilisateurs, Orgs & RBAC (09–12)',
     [
-      ['overview', '🏠 Vue générale'],
-      ['server_ops_10', '🏛️ Opérations Serveur 100% Supabase'],
-      ['api_hub_18', '🔌 Hub API-Ready & Contrôle Écosystème (18)'],
-      ['live_analytics', '📊 Visiteurs & Trafic Live'],
-      ['admins', '👥 Multi-Admins & Rôles'],
-      ['audit', '📜 Journal d’audit'],
+      ['v11_sellers_sync', '09. Users & Sellers Management'],
+      ['server_ops_10', '10. Opérations Serveur & KYB (10 Domaines)'],
+      ['v11_directory_pj', '11. Organizations & Business Directory'],
+      ['rbac_center', '12. Roles & Permissions (19 Rôles RBAC)'],
+      ['admins', '12b. Multi-Admins & Délégations'],
     ],
   ],
   [
-    'Studio Catalogue, CSV, CMS & Délégation',
+    'D. Opérations Commerciales & SAV (13–18)',
     [
-      ['v6_integrations', '🔌 Intégrations & API'],
-      ['v6_publish', '📦 Formulaire Publication Rapide'],
-      ['v6_csv_import', '📥 Import CSV en masse'],
-      ['v6_partners_subs', '🤝 Partenaires & Forfaits'],
-      ['v6_cms_theme', '🎨 CMS & Couleurs Thème'],
-      ['v6_crm_fraud', '🛡️ CRM, Sous-Rôles & Anti-Fraude'],
-      ['v6_delegation_pin', '⚙️ Délégation, Politique & PIN'],
+      ['v6_crm_fraud', '13. CRM & Anti-Fraude'],
+      ['v12_industrial_cloud', '14. RFQ, Sourcing & Procurement'],
+      ['orders', '15. Quotations, Orders & Escrow'],
+      ['inventory_7_status', '16. Inventory (7 Statuts & 3 Registres)'],
+      ['v11_delivery_pod', '17. Logistics, Fulfillment & POD'],
+      ['pricing', '17b. Calculateur Coût Rendu Import CIF'],
+      ['ecosystem', '18. Services, Rental & After-Sales'],
+      ['connect', '18b. Messagerie B2B CONNECT'],
     ],
   ],
   [
-    'Site public',
+    'E. Finance & Monétisation (19–21)',
     [
-      ['site', '🏛 Identité & Brand Studio'],
-      ['ecosystem', '🌐 Écosystème'],
+      ['v6_finance_adv', '19. Financial Management Center'],
+      ['monetization_8', '20. Revenue & Monetization (8 Sources)'],
+      ['v6_subs_monet', '21. Payments & Subscriptions'],
     ],
   ],
   [
-    'Commerce & Finance',
+    'F. Croissance, Contenu & IA (22–24)',
     [
-      ['products', '📦 Catalogue & Offres'],
-      ['image_ai_studio', '📸 Studio Photo IA Produits'],
-      ['taxonomy', '🗂 Référentiel (15 Div · 90 Sec)'],
-      ['pricing', '🧮 Coût rendu Import'],
-      ['finance_v6', '💳 Finance & Payouts UEMOA'],
-      ['orders', '🚚 Escrow & MTCN'],
-      ['kyc', '✅ Validations KYC / LOI'],
+      ['growth', '22. Marketing, Ads & Growth Center'],
+      ['studio_cms', '23. CMS, SEO & Landing Page Builder'],
+      ['studio_ai_gov', '24. AI Governance & Automation Center'],
+      ['eule', '24b. Traduction EULE & Multilingue'],
     ],
   ],
   [
-    'International',
+    'G. Confiance, Tech & Audit (25–27)',
     [
-      ['markets', '🌍 Marchés & Commissions'],
-      ['eule', '🗣️ EULE · Langues & Traductions'],
+      ['v11_audit_security', '25. Trust, Compliance & Moderation'],
+      ['api_hub', '26. Technical Ops · 18 API & Feature Flags'],
+      ['studio_global_cfg', '26b. Global Configuration & MFA'],
+      ['v6_audit', '27. Audit Trail Immuable (REC-020)'],
     ],
   ],
   [
-    'Croissance & Réseau',
-    [
-      ['bi', '📊 BI & Leads B2B'],
-      ['ads', '📣 Publicités IAB'],
-      ['earn_affiliate', '💸 Affiliation & Boutiques Partenaires'],
-      ['growth_automation', '🚀 Growth Automation, Leads & Push'],
-      ['seo', '🔎 Social & SEO Studio'],
-      ['connect', '💬 Messagerie CONNECT'],
-      ['connectors', '🔌 Connecteurs Cloud & PSP'],
-    ],
-  ],
-  [
-    'T. Outils Transversaux V13.1 (No-Code · 4-Eyes · Recette)',
+    'T. Outils Transversaux & Studios V14.0',
     [
       ['enterprise_approvals_4eyes', 'T1. Approval Center (Double Validation 4-Eyes)'],
-      ['enterprise_forms_rules', 'T2. Form Builder & Rules Engine'],
-      ['enterprise_workflows', 'T3. Workflow Builder (Versionné)'],
-      ['enterprise_data_quality', 'T4. Data Quality Center (Audit Live)'],
-      ['enterprise_simulations', 'T5. Scenario & Simulation Center'],
-      ['enterprise_recette', 'T6. Recette & Conformité (REC-001→020)'],
+      ['studio_forms', 'T2. Form Builder (CRUD No-Code)'],
+      ['studio_rules', 'T3. Rules Engine (SI / ALORS)'],
+      ['studio_workflows', 'T4. Workflow Builder (Versionné)'],
+      ['studio_documents', 'T5. Business Document Studio (PDF)'],
+      ['enterprise_data_quality', 'T6. Data Quality Center (Audit Live)'],
+      ['enterprise_simulations', 'T7. Scenario & Simulation Center'],
+      ['studio_tasks_notifs', 'T8. Centre d\x27Activité (Tâches & Notifs)'],
+      ['studio_recette_20', 'T9. Recette Complète (REC-001→020)'],
     ],
   ],
 ];
@@ -672,7 +658,8 @@ export default function AdminSuite({ products = [], setProducts, onExit, onClose
       <div className="eqm-adm-body">
         {renderSidebarNav(false)}
 
-        <main className="eqm-adm-main">
+        <main className="eqm-adm-main" style={darkModeV14 ? { background: "#0b1120", color: "#f1f5f9" } : undefined}>
+          <AdminGlobalTopbarV14 activeSec={sec} onNavigate={setSec} darkMode={darkModeV14} onToggleDark={() => setDarkModeV14((v) => !v)} showContext={showContextV14} onToggleContext={() => setShowContextV14((v) => !v)} />
           {sec === 'overview' && (
             <div>
               <div className="eqm-card-hero">
@@ -862,6 +849,22 @@ export default function AdminSuite({ products = [], setProducts, onExit, onClose
           {sec === 'enterprise_data_quality' && <AdminEnterpriseToolsV13_1 initialSection="data_quality" />}
           {sec === 'enterprise_simulations' && <AdminEnterpriseToolsV13_1 initialSection="simulations" />}
           {sec === 'enterprise_recette' && <AdminEnterpriseToolsV13_1 initialSection="recette" />}
+                    {sec === 'live_analytics' && <AdminLiveAnalyticsPanel />}
+          {sec === 'api_hub' && <AdminApiIntegrationsHub />}
+          {sec === 'server_ops_10' && <AdminServerOperationsCenter />}
+          {sec === 'enterprise_approvals_4eyes' && <AdminEnterpriseToolsV13_1 initialSection="approvals" />}
+          {sec === 'enterprise_data_quality' && <AdminEnterpriseToolsV13_1 initialSection="data_quality" />}
+          {sec === 'enterprise_simulations' && <AdminEnterpriseToolsV13_1 initialSection="simulations" />}
+          {sec === 'studio_forms' && <AdminPremiumStudiosV14 initialStudio="forms" darkMode={darkModeV14} />}
+          {sec === 'studio_rules' && <AdminPremiumStudiosV14 initialStudio="rules" darkMode={darkModeV14} />}
+          {sec === 'studio_workflows' && <AdminPremiumStudiosV14 initialStudio="workflows" darkMode={darkModeV14} />}
+          {sec === 'studio_documents' && <AdminPremiumStudiosV14 initialStudio="documents" darkMode={darkModeV14} />}
+          {sec === 'studio_cms' && <AdminPremiumStudiosV14 initialStudio="cms" darkMode={darkModeV14} />}
+          {sec === 'studio_ai_gov' && <AdminPremiumStudiosV14 initialStudio="ai_gov" darkMode={darkModeV14} />}
+          {sec === 'studio_global_cfg' && <AdminPremiumStudiosV14 initialStudio="global_cfg" darkMode={darkModeV14} />}
+          {sec === 'studio_tasks_notifs' && <AdminPremiumStudiosV14 initialStudio="tasks_notifs" darkMode={darkModeV14} />}
+          {sec === 'studio_recette_20' && <AdminPremiumStudiosV14 initialStudio="recette_20" darkMode={darkModeV14} />}
+          <AdminControlCenterV13Modules sec={sec} products={products} onNavigate={setSec} addLog={addLog} />
           <AdminEnterpriseControlTower
             sec={sec}
             products={products}
@@ -870,6 +873,7 @@ export default function AdminSuite({ products = [], setProducts, onExit, onClose
             addLog={addLog}
           />
         </main>
+        {showContextV14 && <div style={{ width: 290, flexShrink: 0, padding: '12px 12px 12px 0' }}><AdminContextPanelV14 activeSec={sec} onNavigate={setSec} darkMode={darkModeV14} /></div>}
       </div>
 
       <AdminEditModal
