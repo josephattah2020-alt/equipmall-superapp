@@ -458,7 +458,7 @@ export function openPrintableOhadaDocument(doc: OhadaDocumentRecord): void {
 
   ${doc.docType === 'LEASING_DOSSIER' ? `
   <div class="box" style="margin-top:16px;background:#f8fafc;">
-    <strong>Synthèse Crédit-Bail / Financement PME (BOAD / Banques Partenaires UEMOA)</strong><br/>
+    <strong>Simulation indicative de financement PME (sous réserve d'étude bancaire)</strong><br/>
     Apport personnel recommandé (20 %) : <strong>${fmt(doc.totalXof * 0.2)}</strong> · Montant financé (80 %) : <strong>${fmt(doc.totalXof * 0.8)}</strong><br/>
     Échéance estimée sur 36 mois (taux indicatif 9,5 % l'an) : <strong>${fmt((doc.totalXof * 0.8 * 1.15) / 36)} / mois</strong><br/>
     Garantie équipement assurée via traçabilité EQUIPMALL + Maintenance SAV certifiée.

@@ -92,14 +92,14 @@ export const DEFAULT_PARTNERS_V11: PartnerLogoItem[] = [
   { id: 'ind-8', name: 'John Deere', sector: 'Mécanisation Agricole', domain: 'deere.com', accent: '#15803D', abbr: 'JD', group: 'industrial', active: true },
   { id: 'ind-9', name: 'JCB', sector: 'Engins de Chantier', domain: 'jcb.com', accent: '#CA8A04', abbr: 'JCB', group: 'industrial', active: true },
   { id: 'ind-10', name: 'Toyota', sector: 'Utilitaires & Flottes', domain: 'toyota.com', accent: '#B91C1C', abbr: 'TYT', group: 'industrial', active: true },
-  { id: 'inst-1', name: 'BOAD', sector: 'Financement UEMOA', domain: 'boad.org', accent: '#1E3A8A', abbr: 'BOAD', group: 'institutional', active: true },
-  { id: 'inst-2', name: 'African Guarantee Fund', sector: 'Garantie PME Afrique', domain: 'africanguaranteefund.com', accent: '#047857', abbr: 'AGF', group: 'institutional', active: true },
-  { id: 'inst-3', name: 'Investisseurs & Partenaires', sector: 'Capital Investissement', domain: 'ietp.com', accent: '#78350F', abbr: 'I&P', group: 'institutional', active: true },
-  { id: 'inst-4', name: 'Banque Africaine de Dév.', sector: 'Développement', domain: 'afdb.org', accent: '#15803D', abbr: 'BAD', group: 'institutional', active: true },
-  { id: 'inst-5', name: 'Ecobank', sector: 'Banque Panafricaine', domain: 'ecobank.com', accent: '#0369A1', abbr: 'ECO', group: 'institutional', active: true },
-  { id: 'inst-6', name: 'Afreximbank', sector: 'Commerce & Import-Export', domain: 'afreximbank.com', accent: '#065F46', abbr: 'AFREX', group: 'institutional', active: true },
-  { id: 'inst-7', name: 'IFC — World Bank Group', sector: 'Investissement Privé', domain: 'ifc.org', accent: '#1D4ED8', abbr: 'IFC', group: 'institutional', active: true },
-  { id: 'inst-8', name: 'ONUDI / UNIDO', sector: 'Industrialisation', domain: 'unido.org', accent: '#0284C7', abbr: 'UNIDO', group: 'institutional', active: true },
+  { id: 'inst-1', name: 'BOAD', sector: 'Financement UEMOA', domain: 'boad.org', accent: '#1E3A8A', abbr: 'BOAD', group: 'institutional', active: false },
+  { id: 'inst-2', name: 'African Guarantee Fund', sector: 'Garantie PME Afrique', domain: 'africanguaranteefund.com', accent: '#047857', abbr: 'AGF', group: 'institutional', active: false },
+  { id: 'inst-3', name: 'Investisseurs & Partenaires', sector: 'Capital Investissement', domain: 'ietp.com', accent: '#78350F', abbr: 'I&P', group: 'institutional', active: false },
+  { id: 'inst-4', name: 'Banque Africaine de Dév.', sector: 'Développement', domain: 'afdb.org', accent: '#15803D', abbr: 'BAD', group: 'institutional', active: false },
+  { id: 'inst-5', name: 'Ecobank', sector: 'Banque Panafricaine', domain: 'ecobank.com', accent: '#0369A1', abbr: 'ECO', group: 'institutional', active: false },
+  { id: 'inst-6', name: 'Afreximbank', sector: 'Commerce & Import-Export', domain: 'afreximbank.com', accent: '#065F46', abbr: 'AFREX', group: 'institutional', active: false },
+  { id: 'inst-7', name: 'IFC — World Bank Group', sector: 'Investissement Privé', domain: 'ifc.org', accent: '#1D4ED8', abbr: 'IFC', group: 'institutional', active: false },
+  { id: 'inst-8', name: 'ONUDI / UNIDO', sector: 'Industrialisation', domain: 'unido.org', accent: '#0284C7', abbr: 'UNIDO', group: 'institutional', active: false },
 ];
 
 export const DEFAULT_PLATFORM_CONFIG: PlatformAdminConfig = {

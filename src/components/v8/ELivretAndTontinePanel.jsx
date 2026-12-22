@@ -345,7 +345,7 @@ export default function ELivretAndTontinePanel({
           <div style={{ fontSize: 11, opacity: 0.85 }}>EQUIPMALL Score Crédit PME</div>
           <div style={{ fontSize: 22, fontWeight: 900, color: '#fdba74' }}>{equipmallScore} / 1000</div>
           <div style={{ fontSize: 10.5, opacity: 0.9 }}>
-            {equipmallScore >= 650 ? '✅ Éligible Crédit-Bail & Garantie AGF / BOAD' : '📈 Cotisez régulièrement pour débloquer le Crédit-Bail PME'}
+            {equipmallScore >= 650 ? '📊 Score indicatif (soumis à étude partenaire habilité)' : '📈 Cotisez régulièrement pour débloquer le Crédit-Bail PME'}
           </div>
         </div>
       </div>

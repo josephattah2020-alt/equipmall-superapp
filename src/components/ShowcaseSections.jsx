@@ -1,9 +1,9 @@
 import { tr } from '../utils/uiTr.js';
 import React,{useEffect,useState} from 'react';
-const PAY=[['afdb.org','BAD · AfDB'],['boad.org','BOAD'],['afreximbank.com','Afreximbank'],['bidc-ebid.org','BIDC'],['uemoa.int','UEMOA'],['ecowas.int','CEDEAO'],['ifc.org','SFI · IFC'],['pia-togo.com','PIA Togo'],['faiej.tg','FAIEJ'],['undp.org','PNUD'],['aglgroup.com','AGL'],['dhl.com','DHL'],['maersk.com','Maersk']];
+const PAY=[];
 export default function ShowcaseSections({onExplore,lang}){
   const [m,setM]=useState({videos:[],slides:[]});const [inst,setInst]=useState([]); const [play,setPlay]=useState(false); const [i,setI]=useState(0);
-  useEffect(()=>{fetch('/data/logos_registry.json').then(r=>r.json()).then(x=>setInst(x.institutions||[])).catch(()=>{});fetch('/data/showcase_media.json').then(r=>r.json()).then(setM).catch(()=>{});},[]);
+  useEffect(()=>{fetch('/data/logos_registry.json').then(r=>r.json()).then(x=>setInst([])).catch(()=>{});fetch('/data/showcase_media.json').then(r=>r.json()).then(setM).catch(()=>{});},[]);
   useEffect(()=>{if(!play||m.slides.length<2)return;const t=setInterval(()=>setI(x=>(x+1)%m.slides.length),2200);return()=>clearInterval(t);},[play,m.slides.length]);
   return (<section style={{margin:'16px 12px'}}>
     <div style={{background:'#0f172a',color:'#fff',borderRadius:18,padding:16,marginBottom:16}}>
