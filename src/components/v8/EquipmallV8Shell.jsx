@@ -189,6 +189,7 @@ class SafeBoundary extends Component {
       return (
         <div style={{ padding: 20, background: '#fff', borderRadius: 14, border: '1px solid #fecaca', color: '#991b1b', fontSize: 13 }}>
           <strong>Module temporairement indisponible.</strong>
+          {this.state?.errorMsg && <div style={{ fontSize: 12, color: "#991b1b", marginTop: 6, wordBreak: "break-word" }}>{this.state.errorMsg}</div>}
           <div style={{ marginTop: 6 }}>
             <button
               type="button"
