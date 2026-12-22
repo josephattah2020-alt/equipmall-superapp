@@ -2622,12 +2622,7 @@ export default function EquipmallV8Shell({
                             />
                           )}
                           {bIdx === 1 && <VideoCommercialAdSlot onAction={handleAdAction} />}
-                          {bIdx === 2 && (
-                            <PartnerLogoMarquee
-                              variant="institutions"
-                              reverse
-                            />
-                          )}
+
                           {bIdx === 3 && <BannerCommercialAdSlot onAction={handleAdAction} />}
                           {bIdx === 4 && (
                             <PartnerLogoMarquee
