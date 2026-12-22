@@ -54,6 +54,7 @@ import {
   markManualCountryOverride,
 } from '../../services/autoGeoEngine.ts';
 import { resolveCountryFromUrl, buildCountryShareUrl, syncCountryUrlAndSeo } from '../../services/countryRouter.ts';
+import CountryHubBanner from './CountryHubBanner.jsx';
 const AlibabaPhotoStudio = lazy(() => import('./AlibabaPhotoStudio.jsx'));
 import { syncAllFromSupabaseCloud } from '../../services/industrialCloudEngine';
 import { loadSyncedSellerListingsAsRawCatalog, SELLER_LISTINGS_EVENT } from '../../services/sellerMarketplaceEngine';
@@ -489,6 +490,24 @@ export default function EquipmallV8Shell({
     syncCountryUrlAndSeo(getWorldCountry(localCountry));
   }, [activeLang, localCountry]);
 
+  // V12.13 — Écoute navigation navigateur (popstate / hashchange) pour basculer le pays en direct
+  useEffect(() => {
+    const onNavCountry = () => {
+      const fromUrl = resolveCountryFromUrl();
+      if (fromUrl?.code && fromUrl.code !== localCountry) {
+        const c = getWorldCountry(fromUrl.code);
+        setLocalCountry(fromUrl.code);
+        if (c?.currency) setActiveCurrency(c.currency);
+      }
+    };
+    window.addEventListener('popstate', onNavCountry);
+    window.addEventListener('hashchange', onNavCountry);
+    return () => {
+      window.removeEventListener('popstate', onNavCountry);
+      window.removeEventListener('hashchange', onNavCountry);
+    };
+  }, [localCountry]);
+
   const [showAllMarkets, setShowAllMarkets] = useState(false);
   const [selectedProductId, setSelectedProductId] = useState(null);
   const [rfqTarget, setRfqTarget] = useState(null);
@@ -898,6 +917,25 @@ export default function EquipmallV8Shell({
     return Array.from(map.entries()).sort((a, b) => b[1] - a[1]).slice(0, 60);
   }, [catalogV8]);
 
+  // V12.13 — Compteurs en direct du Portail Pays actif (Stock local / Sur commande / Sourcing international)
+  const countryPortalStats = useMemo(() => {
+    let local = 0;
+    let onOrder = 0;
+    let international = 0;
+    for (const p of catalogV8) {
+      const modes = new Set(p.offers.map((o) => resolveOfferModeV3(o, localCountry)));
+      if (modes.has('local')) local += 1;
+      if (modes.has('on_order') || modes.has('quote_sourcing')) onOrder += 1;
+      if (modes.has('international')) international += 1;
+    }
+    return {
+      total: catalogV8.length,
+      local,
+      onOrder,
+      international,
+    };
+  }, [catalogV8, localCountry]);
+
   // Résultats Produits filtrés (4 niveaux + Pays d'origine + Sourcing mondial + Fournisseur + Marque + Tri)
   const results = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -923,7 +961,11 @@ export default function EquipmallV8Shell({
       if (activeSupplier && (primary?.sellerName || '') !== activeSupplier) return false;
       if (activeBrand && (p.brand || '') !== activeBrand) return false;
       if (offerModeFilter !== 'all') {
-        const hasMode = p.offers.some((o) => resolveOfferModeV3(o, localCountry) === offerModeFilter);
+        const hasMode = p.offers.some((o) => {
+          const m = resolveOfferModeV3(o, localCountry);
+          if (offerModeFilter === 'on_order') return m === 'on_order' || m === 'quote_sourcing';
+          return m === offerModeFilter;
+        });
         if (!hasMode) return false;
       }
       if (!q) return true;
@@ -1719,6 +1761,38 @@ export default function EquipmallV8Shell({
         {/* VUE ACCUEIL */}
         {tab === 'home' && (
           <>
+            {/* V12.13 — PORTAIL PAYS UNIVERSEL VISIBLE (.tg / .ml / .bj / ?country=XX) */}
+            <CountryHubBanner
+              activeCountry={activeCountryObj}
+              currency={currency}
+              pilotCountries={pilotCountries}
+              stats={countryPortalStats}
+              offerModeFilter={offerModeFilter}
+              onSelectOfferMode={(modeId) => {
+                setOfferModeFilter(modeId);
+                setVisibleCount(24);
+                showToast(
+                  modeId === 'all'
+                    ? `Toutes les offres EQUIPMALL ${activeCountryObj.nameFr}`
+                    : modeId === 'local'
+                    ? `Filtre actif : Stock local ${activeCountryObj.nameFr}`
+                    : modeId === 'on_order'
+                    ? `Filtre actif : Sur commande & Devis (${activeCountryObj.nameFr})`
+                    : `Filtre actif : Sourcing international vers ${activeCountryObj.nameFr}`
+                );
+              }}
+              onSelectCountry={(nextCode) => {
+                handleCountryChange(nextCode);
+                setOfferModeFilter('all');
+                const c = getWorldCountry(nextCode);
+                showToast(`Portail activé : ${c.flag} EQUIPMALL ${c.nameFr} (.${String(nextCode).toLowerCase()})`);
+              }}
+              onCopyLink={(url, cCode) => {
+                navigator.clipboard?.writeText(url).catch(() => {});
+                showToast(`Lien portail ${cCode} copié : ${url}`);
+              }}
+            />
+
             {/* EXPLORER LES MARKETPLACES */}
             <section style={{ display: 'grid', gap: 10 }}>
               <div className="eqm8-sec-head">
