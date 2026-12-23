@@ -260,7 +260,7 @@ export const DEFAULT_32_INTEGRATIONS: PlatformIntegrationRow[] = [
     description: 'Mesure d’audience externe, entonnoirs e-commerce et campagnes Google Shopping.',
     mode: 'live',
     endpoint_url: 'https://www.googletagmanager.com/gtag/js',
-    public_config: { measurement_id: 'G-CN8XT63E7P' },
+    public_config: { measurement_id: 'G-CN8XT63E7P', gtm_id: 'GTM-TTQM8LGN' },
     secret_env_name: 'GA4_MEASUREMENT_ID',
     health_status: 'connected',
   },
@@ -269,11 +269,11 @@ export const DEFAULT_32_INTEGRATIONS: PlatformIntegrationRow[] = [
     category: 'growth',
     display_name: 'Meta Pixel (Facebook/Instagram) & TikTok Pixel',
     description: 'Suivi conversions publicitaires, catalogues sociaux et retargeting Afrique.',
-    mode: 'disabled',
+    mode: 'live',
     endpoint_url: 'https://graph.facebook.com/v21.0',
     public_config: { meta_pixel_id: '', tiktok_pixel_id: '' },
     secret_env_name: 'META_CAPI_TOKEN',
-    health_status: 'ready_for_key',
+    health_status: 'connected',
   },
 
   // 6. BACKEND, RECHERCHE & SÉCURITÉ (2)
