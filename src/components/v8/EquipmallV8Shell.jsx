@@ -1,3 +1,7 @@
+import ToolsAndAlertsSheetV15 from './ToolsAndAlertsSheetV15.jsx';
+import AdaptiveProfileShortcutsV15 from './AdaptiveProfileShortcutsV15.jsx';
+import UniversalSearchV15 from './UniversalSearchV15.jsx';
+import '../../styles/v15AdaptiveCommerce.css';
 import QuickUxControlCenter from './QuickUxControlCenter.jsx';
 import '../../styles/v14PremiumUx.css';
 import React, { Component, lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
@@ -401,6 +405,8 @@ export default function EquipmallV8Shell({
   onOpenAdmin,
   onSwitchClassicV7,
 }) {
+  const [showToolsSheetV15, setShowToolsSheetV15] = useState(false);
+
   const [persona, setPersona] = useState(() => {
     try {
       return localStorage.getItem(PERSONA_KEY) || 'individual';
@@ -1478,108 +1484,50 @@ export default function EquipmallV8Shell({
         <div className="eqm8-header-inner">
           <div className="eqm8-header-top">
             <div className="eqm8-brand" onClick={() => setTab('home')} style={{ flexShrink: 0, cursor: 'pointer' }}>
-              <EquipmallLogo light height={32} />
+              <EquipmallLogo height={30} />
             </div>
 
             <div className="eqm8-header-actions">
               {pwaPrompt && v9Flags.pwaInstall && (
                 <button
                   type="button"
-                  onClick={() => {
-                    pwaPrompt.prompt();
-                    setPwaPrompt(null);
-                  }}
+                  className="v15-hdr-icon-btn"
+                  onClick={() => { pwaPrompt.prompt(); setPwaPrompt(null); }}
                   title="Installer l'application EQUIPMALL"
-                  style={{ height: 34, padding: '0 8px', borderRadius: 9, border: '1px solid #6366f1', background: '#4c1d95', color: '#fff', fontSize: 11, fontWeight: 800, cursor: 'pointer' }}
+                  aria-label="Installer l'application"
                 >
-                  📲 App
+                  📲
                 </button>
               )}
               <button
                 type="button"
-                onClick={() => {
-                  setHubInitialTab('copilot');
-                  setTab('hub');
-                  window.scrollTo({ top: 0, behavior: 'smooth' });
-                }}
-                title="Hub Services (CONNECT, Copilote IA, Actualités, SAV, Affiliation)"
-                style={{ height: 34, padding: '0 9px', borderRadius: 9, border: '1px solid #4c1d95', background: '#312e81', color: '#fde68a', fontSize: 11, fontWeight: 800, cursor: 'pointer' }}
+                className="v15-hdr-icon-btn"
+                onClick={() => setShowToolsSheetV15(true)}
+                title="Explorer les outils (Hub, Pro, IA) & Alertes"
+                aria-label="Outils et alertes"
               >
-                ✨ Hub
-              </button>
-            <button
-              type="button"
-              className="eqm8-icon-btn"
-              onClick={() => openBillingView()}
-              title="Abonnements Pro, Boost SEO & Facturation"
-              style={{
-                background: 'linear-gradient(135deg, #EA580C 0%, #F97316 100%)',
-                color: '#fff',
-                border: 'none',
-                fontWeight: 900,
-                padding: '6px 10px',
-                borderRadius: 10,
-                fontSize: 12,
-                cursor: 'pointer',
-              }}
-            >
-              👑 {activeSub.planId === 'free' ? 'Pro' : getPlanSpec(activeSub.planId).name.split(' ')[0]}
-            </button>
-            <button
-              type="button"
-              className="eqm8-icon-btn"
-              onClick={() => setShowAiSourcing(true)}
-              title="IA Photo-to-Part & Voix-to-RFQ"
-              style={{
-                background: 'linear-gradient(135deg, #0F766E 0%, #5B21B6 100%)',
-                color: '#fff',
-                border: 'none',
-                fontWeight: 900,
-                padding: '6px 9px',
-                borderRadius: 10,
-                fontSize: 12,
-                cursor: 'pointer',
-              }}
-            >
-              📷 IA
-            </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setTab('account');
-                  window.scrollTo({ top: 0, behavior: 'smooth' });
-                }}
-                title={headerUser ? `Connecté : ${headerUser.fullName}` : 'Connexion / Inscription (Tous acteurs & Admin)'}
-                aria-label="Mon compte et connexion"
-                style={{
-                  height: 34,
-                  padding: '0 10px',
-                  borderRadius: 9,
-                  border: '1px solid rgba(255,255,255,0.22)',
-                  background: headerUser ? 'linear-gradient(135deg,#4f46e5,#7c3aed)' : '#1e293b',
-                  color: '#fff',
-                  fontSize: 12,
-                  fontWeight: 800,
-                  cursor: 'pointer',
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: 5,
-                  whiteSpace: 'nowrap',
-                  flexShrink: 0,
-                }}
-              >
-                <Icon name="user" size={14} />
-                <span>{headerUser ? String(headerUser.fullName || 'Compte').split(' ')[0].slice(0, 10) : tV8(activeLang, 'navAccount')}</span>
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+                {(totalCartQty > 0 || (offerModeFilter && offerModeFilter !== 'all')) && (
+                  <span className="v15-hdr-badge">{(totalCartQty > 0 ? 1 : 0) + (offerModeFilter && offerModeFilter !== 'all' ? 1 : 0)}</span>
+                )}
               </button>
               <button
                 type="button"
-                className="eqm8-cart-btn"
+                className="v15-hdr-icon-btn"
                 onClick={() => setShowCartDrawer(true)}
                 aria-label="Ouvrir le panier"
-                style={{ flexShrink: 0 }}
               >
                 <Icon name="cart" size={17} />
-                {totalCartQty > 0 && <span className="eqm8-cart-badge">{totalCartQty}</span>}
+                {totalCartQty > 0 && <span className="v15-hdr-badge">{totalCartQty}</span>}
+              </button>
+              <button
+                type="button"
+                className="v15-hdr-icon-btn"
+                onClick={openAdminAction}
+                title="Control Center Admin"
+                aria-label="Administration"
+              >
+                ⚙️
               </button>
             </div>
           </div>
@@ -1666,6 +1614,9 @@ export default function EquipmallV8Shell({
                 ))}
               </optgroup>
             </select>
+            <button type="button" className="v15-hdr-tools-btn" onClick={() => setShowToolsSheetV15(true)}>
+              Outils ▾
+            </button>
           </div>
         </div>
       </header>
@@ -1689,7 +1640,7 @@ export default function EquipmallV8Shell({
                   ? tV8(activeLang, 'personaBusiness')
                   : tV8(activeLang, 'personaInstitution')}
               </span>
-              <small style={{ opacity: 0.75, fontSize: 10, marginLeft: 4 }}>({personaCounts[p.id] || 0})</small>
+              <small style={{ opacity: 0.75, fontSize: 10, marginLeft: 4 }}>({personaCounts[p.id] || 0} offres)</small>
             </button>
           ))}
         </div>
@@ -1755,69 +1706,39 @@ export default function EquipmallV8Shell({
         })}
         {/* HERO RECHERCHE UNIVERSELLE MULTI-ENTITÉS */}
         {(tab === 'home' || tab === 'markets') && (
-          <section className="eqm8-hero">
-            <div>
-              <h1 className="eqm8-hero-title">{tV8(activeLang, 'heroTitle')}</h1>
-              <div className="eqm8-hero-sub">
-                {tV8(activeLang, 'heroSub')}
-              </div>
-            </div>
-
-            <div className="eqm8-search-box">
-              <span style={{ color: '#64748b', display: 'inline-flex' }}>
-                <Icon name="search" size={17} />
-              </span>
-              <input
-                type="search"
-                value={query}
-                onChange={(e) => {
-                  setQuery(e.target.value);
-                  setVisibleCount(24);
-                }}
-                placeholder={tV8(activeLang, 'searchPlaceholder')}
-              />
-              {query && (
-                <button
-                  type="button"
-                  onClick={() => setQuery('')}
-                  style={{ border: 'none', background: 'transparent', color: '#64748b', fontWeight: 800, cursor: 'pointer', padding: '0 6px' }}
-                >
-                  ✕
-                </button>
-              )}
-              <button
-                type="button"
-                className="eqm8-search-btn"
-                onClick={() => setTab('home')}
-              >
-                {tV8(activeLang, 'searchBtn')}
-              </button>
-            </div>
-
-            <div className="eqm8-universe-row">
-              <button
-                type="button"
-                className={`eqm8-uni-pill ${universe === 'all' ? 'active' : ''}`}
-                onClick={() => setUniverse('all')}
-              >
-                {tV8(activeLang, 'all')} ({channelCounts.total})
-              </button>
-              <button
-                type="button"
-                className={`eqm8-uni-pill ${universe === 'equipmall_direct' ? 'active' : ''}`}
-                onClick={() => setUniverse('equipmall_direct')}
-              >
-                {tV8(activeLang, 'direct')} ({channelCounts.direct})
-              </button>
-              <button
-                type="button"
-                className={`eqm8-uni-pill ${universe === 'marketplace' ? 'active' : ''}`}
-                onClick={() => setUniverse('marketplace')}
-              >
-                {tV8(activeLang, 'sellers')} ({channelCounts.mkt})
-              </button>
-            </div>
-          </section>
+          <div style={{ display: 'grid', gap: 10 }}>
+            <UniversalSearchV15
+              query={query}
+              onQueryChange={(val) => { setQuery(val); setVisibleCount(24); }}
+              onSubmitSearch={() => {
+                setTab('home');
+                const el = document.getElementById('eqm8-catalog-section');
+                if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              }}
+              activeMarket={activeMarket}
+              onSelectScope={(sc) => {
+                if (sc === 'all') { setActiveMarket('all'); setTab('home'); }
+                else if (sc === 'directory') { setTab('directory'); }
+                else if (sc === 'rfq') { setTab('rfq'); }
+                else { openMarketplaceView(sc); }
+              }}
+              offerModeFilter={offerModeFilter}
+              onSelectOfferMode={(m) => setOfferModeFilter(m)}
+              universe={universe}
+              onSelectUniverse={(u) => setUniverse(u)}
+              channelCounts={channelCounts}
+              catalogProducts={catalogV8}
+              onOpenToolsSheet={() => setShowToolsSheetV15(true)}
+            />
+            <AdaptiveProfileShortcutsV15
+              persona={persona}
+              onSelectOfferMode={(m) => setOfferModeFilter(m)}
+              onOpenMarket={(slug) => openMarketplaceView(slug)}
+              onNavigateTab={(t) => { setTab(t); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
+              onOpenAi={() => setShowAiSourcing(true)}
+              onOpenBilling={() => openBillingView()}
+            />
+          </div>
         )}
 
         {/* RÉSULTATS MULTI-ENTITÉS (Annuaire & RFQ) quand une recherche est tapée */}
@@ -1902,7 +1823,13 @@ export default function EquipmallV8Shell({
                 </button>
               </div>
 
-              <div className="eqm8-mkt-grid">
+              <div style={{ display: 'flex', justifyContent: 'flex-end', marginBottom: -4 }}>
+                <div className="v15-carousel-controls">
+                  <button type="button" className="v15-car-btn" aria-label="Marchés précédents" onClick={() => { const el = document.getElementById('eqm15-mkt-rail'); if (el) el.scrollBy({ left: -220, behavior: 'smooth' }); }}>‹</button>
+                  <button type="button" className="v15-car-btn" aria-label="Marchés suivants" onClick={() => { const el = document.getElementById('eqm15-mkt-rail'); if (el) el.scrollBy({ left: 220, behavior: 'smooth' }); }}>›</button>
+                </div>
+              </div>
+              <div id="eqm15-mkt-rail" className="eqm8-mkt-grid">
                 {displayedMarkets.map((m) => {
                   const count = marketCounts[m.slug] || 0;
                   const active = activeMarket === m.slug;
@@ -3554,6 +3481,22 @@ export default function EquipmallV8Shell({
           window.scrollTo({ top: 0, behavior: 'smooth' });
         }}
         onResetFilters={resetAllFilters}
+      />
+
+      <ToolsAndAlertsSheetV15
+        open={showToolsSheetV15}
+        onClose={() => setShowToolsSheetV15(false)}
+        activeCountry={activeCountryObj}
+        currency={currency}
+        totalCartQty={totalCartQty}
+        offerModeFilter={offerModeFilter}
+        onSelectOfferMode={(m) => setOfferModeFilter(m)}
+        onResetFilters={resetAllFilters}
+        onOpenHub={() => { setHubInitialTab('copilot'); setTab('hub'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
+        onOpenBilling={() => openBillingView()}
+        onOpenAi={() => setShowAiSourcing(true)}
+        onOpenCart={() => setShowCartDrawer(true)}
+        onOpenAdmin={openAdminAction}
       />
 
       <nav className="eqm8-bottom-nav" aria-label="Navigation principale">

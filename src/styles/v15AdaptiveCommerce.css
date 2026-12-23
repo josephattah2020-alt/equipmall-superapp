@@ -1,0 +1,460 @@
+/* ============================================================================
+   EQUIPMALL V15.0 — ADAPTIVE COMMERCE EXPERIENCE (LOTS A -> E)
+   Design System light-premium, en-tete 2 lignes compact, recherche universelle,
+   tableau de bord pays epure, carrousels fluides, zero bouton flottant genant.
+   ============================================================================ */
+
+:root {
+  --v15-bg: #f6f8fb;
+  --v15-surface: #ffffff;
+  --v15-surface-soft: #f3f5f8;
+  --v15-border: #e5e7eb;
+  --v15-text: #0f172a;
+  --v15-muted: #64748b;
+  --v15-indigo: #4338ca;
+  --v15-indigo-soft: #eef2ff;
+  --v15-emerald: #047857;
+  --v15-emerald-soft: #dcfce7;
+  --v15-orange: #ea580c;
+  --v15-orange-soft: #fff7ed;
+  --v15-radius: 18px;
+  --v15-shadow: 0 2px 12px rgba(15, 23, 42, 0.05);
+}
+
+html,
+body,
+.eqm8-root,
+.eqm8-main {
+  max-width: 100%;
+  overflow-x: clip !important;
+  box-sizing: border-box;
+}
+
+.eqm8-root {
+  background: var(--v15-bg) !important;
+  color: var(--v15-text) !important;
+}
+
+/* Masquer l'ancien bouton flottant V14.2 qui recouvrait les contenus (remplace par l'icone cloche dans le header) */
+.eqm14-fab-ux {
+  display: none !important;
+}
+
+/* ============================================================================
+   A. EN-TETE INTELLIGENT & COMPACT (2 LIGNES MAX, STYLE CLAIR PREMIUM)
+   ============================================================================ */
+.eqm8-header {
+  background: rgba(255, 255, 255, 0.96) !important;
+  backdrop-filter: blur(14px) !important;
+  -webkit-backdrop-filter: blur(14px) !important;
+  color: var(--v15-text) !important;
+  border-bottom: 1px solid var(--v15-border) !important;
+  box-shadow: 0 2px 12px rgba(15, 23, 42, 0.05) !important;
+}
+
+.eqm8-header-inner {
+  max-width: 1180px !important;
+  padding: 8px 12px !important;
+  gap: 7px !important;
+}
+
+.eqm8-header-top {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 8px !important;
+}
+
+/* Rendre le logo lisible sur fond blanc */
+.eqm8-header .eqm8-brand {
+  color: #0f172a !important;
+}
+
+.eqm8-header .eqm8-brand span,
+.eqm8-header .eqm8-brand div {
+  color: inherit;
+}
+
+.eqm8-header-actions {
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  overflow: visible !important;
+}
+
+.v15-hdr-icon-btn {
+  position: relative;
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+  border: 1px solid var(--v15-border);
+  background: var(--v15-surface);
+  color: var(--v15-text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.v15-hdr-icon-btn:hover {
+  background: var(--v15-surface-soft);
+  border-color: #cbd5e1;
+}
+
+.v15-hdr-badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: var(--v15-orange);
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 900;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #ffffff;
+}
+
+/* Ligne 2 de l'en-tete : Pays + Devise + Langue + Outils */
+.eqm8-header-controls {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  gap: 6px !important;
+  overflow-x: auto !important;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.eqm8-header-controls::-webkit-scrollbar {
+  display: none;
+}
+
+.eqm8-header .eqm8-select-dark {
+  height: 30px !important;
+  padding: 0 8px !important;
+  border-radius: 999px !important;
+  border: 1px solid var(--v15-border) !important;
+  background: var(--v15-surface-soft) !important;
+  color: var(--v15-text) !important;
+  font-size: 11.5px !important;
+  font-weight: 700 !important;
+}
+
+.eqm8-header .eqm8-select-country {
+  background: var(--v15-emerald-soft) !important;
+  border-color: #bbf7d0 !important;
+  color: var(--v15-emerald) !important;
+  max-width: 132px;
+}
+
+.v15-hdr-tools-btn {
+  margin-left: auto;
+  flex-shrink: 0;
+  height: 30px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 1px solid #c7d2fe;
+  background: var(--v15-indigo-soft);
+  color: var(--v15-indigo);
+  font-size: 11.5px;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+/* ============================================================================
+   B. BARRE DE PROFILS COMPACTE + RACCOURCIS ADAPTATIFS
+   ============================================================================ */
+.eqm8-persona-bar {
+  background: transparent !important;
+  border-bottom: none !important;
+  padding: 10px 12px 2px !important;
+}
+
+.eqm8-persona-inner {
+  max-width: 1156px !important;
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  overflow-x: auto !important;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+  gap: 6px !important;
+  background: var(--v15-surface) !important;
+  border: 1px solid var(--v15-border) !important;
+  padding: 4px !important;
+  border-radius: 14px !important;
+  box-shadow: var(--v15-shadow);
+}
+
+.eqm8-persona-inner::-webkit-scrollbar {
+  display: none;
+}
+
+.eqm8-persona-btn {
+  flex: 0 0 auto !important;
+  scroll-snap-align: start;
+  padding: 7px 11px !important;
+  border-radius: 10px !important;
+  font-size: 11.5px !important;
+  font-weight: 700 !important;
+  color: #475569 !important;
+  background: transparent !important;
+  white-space: nowrap !important;
+}
+
+.eqm8-persona-btn.active {
+  background: #0f172a !important;
+  color: #ffffff !important;
+  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.16) !important;
+}
+
+/* Masquer le bandeau redondant sur mobile (infos deja dans le Tableau de Bord Pays) */
+@media (max-width: 767px) {
+  .eqm8-market-strip {
+    display: none !important;
+  }
+}
+
+/* ============================================================================
+   C. RECHERCHE UNIVERSELLE V15 (FIDELE A LA MAQUETTE CLAIRE)
+   ============================================================================ */
+.v15-search-card {
+  background: var(--v15-surface);
+  border: 1px solid var(--v15-border);
+  border-radius: 20px;
+  padding: 15px 14px;
+  box-shadow: var(--v15-shadow);
+  display: grid;
+  gap: 11px;
+}
+
+.v15-search-title {
+  margin: 0;
+  font-size: clamp(17px, 4.4vw, 21px);
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  color: var(--v15-text);
+  line-height: 1.2;
+}
+
+.v15-search-input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--v15-surface-soft);
+  border: 1.5px solid transparent;
+  border-radius: 15px;
+  padding: 6px 6px 6px 12px;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.v15-search-input-wrap:focus-within {
+  background: #ffffff;
+  border-color: var(--v15-indigo);
+  box-shadow: 0 0 0 3px rgba(67, 56, 202, 0.1);
+}
+
+.v15-search-input-wrap input[type='search'] {
+  flex: 1 1 auto;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 13.5px;
+  color: var(--v15-text);
+  padding: 6px 0;
+}
+
+.v15-search-input-wrap input[type='search']::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  display: none;
+}
+
+.v15-search-submit {
+  flex-shrink: 0;
+  border: none;
+  border-radius: 999px;
+  padding: 8px 14px;
+  background: var(--v15-emerald-soft);
+  color: var(--v15-emerald);
+  font-size: 12.5px;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.v15-search-submit:hover {
+  background: #bbf7d0;
+}
+
+.v15-pill-row {
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+  gap: 6px;
+  padding-bottom: 2px;
+}
+
+.v15-pill-row::-webkit-scrollbar {
+  display: none;
+}
+
+.v15-scope-pill {
+  flex: 0 0 auto;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: var(--v15-surface-soft);
+  color: #334155;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.v15-scope-pill.active {
+  background: #dbeafe;
+  color: #1d4ed8;
+  border-color: #bfdbfe;
+  font-weight: 800;
+}
+
+.v15-adv-chip {
+  flex: 0 0 auto;
+  padding: 6px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--v15-border);
+  background: #f8fafc;
+  color: #1e293b;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.v15-adv-chip.active {
+  background: #0f172a;
+  color: #ffffff;
+  border-color: #0f172a;
+}
+
+/* ============================================================================
+   D. TABLEAU DE BORD PORTAIL PAYS (STYLE CLAIR FIDELE A LA MAQUETTE)
+   ============================================================================ */
+.v15-country-card {
+  background: var(--v15-surface);
+  border: 1px solid var(--v15-border);
+  border-radius: 20px;
+  padding: 14px;
+  box-shadow: var(--v15-shadow);
+  display: grid;
+  gap: 11px;
+}
+
+.v15-country-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+@media (min-width: 760px) {
+  .v15-country-kpi-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.v15-kpi-tile {
+  text-align: left;
+  padding: 11px 12px;
+  border-radius: 14px;
+  border: 1.5px solid transparent;
+  background: var(--v15-surface-soft);
+  cursor: pointer;
+  display: grid;
+  gap: 4px;
+  transition: border-color 0.15s ease, background 0.15s ease, transform 0.12s ease;
+}
+
+.v15-kpi-tile:active {
+  transform: scale(0.985);
+}
+
+.v15-kpi-tile.active {
+  background: #ffffff;
+  border-color: var(--v15-indigo);
+  box-shadow: 0 4px 12px rgba(67, 56, 202, 0.1);
+}
+
+/* ============================================================================
+   E. CARROUSEL EXPLORATEUR 10 MARKETPLACES + CONTROLES PRECEDENT/SUIVANT
+   ============================================================================ */
+.v15-carousel-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.v15-car-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  border: 1px solid var(--v15-border);
+  background: var(--v15-surface);
+  color: var(--v15-text);
+  font-size: 13px;
+  font-weight: 900;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.v15-car-btn:hover {
+  background: var(--v15-surface-soft);
+}
+
+/* ============================================================================
+   F. ADAPTIVE SHORTCUTS PAR PROFIL
+   ============================================================================ */
+.v15-adaptive-strip {
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+  gap: 7px;
+  padding: 2px 0;
+}
+
+.v15-adaptive-strip::-webkit-scrollbar {
+  display: none;
+}
+
+.v15-adaptive-chip {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 11px;
+  border-radius: 11px;
+  border: 1px solid var(--v15-border);
+  background: var(--v15-surface);
+  color: var(--v15-text);
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+}
+
+.v15-adaptive-chip:hover {
+  border-color: var(--v15-indigo);
+  color: var(--v15-indigo);
+}
