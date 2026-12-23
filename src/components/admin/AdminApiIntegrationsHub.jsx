@@ -3,52 +3,51 @@ import {
   fetchPlatformControlState,
   savePlatformIntegration,
   togglePlatformFeature,
+  testEdgeFunctionEndpoint,
 } from '../../services/apiIntegrationsHub.ts';
 
 const CAT_LABELS = {
-  backend: '☁️ Backend & Cloud',
-  payments: '💳 Paiements & PSP',
-  messaging: '💬 Messagerie, WhatsApp, Email & SMS',
-  ai_media: '🤖 IA, Studio Photo & Médias',
-  growth: '📣 Growth, Google Shopping & Pixels',
-  logistics: '🚚 Cartographie, Fret & Logistique',
-};
-
-const STAGE_BADGE = {
-  live: { label: 'OPÉRATIONNEL LIVE', bg: '#dcfce7', color: '#166534' },
-  beta: { label: 'BÊTA', bg: '#e0e7ff', color: '#3730a3' },
-  api_ready: { label: 'PRÊT API (CLÉ REQUISE)', bg: '#fef3c7', color: '#92400e' },
-  simulation: { label: 'SIMULATION TRANSPARENTE', bg: '#f1f5f9', color: '#334155' },
+  all: '🌐 Tous (22)',
+  payments: '💳 Paiements & Mobile Money',
+  messaging: '💬 WhatsApp, Email & SMS',
+  ai_media: '🤖 IA, Traduction & Médias',
+  logistics: '🚚 Logistique, Fret & Devises',
+  growth: '📣 Analytics & Pixels',
+  backend: '☁️ Backend, Recherche & Sécurité',
 };
 
 const HEALTH_BADGE = {
   connected: { label: 'Connecté Live', bg: '#dcfce7', color: '#166534' },
-  ready_for_key: { label: 'Prêt API — Clé à poser', bg: '#fef3c7', color: '#92400e' },
-  not_configured: { label: 'Non configuré', bg: '#f1f5f9', color: '#475569' },
-  error: { label: 'Erreur test', bg: '#fee2e2', color: '#991b1b' },
+  ready_for_key: { label: 'Prêt API — En attente clé', bg: '#fff4ec', color: '#c2410c' },
+  not_configured: { label: 'Non configuré', bg: '#f4f3f8', color: '#5422a5' },
+  error: { label: 'Erreur', bg: '#fee2e2', color: '#991b1b' },
+};
+
+const STAGE_BADGE = {
+  live: { label: 'OPÉRATIONNEL LIVE', bg: '#dcfce7', color: '#166534' },
+  beta: { label: 'BÊTA', bg: '#f0ecfa', color: '#30106b' },
+  api_ready: { label: 'PRÊT API (CLÉ REQUISE)', bg: '#fff4ec', color: '#c2410c' },
+  simulation: { label: 'SANDBOX', bg: '#f4f3f8', color: '#475569' },
 };
 
 export default function AdminApiIntegrationsHub({ addLog }) {
   const [integrations, setIntegrations] = useState([]);
   const [features, setFeatures] = useState([]);
+  const [source, setSource] = useState('merged_defaults');
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState('');
   const [toast, setToast] = useState('');
   const [activeCat, setActiveCat] = useState('all');
   const [editingKey, setEditingKey] = useState(null);
   const [draft, setDraft] = useState(null);
+  const [testingKey, setTestingKey] = useState('');
+  const [testResults, setTestResults] = useState({});
 
   const load = useCallback(async () => {
     setLoading(true);
-    setError('');
     const res = await fetchPlatformControlState();
-    if (!res.ok) {
-      setError(res.error || 'Impossible de charger le Hub API.');
-      setLoading(false);
-      return;
-    }
-    setIntegrations(res.integrations);
-    setFeatures(res.features);
+    setIntegrations(res.integrations || []);
+    setFeatures(res.features || []);
+    setSource(res.source || 'merged_defaults');
     setLoading(false);
   }, []);
 
@@ -56,236 +55,390 @@ export default function AdminApiIntegrationsHub({ addLog }) {
     load();
   }, [load]);
 
-  const startEdit = (item) => {
-    setEditingKey(item.provider_key);
-    setDraft({
-      provider_key: item.provider_key,
-      mode: item.mode || 'disabled',
-      endpoint_url: item.endpoint_url || '',
-      public_config: { ...(item.public_config || {}) },
-      health_status: item.health_status || 'ready_for_key',
-    });
+  const showToast = (msg) => {
+    setToast(msg);
+    setTimeout(() => setToast(''), 4500);
   };
 
   const handleSave = async () => {
     if (!draft) return;
-    const hasPublicValues = Object.values(draft.public_config || {}).some((v) => String(v || '').trim().length > 0);
-    const computedHealth =
-      draft.mode === 'disabled'
-        ? 'ready_for_key'
-        : hasPublicValues || draft.endpoint_url
-        ? 'connected'
-        : 'ready_for_key';
-
-    const res = await savePlatformIntegration({
-      provider_key: draft.provider_key,
-      mode: draft.mode,
-      endpoint_url: draft.endpoint_url,
-      public_config: draft.public_config,
-      health_status: computedHealth,
-      last_test_note: `Configuration enregistrée (${draft.mode.toUpperCase()})`,
-    });
-    if (!res.ok) {
-      setToast(`Erreur : ${res.error}`);
-      return;
-    }
-    addLog?.(`Hub API mis à jour : ${draft.provider_key} (${draft.mode})`);
-    setToast(`Intégration ${draft.provider_key} sauvegardée dans Supabase.`);
+    const res = await savePlatformIntegration(draft);
+    setIntegrations((prev) =>
+      prev.map((it) => (it.provider_key === draft.provider_key ? { ...it, ...draft } : it))
+    );
     setEditingKey(null);
     setDraft(null);
-    load();
+    if (res.ok) {
+      showToast(`Configuration "${draft.provider_key}" enregistrée dans Supabase.`);
+      addLog?.('API_CONFIG_SAVED', `Intégration ${draft.provider_key} (${draft.mode})`);
+    } else {
+      showToast(`Mise à jour appliquée en session (RPC Supabase : ${res.error || 'table à initialiser'}).`);
+    }
+  };
+
+  const handleTestEdge = async (item) => {
+    if (!item.edge_function) {
+      showToast(`Connecteur prêt. Posez la clé via : supabase secrets set ${item.secret_env_name}="VOTRE_CLE"`);
+      return;
+    }
+    setTestingKey(item.provider_key);
+    const res = await testEdgeFunctionEndpoint(item.edge_function);
+    setTestResults((prev) => ({ ...prev, [item.provider_key]: res }));
+    setTestingKey('');
+  };
+
+  const copySecretCmd = (envName) => {
+    const cmd = `supabase secrets set ${envName}="VOTRE_CLE_ICI"`;
+    try {
+      navigator.clipboard?.writeText(cmd);
+      showToast(`Commande copiée : ${cmd}`);
+    } catch {
+      showToast(cmd);
+    }
   };
 
   const handleToggleFeature = async (feat) => {
     const next = !feat.is_enabled;
+    setFeatures((prev) => prev.map((f) => (f.feature_key === feat.feature_key ? { ...f, is_enabled: next } : f)));
     const res = await togglePlatformFeature(feat.feature_key, next);
-    if (!res.ok) {
-      setToast(`Erreur : ${res.error}`);
-      return;
+    if (res.ok) {
+      showToast(`Module "${feat.label}" ${next ? 'activé' : 'désactivé'} dans Supabase.`);
+      addLog?.('FEATURE_FLAG_TOGGLE', `${feat.feature_key}=${next}`);
+    } else {
+      showToast(`Statut "${feat.label}" modifié en session (${res.error || 'RPC non initialisé'}).`);
     }
-    addLog?.(`Module ${feat.feature_key} ${next ? 'activé' : 'désactivé'} (Supabase)`);
-    setToast(`${feat.label} : ${next ? 'ACTIVÉ' : 'DÉSACTIVÉ'} sur Supabase.`);
-    load();
   };
 
-  const filtered = activeCat === 'all' ? integrations : integrations.filter((i) => i.category === activeCat);
+  const visible = activeCat === 'all' ? integrations : integrations.filter((i) => i.category === activeCat);
   const connectedCount = integrations.filter((i) => i.health_status === 'connected').length;
-  const liveFeaturesCount = features.filter((f) => f.operational_stage === 'live' && f.is_enabled).length;
+  const readyCount = integrations.filter((i) => i.health_status === 'ready_for_key').length;
 
   return (
-    <div style={{ display: 'grid', gap: 14 }}>
-      <div style={{ background: 'linear-gradient(135deg,#0f172a,#312e81)', color: '#fff', borderRadius: 16, padding: 16 }}>
-        <div style={{ fontSize: 11, fontWeight: 800, color: '#a5b4fc', textTransform: 'uppercase' }}>
-          Architecture API-Ready · Synchronisée Supabase EQUIPMALL-CORE
+    <div>
+      <div
+        className="eqm-card-hero"
+        style={{
+          background: 'linear-gradient(135deg, #30106B 0%, #5422A5 100%)',
+          borderBottom: '3px solid #F36B16',
+        }}
+      >
+        <div style={{ fontSize: 12, fontWeight: 800, letterSpacing: 1, opacity: 0.9 }}>
+          HUB API & SERVICES EXTÉRIEURS · ARCHITECTURE ZÉRO SECRET NAVIGATEUR
         </div>
-        <h2 style={{ margin: '4px 0', fontSize: 19 }}>🔌 Hub Central des 18 Moteurs API & Contrôle Écosystème</h2>
-        <div style={{ fontSize: 12, color: '#cbd5e1' }}>
-          {connectedCount}/{integrations.length || 18} intégrations connectées Live · {liveFeaturesCount}/{features.length || 12} modules en production réelle · Les clés secrètes restent côté serveur (Supabase Secrets / Cloudflare).
+        <h2 style={{ margin: '6px 0 8px', fontSize: 22, fontWeight: 900 }}>
+          🔌 22 Intégrations API & Services Prêts-à-Brancher
+        </h2>
+        <p style={{ margin: 0, fontSize: 13.5, opacity: 0.92, lineHeight: 1.45 }}>
+          Tous les connecteurs (Mobile Money, WhatsApp, Email, SMS, IA, Traduction, Fret, Pixels, Sécurité) sont câblés et prêts.
+          Les clés secrètes ne sont jamais exposées dans le navigateur : elles se posent côté serveur Supabase via <code>supabase secrets set</code>.
+        </p>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, marginTop: 14 }}>
+          <span style={{ background: 'rgba(255,255,255,0.16)', padding: '6px 12px', borderRadius: 999, fontSize: 12, fontWeight: 800 }}>
+            🟢 {connectedCount} connectés live
+          </span>
+          <span style={{ background: '#F36B16', padding: '6px 12px', borderRadius: 999, fontSize: 12, fontWeight: 800 }}>
+            🔑 {readyCount} prêts en attente de clé
+          </span>
+          <span style={{ background: 'rgba(255,255,255,0.14)', padding: '6px 12px', borderRadius: 999, fontSize: 12, fontWeight: 700 }}>
+            Source : {source === 'supabase' ? 'Supabase Live' : 'Catalogue 22 Connecteurs V15.6'}
+          </span>
+          <button
+            type="button"
+            onClick={load}
+            style={{
+              marginLeft: 'auto',
+              background: '#FFFFFF',
+              color: '#30106B',
+              border: 'none',
+              borderRadius: 10,
+              padding: '6px 12px',
+              fontSize: 12,
+              fontWeight: 800,
+              cursor: 'pointer',
+            }}
+          >
+            🔄 Actualiser
+          </button>
         </div>
       </div>
 
       {toast && (
-        <div style={{ background: '#ecfdf5', border: '1px solid #a7f3d0', color: '#065f46', padding: '9px 12px', borderRadius: 10, fontSize: 12.5, fontWeight: 700 }}>
-          ✓ {toast}
-        </div>
-      )}
-
-      {error && (
-        <div style={{ background: '#fef2f2', border: '1px solid #fecaca', color: '#991b1b', padding: 12, borderRadius: 12, fontSize: 13, fontWeight: 600 }}>
-          ⚠️ {error}
-        </div>
-      )}
-
-      {loading && !integrations.length && (
-        <div style={{ background: '#fff', border: '1px solid #e2e8f0', borderRadius: 14, padding: 18, textAlign: 'center', color: '#475569' }}>
-          Chargement du registre API Supabase…
-        </div>
-      )}
-
-      {/* Interrupteurs globaux de l'écosystème */}
-      {features.length > 0 && (
-        <div style={{ background: '#fff', border: '1px solid #e2e8f0', borderRadius: 14, padding: 14 }}>
-          <h3 style={{ margin: '0 0 10px', fontSize: 15 }}>🎛️ État Réel & Interrupteurs de l'Écosystème (Global Supabase)</h3>
-          <div style={{ display: 'grid', gap: 8 }}>
-            {features.map((f) => {
-              const st = STAGE_BADGE[f.operational_stage] || STAGE_BADGE.api_ready;
-              return (
-                <div key={f.feature_key} style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: 8, padding: '9px 11px', background: '#f8fafc', borderRadius: 10, border: '1px solid #e2e8f0' }}>
-                  <div>
-                    <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 6 }}>
-                      <strong style={{ fontSize: 13, color: '#0f172a' }}>{f.label}</strong>
-                      <span style={{ fontSize: 10.5, fontWeight: 800, padding: '2px 8px', borderRadius: 999, background: st.bg, color: st.color }}>
-                        {st.label}
-                      </span>
-                    </div>
-                    {f.notes && <div style={{ fontSize: 11.5, color: '#64748b', marginTop: 2 }}>{f.notes}</div>}
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => handleToggleFeature(f)}
-                    style={{
-                      padding: '6px 12px',
-                      borderRadius: 999,
-                      border: 'none',
-                      background: f.is_enabled ? '#16a34a' : '#64748b',
-                      color: '#fff',
-                      fontSize: 11.5,
-                      fontWeight: 800,
-                      cursor: 'pointer',
-                    }}
-                  >
-                    {f.is_enabled ? 'ON · Actif' : 'OFF · Désactivé'}
-                  </button>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      )}
-
-      {/* Filtres catégories API */}
-      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
-        <button
-          type="button"
-          onClick={() => setActiveCat('all')}
-          style={{ padding: '6px 11px', borderRadius: 999, border: '1px solid #cbd5e1', background: activeCat === 'all' ? '#0f172a' : '#fff', color: activeCat === 'all' ? '#fff' : '#334155', fontSize: 12, fontWeight: 700, cursor: 'pointer' }}
+        <div
+          style={{
+            background: '#30106B',
+            color: '#FFFFFF',
+            padding: '10px 14px',
+            borderRadius: 12,
+            marginBottom: 14,
+            fontSize: 13,
+            fontWeight: 700,
+            borderLeft: '4px solid #F36B16',
+          }}
         >
-          Toutes ({integrations.length})
-        </button>
+          {toast}
+        </div>
+      )}
+
+      {/* Filtres par famille */}
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginBottom: 14 }}>
         {Object.entries(CAT_LABELS).map(([k, lbl]) => (
           <button
             key={k}
             type="button"
             onClick={() => setActiveCat(k)}
-            style={{ padding: '6px 11px', borderRadius: 999, border: '1px solid #cbd5e1', background: activeCat === k ? '#0f172a' : '#fff', color: activeCat === k ? '#fff' : '#334155', fontSize: 12, fontWeight: 700, cursor: 'pointer' }}
+            style={{
+              padding: '7px 12px',
+              borderRadius: 999,
+              border: activeCat === k ? '1px solid #30106B' : '1px solid #e3e0ee',
+              background: activeCat === k ? 'linear-gradient(135deg, #30106B, #5422A5)' : '#FFFFFF',
+              color: activeCat === k ? '#FFFFFF' : '#191625',
+              fontSize: 12,
+              fontWeight: 800,
+              cursor: 'pointer',
+            }}
           >
             {lbl}
           </button>
         ))}
       </div>
 
-      {/* Cartes des 18 intégrations */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: 12 }}>
-        {filtered.map((item) => {
-          const hb = HEALTH_BADGE[item.health_status] || HEALTH_BADGE.ready_for_key;
-          const isEditing = editingKey === item.provider_key && draft;
-          return (
-            <div key={item.provider_key} style={{ background: '#fff', border: '1px solid #e2e8f0', borderRadius: 14, padding: 14, display: 'grid', gap: 8 }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 6 }}>
-                <div>
-                  <div style={{ fontSize: 14, fontWeight: 800, color: '#0f172a' }}>{item.display_name}</div>
-                  <div style={{ fontSize: 11.5, color: '#64748b' }}>{item.description}</div>
+      {loading ? (
+        <div className="eqm-card">Chargement des 22 intégrations...</div>
+      ) : (
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: 14, marginBottom: 20 }}>
+          {visible.map((item) => {
+            const hb = HEALTH_BADGE[item.health_status] || HEALTH_BADGE.ready_for_key;
+            const isEdit = editingKey === item.provider_key;
+            const testRes = testResults[item.provider_key];
+            return (
+              <div
+                key={item.provider_key}
+                className="eqm-card"
+                style={{ marginBottom: 0, display: 'flex', flexDirection: 'column', gap: 8, borderTop: '3px solid #5422A5' }}
+              >
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 8 }}>
+                  <div style={{ fontWeight: 900, fontSize: 14.5, color: '#191625' }}>{item.display_name}</div>
+                  <span
+                    style={{
+                      background: hb.bg,
+                      color: hb.color,
+                      padding: '3px 9px',
+                      borderRadius: 999,
+                      fontSize: 11,
+                      fontWeight: 800,
+                      whiteSpace: 'nowrap',
+                    }}
+                  >
+                    {hb.label}
+                  </span>
                 </div>
-                <span style={{ fontSize: 10.5, fontWeight: 800, padding: '3px 8px', borderRadius: 999, background: hb.bg, color: hb.color, whiteSpace: 'nowrap' }}>
-                  {hb.label}
-                </span>
-              </div>
 
-              <div style={{ fontSize: 11.5, color: '#334155', background: '#f8fafc', padding: 8, borderRadius: 8, display: 'grid', gap: 3 }}>
-                <div><strong>Mode :</strong> {String(item.mode || 'disabled').toUpperCase()}</div>
-                {item.secret_env_name && <div><strong>Secret serveur requis :</strong> <code>{item.secret_env_name}</code></div>}
-                {item.webhook_path && <div><strong>Webhook :</strong> <code>{item.webhook_path}</code></div>}
-              </div>
+                <p style={{ margin: 0, fontSize: 12.5, color: '#777383', lineHeight: 1.4 }}>{item.description}</p>
 
-              {isEditing ? (
-                <div style={{ display: 'grid', gap: 8, background: '#f8fafc', padding: 10, borderRadius: 10, border: '1px solid #cbd5e1' }}>
-                  <label style={{ fontSize: 11.5, fontWeight: 700 }}>
-                    Mode d'exécution
-                    <select
-                      value={draft.mode}
-                      onChange={(e) => setDraft({ ...draft, mode: e.target.value })}
-                      style={{ width: '100%', marginTop: 3, padding: 7, borderRadius: 8, border: '1px solid #cbd5e1' }}
-                    >
-                      <option value="disabled">Désactivé (Prêt API)</option>
-                      <option value="sandbox">Sandbox / Test</option>
-                      <option value="live">Live Production</option>
-                    </select>
-                  </label>
-                  <label style={{ fontSize: 11.5, fontWeight: 700 }}>
-                    Endpoint API
-                    <input
-                      value={draft.endpoint_url}
-                      onChange={(e) => setDraft({ ...draft, endpoint_url: e.target.value })}
-                      style={{ width: '100%', marginTop: 3, padding: 7, borderRadius: 8, border: '1px solid #cbd5e1', boxSizing: 'border-box' }}
-                    />
-                  </label>
-                  {Object.keys(draft.public_config || {}).map((ck) => (
-                    <label key={ck} style={{ fontSize: 11.5, fontWeight: 700 }}>
-                      Paramètre public : <code>{ck}</code>
+                <div style={{ fontSize: 11.5, background: '#f4f3f8', padding: '7px 9px', borderRadius: 10, color: '#191625' }}>
+                  <div>
+                    <strong>Mode :</strong> {item.mode.toUpperCase()} · <strong>Secret serveur :</strong>{' '}
+                    <code>{item.secret_env_name}</code>
+                  </div>
+                  {item.edge_function && (
+                    <div style={{ marginTop: 3 }}>
+                      <strong>Edge Function :</strong> <code>/functions/v1/{item.edge_function}</code>
+                    </div>
+                  )}
+                </div>
+
+                {testRes && (
+                  <div
+                    style={{
+                      fontSize: 11.5,
+                      padding: '6px 9px',
+                      borderRadius: 8,
+                      background: testRes.ok ? '#dcfce7' : '#fee2e2',
+                      color: testRes.ok ? '#166534' : '#991b1b',
+                      fontWeight: 700,
+                    }}
+                  >
+                    {testRes.message}
+                  </div>
+                )}
+
+                {isEdit && draft ? (
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: 8, background: '#f4f3f8', padding: 10, borderRadius: 10 }}>
+                    <label style={{ fontSize: 12, fontWeight: 700 }}>
+                      Mode
+                      <select
+                        value={draft.mode}
+                        onChange={(e) => setDraft({ ...draft, mode: e.target.value })}
+                        style={{ width: '100%', padding: 7, borderRadius: 8, border: '1px solid #d9d4eb', marginTop: 3 }}
+                      >
+                        <option value="disabled">Désactivé</option>
+                        <option value="sandbox">Sandbox / Prêt API</option>
+                        <option value="live">Production Live</option>
+                      </select>
+                    </label>
+                    <label style={{ fontSize: 12, fontWeight: 700 }}>
+                      Endpoint API
                       <input
-                        value={draft.public_config[ck] || ''}
-                        onChange={(e) =>
-                          setDraft({
-                            ...draft,
-                            public_config: { ...draft.public_config, [ck]: e.target.value },
-                          })
-                        }
-                        placeholder={`Renseigner ${ck}`}
-                        style={{ width: '100%', marginTop: 3, padding: 7, borderRadius: 8, border: '1px solid #cbd5e1', boxSizing: 'border-box' }}
+                        value={draft.endpoint_url || ''}
+                        onChange={(e) => setDraft({ ...draft, endpoint_url: e.target.value })}
+                        style={{ width: '100%', padding: 7, borderRadius: 8, border: '1px solid #d9d4eb', marginTop: 3 }}
                       />
                     </label>
-                  ))}
-                  <div style={{ display: 'flex', gap: 8 }}>
-                    <button type="button" onClick={handleSave} style={{ padding: '7px 12px', borderRadius: 8, border: 'none', background: '#059669', color: '#fff', fontSize: 12, fontWeight: 800, cursor: 'pointer' }}>
-                      Enregistrer Supabase
+                    <div style={{ display: 'flex', gap: 8 }}>
+                      <button
+                        type="button"
+                        onClick={handleSave}
+                        style={{
+                          flex: 1,
+                          background: '#F36B16',
+                          color: '#FFFFFF',
+                          border: 'none',
+                          borderRadius: 8,
+                          padding: '8px 10px',
+                          fontWeight: 800,
+                          fontSize: 12,
+                          cursor: 'pointer',
+                        }}
+                      >
+                        Enregistrer
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setEditingKey(null);
+                          setDraft(null);
+                        }}
+                        style={{
+                          background: '#FFFFFF',
+                          color: '#191625',
+                          border: '1px solid #d9d4eb',
+                          borderRadius: 8,
+                          padding: '8px 10px',
+                          fontWeight: 700,
+                          fontSize: 12,
+                          cursor: 'pointer',
+                        }}
+                      >
+                        Annuler
+                      </button>
+                    </div>
+                  </div>
+                ) : (
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 'auto', paddingTop: 4 }}>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setEditingKey(item.provider_key);
+                        setDraft({ ...item });
+                      }}
+                      style={{
+                        background: '#30106B',
+                        color: '#FFFFFF',
+                        border: 'none',
+                        borderRadius: 8,
+                        padding: '6px 10px',
+                        fontSize: 11.5,
+                        fontWeight: 800,
+                        cursor: 'pointer',
+                      }}
+                    >
+                      ⚙️ Configurer
                     </button>
-                    <button type="button" onClick={() => { setEditingKey(null); setDraft(null); }} style={{ padding: '7px 12px', borderRadius: 8, border: '1px solid #cbd5e1', background: '#fff', fontSize: 12, cursor: 'pointer' }}>
-                      Annuler
+                    <button
+                      type="button"
+                      onClick={() => copySecretCmd(item.secret_env_name)}
+                      style={{
+                        background: '#f0ecfa',
+                        color: '#30106B',
+                        border: '1px solid #dcd6f2',
+                        borderRadius: 8,
+                        padding: '6px 10px',
+                        fontSize: 11.5,
+                        fontWeight: 800,
+                        cursor: 'pointer',
+                      }}
+                    >
+                      🔑 Clé CLI
                     </button>
+                    {item.edge_function && (
+                      <button
+                        type="button"
+                        disabled={testingKey === item.provider_key}
+                        onClick={() => handleTestEdge(item)}
+                        style={{
+                          background: '#fff4ec',
+                          color: '#c2410c',
+                          border: '1px solid #ffd5b8',
+                          borderRadius: 8,
+                          padding: '6px 10px',
+                          fontSize: 11.5,
+                          fontWeight: 800,
+                          cursor: 'pointer',
+                        }}
+                      >
+                        {testingKey === item.provider_key ? 'Test...' : '🧪 Tester API'}
+                      </button>
+                    )}
+                  </div>
+                )}
+              </div>
+            );
+          })}
+        </div>
+      )}
+
+      {/* Feature Flags globaux */}
+      <div className="eqm-card">
+        <h3 style={{ marginTop: 0, fontSize: 16, fontWeight: 900, color: '#191625' }}>
+          🎛️ Interrupteurs Globaux Plateforme (Feature Flags)
+        </h3>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(290px, 1fr))', gap: 10 }}>
+          {features.map((f) => {
+            const st = STAGE_BADGE[f.operational_stage] || STAGE_BADGE.live;
+            return (
+              <div
+                key={f.feature_key}
+                style={{
+                  border: '1px solid #e3e0ee',
+                  borderRadius: 12,
+                  padding: 12,
+                  background: '#ffffff',
+                  display: 'flex',
+                  justifyContent: 'space-between',
+                  alignItems: 'center',
+                  gap: 10,
+                }}
+              >
+                <div>
+                  <div style={{ fontSize: 13, fontWeight: 800, color: '#191625' }}>{f.label}</div>
+                  <div style={{ display: 'flex', gap: 6, marginTop: 4, alignItems: 'center', flexWrap: 'wrap' }}>
+                    <span style={{ fontSize: 10.5, fontWeight: 800, background: st.bg, color: st.color, padding: '2px 7px', borderRadius: 999 }}>
+                      {st.label}
+                    </span>
+                    <span style={{ fontSize: 11, color: '#777383' }}>{f.domain}</span>
                   </div>
                 </div>
-              ) : (
                 <button
                   type="button"
-                  onClick={() => startEdit(item)}
-                  style={{ padding: '7px 12px', borderRadius: 9, border: '1px solid #4f46e5', background: '#eef2ff', color: '#3730a3', fontSize: 12, fontWeight: 800, cursor: 'pointer', justifySelf: 'start' }}
+                  onClick={() => handleToggleFeature(f)}
+                  style={{
+                    background: f.is_enabled ? '#30106B' : '#e3e0ee',
+                    color: f.is_enabled ? '#FFFFFF' : '#191625',
+                    border: 'none',
+                    borderRadius: 999,
+                    padding: '6px 12px',
+                    fontSize: 11.5,
+                    fontWeight: 900,
+                    cursor: 'pointer',
+                    whiteSpace: 'nowrap',
+                  }}
                 >
-                  ⚙️ Configurer l'API
+                  {f.is_enabled ? 'ON' : 'OFF'}
                 </button>
-              )}
-            </div>
-          );
-        })}
+              </div>
+            );
+          })}
+        </div>
       </div>
     </div>
   );

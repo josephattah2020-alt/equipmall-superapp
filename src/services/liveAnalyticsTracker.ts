@@ -1,7 +1,7 @@
 /**
- * EQUIPMALL V12.25 — Suivi Visiteurs Live (Supabase EQUIPMALL-CORE)
- * - Zéro cookie publicitaire, zéro IP stockée (identifiant anonyme aléatoire)
- * - Enregistre : visites, pays, ville, produits vus, marques, recherches, clics WhatsApp, sources (WhatsApp/Facebook/Google/Direct/UTM), appareil & OS.
+ * EQUIPMALL V15.6 — Suivi Visiteurs Live (Supabase EQUIPMALL-CORE)
+ * Fix critique : lecture littérale de import.meta.env.VITE_SUPABASE_URL / ANON_KEY
+ * afin que Vite/Rolldown injecte bien les clés en production Cloudflare Workers.
  */
 
 export interface LiveAnalyticsEventInput {
@@ -33,9 +33,9 @@ let lastEventSig = '';
 let lastEventTs = 0;
 
 function getSupabaseConfig(): { url: string; anonKey: string } | null {
-  const env = (import.meta as unknown as { env?: Record<string, string | undefined> }).env ?? {};
-  const url = String(import.meta.env.VITE_SUPABASE_URL || '').replace(/\/+$/, '');
-  const anonKey = String(import.meta.env.VITE_SUPABASE_ANON_KEY || '').trim();
+  const win = typeof window !== 'undefined' ? (window as unknown as Record<string, string | undefined>) : {};
+  const url = String(import.meta.env.VITE_SUPABASE_URL || win.__EQUIPMALL_SUPABASE_URL__ || '').replace(/\/+$/, '');
+  const anonKey = String(import.meta.env.VITE_SUPABASE_ANON_KEY || win.__EQUIPMALL_SUPABASE_ANON_KEY__ || '').trim();
   if (!url || !anonKey) return null;
   return { url, anonKey };
 }
@@ -70,148 +70,119 @@ function getSessionId(): string {
   }
 }
 
-function detectDeviceAndOs(): { device_type: string; os_name: string } {
-  if (typeof navigator === 'undefined') return { device_type: 'Inconnu', os_name: 'Autre' };
+function detectDevice(): { device_type: string; os_name: string } {
+  if (typeof navigator === 'undefined') return { device_type: 'desktop', os_name: 'Unknown' };
   const ua = navigator.userAgent || '';
-  let device_type = 'Ordinateur';
-  if (/iPad|Tablet|PlayBook|Silk/i.test(ua)) device_type = 'Tablette';
-  else if (/Mobi|Android|iPhone|iPod|BlackBerry|IEMobile|Opera Mini/i.test(ua)) device_type = 'Mobile';
-
-  let os_name = 'Autre';
-  if (/Android/i.test(ua)) os_name = 'Android';
-  else if (/iPhone|iPad|iPod/i.test(ua)) os_name = 'iOS';
-  else if (/Windows/i.test(ua)) os_name = 'Windows';
-  else if (/Mac OS X|Macintosh/i.test(ua)) os_name = 'macOS';
-  else if (/Linux/i.test(ua)) os_name = 'Linux';
+  const isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(ua);
+  const device_type = /iPad|Tablet/i.test(ua) ? 'tablet' : isMobile ? 'mobile' : 'desktop';
+  const os_name = /Android/i.test(ua)
+    ? 'Android'
+    : /iPhone|iPad|iPod/i.test(ua)
+    ? 'iOS'
+    : /Windows/i.test(ua)
+    ? 'Windows'
+    : /Mac/i.test(ua)
+    ? 'macOS'
+    : /Linux/i.test(ua)
+    ? 'Linux'
+    : 'Autre';
   return { device_type, os_name };
 }
 
-function detectSourceAndUtm(): {
-  referrer_source: string;
-  utm_source: string | null;
-  utm_medium: string | null;
-  utm_campaign: string | null;
-} {
-  if (typeof window === 'undefined') {
-    return { referrer_source: 'Direct', utm_source: null, utm_medium: null, utm_campaign: null };
-  }
-  const sp = new URLSearchParams(window.location.search);
-  const utm_source = sp.get('utm_source');
-  const utm_medium = sp.get('utm_medium');
-  const utm_campaign = sp.get('utm_campaign');
-
-  const ref = (document.referrer || '').toLowerCase();
-  let referrer_source = 'Direct';
-  if (utm_source) {
-    referrer_source = utm_source;
-  } else if (ref.includes('whatsapp') || ref.includes('wa.me')) {
-    referrer_source = 'WhatsApp';
-  } else if (ref.includes('facebook.com') || ref.includes('fb.com') || ref.includes('m.facebook')) {
-    referrer_source = 'Facebook';
-  } else if (ref.includes('instagram.com')) {
-    referrer_source = 'Instagram';
-  } else if (ref.includes('google.')) {
-    referrer_source = 'Google';
-  } else if (ref.includes('linkedin.com') || ref.includes('lnkd.in')) {
-    referrer_source = 'LinkedIn';
-  } else if (ref.includes('tiktok.com')) {
-    referrer_source = 'TikTok';
-  } else if (ref.includes('t.co') || ref.includes('twitter.com') || ref.includes('x.com')) {
-    referrer_source = 'X / Twitter';
-  } else if (ref.includes('t.me') || ref.includes('telegram')) {
-    referrer_source = 'Telegram';
-  } else if (ref) {
-    try {
-      const host = new URL(document.referrer).hostname.replace(/^www\./, '');
-      if (host && host !== window.location.hostname) referrer_source = host;
-    } catch {}
-  }
-
-  return { referrer_source, utm_source, utm_medium, utm_campaign };
+function detectSource(): { source: string; referrer: string } {
+  if (typeof window === 'undefined') return { source: 'direct', referrer: '' };
+  const params = new URLSearchParams(window.location.search);
+  const utm = params.get('utm_source');
+  const ref = document.referrer || '';
+  if (utm) return { source: utm.toLowerCase(), referrer: ref };
+  if (/whatsapp|wa\.me/i.test(ref)) return { source: 'whatsapp', referrer: ref };
+  if (/facebook|fb\.com|fb\.me/i.test(ref)) return { source: 'facebook', referrer: ref };
+  if (/google\./i.test(ref)) return { source: 'google', referrer: ref };
+  if (/linkedin\./i.test(ref)) return { source: 'linkedin', referrer: ref };
+  if (/tiktok\./i.test(ref)) return { source: 'tiktok', referrer: ref };
+  if (ref && !ref.includes(window.location.hostname)) return { source: 'referral', referrer: ref };
+  return { source: 'direct', referrer: ref };
 }
 
-export function trackAnalyticsEvent(input: LiveAnalyticsEventInput): void {
-  if (typeof window === 'undefined') return;
-  const cfg = getSupabaseConfig();
-  if (!cfg) return;
+export async function trackLiveEvent(input: LiveAnalyticsEventInput): Promise<void> {
+  try {
+    const cfg = getSupabaseConfig();
+    if (!cfg) return;
+    const sig = `${input.event_type}|${input.product_id || ''}|${input.search_query || ''}|${input.country_code || ''}`;
+    const now = Date.now();
+    if (sig === lastEventSig && now - lastEventTs < 2500) return;
+    lastEventSig = sig;
+    lastEventTs = now;
 
-  const sig = `${input.event_type}|${input.product_id || ''}|${input.search_query || ''}|${input.country_code || ''}|${input.marketplace_slug || ''}`;
-  const now = Date.now();
-  if (sig === lastEventSig && now - lastEventTs < 2500) return;
-  lastEventSig = sig;
-  lastEventTs = now;
+    const { device_type, os_name } = detectDevice();
+    const { source, referrer } = detectSource();
+    const country_code = (
+      input.country_code ||
+      (typeof localStorage !== 'undefined' ? localStorage.getItem('eqm_v89_country') : '') ||
+      'TG'
+    ).toUpperCase();
 
-  const { device_type, os_name } = detectDeviceAndOs();
-  const { referrer_source, utm_source, utm_medium, utm_campaign } = detectSourceAndUtm();
-  const page_path = `${window.location.pathname || '/'}${window.location.search || ''}`.slice(0, 240);
+    const payload = {
+      event_type: input.event_type,
+      visitor_id: getVisitorId(),
+      session_id: getSessionId(),
+      country_code,
+      city: input.city || (country_code === 'TG' ? 'Lomé' : ''),
+      product_id: input.product_id || null,
+      product_name: input.product_name || null,
+      brand_name: input.brand_name || null,
+      marketplace_slug: input.marketplace_slug || null,
+      search_query: input.search_query || null,
+      lang_code: input.lang_code || (typeof localStorage !== 'undefined' ? localStorage.getItem('eqm_v89_lang') : 'fr') || 'fr',
+      source,
+      referrer: referrer.slice(0, 240),
+      device_type,
+      os_name,
+      page_path: typeof window !== 'undefined' ? window.location.pathname + window.location.search : '/',
+      metadata: input.metadata || {},
+    };
 
-  const payload = {
-    session_id: getSessionId(),
-    visitor_id: getVisitorId(),
-    event_type: input.event_type,
-    page_path,
-    country_code: (input.country_code || 'TG').toUpperCase().slice(0, 8),
-    city: input.city ? String(input.city).slice(0, 80) : null,
-    product_id: input.product_id ? String(input.product_id).slice(0, 120) : null,
-    product_name: input.product_name ? String(input.product_name).slice(0, 180) : null,
-    brand_name: input.brand_name ? String(input.brand_name).slice(0, 80) : null,
-    marketplace_slug: input.marketplace_slug ? String(input.marketplace_slug).slice(0, 80) : null,
-    search_query: input.search_query ? String(input.search_query).slice(0, 140) : null,
-    referrer_source,
-    utm_source,
-    utm_medium,
-    utm_campaign,
-    device_type,
-    os_name,
-    lang_code: (input.lang_code || document.documentElement.lang || 'fr').slice(0, 12),
-    metadata: input.metadata || {},
-  };
-
-  fetch(`${cfg.url}/rest/v1/site_analytics_events`, {
-    method: 'POST',
-    keepalive: true,
-    headers: {
-      apikey: cfg.anonKey,
-      Authorization: `Bearer ${cfg.anonKey}`,
-      'Content-Type': 'application/json',
-      Prefer: 'return=minimal',
-    },
-    body: JSON.stringify(payload),
-  }).catch(() => {});
+    await fetch(`${cfg.url}/rest/v1/live_analytics_events`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        apikey: cfg.anonKey,
+        Authorization: `Bearer ${cfg.anonKey}`,
+        Prefer: 'return=minimal',
+      },
+      body: JSON.stringify(payload),
+      keepalive: true,
+    });
+  } catch {
+    // silencieux pour ne jamais gêner l'utilisateur
+  }
 }
 
 export async function fetchLiveAnalyticsSummary(days = 30): Promise<{
   ok: boolean;
-  data?: Record<string, any>;
+  data?: Record<string, unknown>;
   error?: string;
 }> {
   const cfg = getSupabaseConfig();
-  if (!cfg) {
-    return { ok: false, error: 'Variables VITE_SUPABASE_URL / VITE_SUPABASE_ANON_KEY absentes.' };
-  }
+  if (!cfg) return { ok: false, error: 'VITE_SUPABASE_URL / VITE_SUPABASE_ANON_KEY manquants.' };
   try {
-    const res = await fetch(`${cfg.url}/rest/v1/rpc/get_equipmall_live_analytics`, {
+    const res = await fetch(`${cfg.url}/rest/v1/rpc/get_live_analytics_summary`, {
       method: 'POST',
       headers: {
+        'Content-Type': 'application/json',
         apikey: cfg.anonKey,
         Authorization: `Bearer ${cfg.anonKey}`,
-        'Content-Type': 'application/json',
       },
       body: JSON.stringify({ p_days: days }),
     });
     if (!res.ok) {
-      const txt = await res.text().catch(() => '');
-      return {
-        ok: false,
-        error:
-          res.status === 404
-            ? 'Fonction SQL get_equipmall_live_analytics introuvable : exécutez EQUIPMALL_V12_25_LIVE_ANALYTICS.sql dans Supabase.'
-            : `Erreur Supabase HTTP ${res.status}: ${txt.slice(0, 160)}`,
-      };
+      return { ok: false, error: `HTTP ${res.status}` };
     }
     const data = await res.json();
     return { ok: true, data };
-  } catch (err) {
-    return { ok: false, error: err instanceof Error ? err.message : 'Erreur réseau Supabase' };
+  } catch (e) {
+    return { ok: false, error: e instanceof Error ? e.message : 'Erreur réseau' };
   }
 }
+
+export const trackAnalyticsEvent = trackLiveEvent;

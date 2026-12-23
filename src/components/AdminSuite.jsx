@@ -31,6 +31,7 @@ import AdminImageAiStudio from './admin/AdminImageAiStudio.jsx';
 import AdminGrowthMarketingPanel from './admin/AdminGrowthMarketingPanel.jsx';
 import AdminEarnAffiliatePanel from './admin/AdminEarnAffiliatePanel.jsx';
 import AdminApiIntegrationsHub from './admin/AdminApiIntegrationsHub.jsx';
+import AdminMissingDomainsAndStorefrontV15_6 from './admin/AdminMissingDomainsAndStorefrontV15_6.jsx';
 import AdminLiveAnalyticsPanel from './admin/AdminLiveAnalyticsPanel.jsx';
 
 const GROUPS = [
@@ -91,6 +92,7 @@ const GROUPS = [
     [
       ['growth', '22. Marketing, Ads & Growth Center'],
       ['studio_cms', '23. CMS, SEO & Landing Page Builder'],
+      ['storefront_v15_live', '23b. Storefront V15 Live Manager (Vitrine & pg_trgm)'],
       ['studio_ai_gov', '24. AI Governance & Automation Center'],
       ['eule', '24b. Traduction EULE & Multilingue'],
     ],
@@ -869,7 +871,19 @@ export default function AdminSuite({ products = [], setProducts, onExit, onClose
             activeRole={activeRole}
             addLog={addLog}
           />
-        </main>
+        
+          {/* V15_6_MISSING_DOMAINS_AND_STOREFRONT */}
+          {['v6_finance_adv', 'v6_subs_monet', 'growth', 'v11_audit_security', 'v6_audit', 'storefront_v15_live'].includes(sec) && (
+            <AdminMissingDomainsAndStorefrontV15_6
+              sec={sec}
+              products={typeof products !== 'undefined' ? products : []}
+              orders={typeof orders !== 'undefined' ? orders : []}
+              logs={typeof logs !== 'undefined' ? logs : []}
+              addLog={typeof addLog === 'function' ? addLog : undefined}
+              onNavigate={(target) => (typeof setSec === 'function' ? setSec(target) : setSecState(target))}
+            />
+          )}
+</main>
         {showContextV14 && <div style={{ width: 290, flexShrink: 0, padding: '12px 12px 12px 0' }}><AdminContextPanelV14 activeSec={sec} onNavigate={setSec} darkMode={darkModeV14} /></div>}
       </div>
 

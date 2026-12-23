@@ -1,0 +1,44 @@
+/* EQUIPMALL V15.6 — Fix mise en page mobile Admin Control Center + Palette 8 tokens */
+.eqm-adm-shell {
+  background: #f4f3f8 !important;
+  color: #191625 !important;
+}
+
+.eqm-adm-topbar {
+  background: linear-gradient(135deg, #30106b 0%, #5422a5 100%) !important;
+  border-bottom: 2.5px solid #f36b16 !important;
+  height: auto !important;
+  min-height: 56px !important;
+  padding: 8px 12px !important;
+  flex-wrap: wrap !important;
+  gap: 8px !important;
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 950 !important;
+}
+
+.eqm-adm-topbar > * {
+  max-width: 100% !important;
+}
+
+.eqm-adm-sidebar {
+  background: linear-gradient(180deg, #1f0a47 0%, #30106b 100%) !important;
+  border-right: 1px solid rgba(255, 255, 255, 0.12) !important;
+}
+
+.eqm-adm-main {
+  padding: 14px 12px 48px !important;
+  position: relative !important;
+  z-index: 1 !important;
+}
+
+.eqm-card {
+  background: #ffffff !important;
+  border: 1px solid #e3e0ee !important;
+  color: #191625 !important;
+}
+
+.eqm-card-hero {
+  background: linear-gradient(135deg, #30106b 0%, #5422a5 100%) !important;
+  border-bottom: 3px solid #f36b16 !important;
+}
