@@ -851,12 +851,7 @@ export default function AdminSuite({ products = [], setProducts, onExit, onClose
           {sec === 'enterprise_data_quality' && <AdminEnterpriseToolsV13_1 initialSection="data_quality" />}
           {sec === 'enterprise_simulations' && <AdminEnterpriseToolsV13_1 initialSection="simulations" />}
           {sec === 'enterprise_recette' && <AdminEnterpriseToolsV13_1 initialSection="recette" />}
-                    {sec === 'live_analytics' && <AdminLiveAnalyticsPanel />}
           {sec === 'api_hub' && <AdminApiIntegrationsHub />}
-          {sec === 'server_ops_10' && <AdminServerOperationsCenter />}
-          {sec === 'enterprise_approvals_4eyes' && <AdminEnterpriseToolsV13_1 initialSection="approvals" />}
-          {sec === 'enterprise_data_quality' && <AdminEnterpriseToolsV13_1 initialSection="data_quality" />}
-          {sec === 'enterprise_simulations' && <AdminEnterpriseToolsV13_1 initialSection="simulations" />}
           {sec === 'studio_forms' && <AdminPremiumStudiosV14 initialStudio="forms" darkMode={darkModeV14} />}
           {sec === 'studio_rules' && <AdminPremiumStudiosV14 initialStudio="rules" darkMode={darkModeV14} />}
           {sec === 'studio_workflows' && <AdminPremiumStudiosV14 initialStudio="workflows" darkMode={darkModeV14} />}

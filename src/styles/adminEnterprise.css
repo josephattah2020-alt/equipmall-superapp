@@ -239,3 +239,10 @@
   margin-bottom: 4px;
   user-select: none;
 }
+
+/* V14_MOBILE_TOP_OFFSET */
+@media (max-width: 920px) {
+  .eqm-adm-main {
+    padding-top: 56px !important;
+  }
+}
