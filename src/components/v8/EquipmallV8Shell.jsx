@@ -2,7 +2,6 @@ import NetworkStatusBannerV15 from './NetworkStatusBannerV15.jsx';
 import ToolsAndAlertsSheetV15 from './ToolsAndAlertsSheetV15.jsx';
 import AdaptiveProfileShortcutsV15 from './AdaptiveProfileShortcutsV15.jsx';
 import UniversalSearchV15 from './UniversalSearchV15.jsx';
-import '../../styles/v15AdaptiveCommerce.css';
 import QuickUxControlCenter from './QuickUxControlCenter.jsx';
 import '../../styles/v14PremiumUx.css';
 import React, { Component, lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';

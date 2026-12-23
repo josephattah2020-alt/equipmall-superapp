@@ -3,7 +3,7 @@
    Regle stricte : les donnees de stock, prix et API Supabase sont Network-Only.
    Seule la coquille applicative (assets statiques hashés, icones) est mise en cache.
    ============================================================================ */
-const SHELL_CACHE = 'eqm15-shell-v1';
+const SHELL_CACHE = 'eqm15-shell-v2';
 const SHELL_ASSETS = ['/', '/manifest.webmanifest', '/favicon.png', '/icons/icon-192.png'];
 
 self.addEventListener('install', (event) => {
