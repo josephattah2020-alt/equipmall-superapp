@@ -2,7 +2,23 @@ import React, { useState } from 'react';
 import { submitLoiToCloud } from '../../services/socialCatalogFeedEngine';
 import SuperAppCloudCheckoutWidget from './SuperAppCloudCheckoutWidget.jsx';
 
-const fmt = (n) => `${Math.round(Number(n || 0)).toLocaleString('fr-FR')} FCFA`;
+const EQM_MOQ_RATES = {
+  XOF: 1, FCFA: 1, XAF: 1, KMF: 0.75,
+  EUR: 1 / 655.957, USD: 1 / 605, GBP: 1 / 765, CHF: 1 / 690, CAD: 1 / 435,
+  GHS: 15.5 / 605, NGN: 1620 / 605, GMD: 70 / 605, GNF: 8600 / 605,
+  SLE: 22.6 / 605, LRD: 192 / 605, CVE: 102 / 605, MRU: 39.8 / 605,
+  MAD: 9.9 / 605, DZD: 134 / 605, TND: 3.1 / 605, EGP: 49 / 605, CNY: 7.25 / 605,
+};
+const formatMoqCurrency = (valXof) => {
+  let cur = 'XOF';
+  try { cur = (localStorage.getItem('eqm_v89_currency') || 'XOF').toUpperCase(); } catch {}
+  const rate = EQM_MOQ_RATES[cur] || 1;
+  const raw = Number(valXof || 0) * rate;
+  const label = cur === 'XOF' || cur === 'XAF' ? 'FCFA' : cur;
+  const decimals = ['EUR', 'USD', 'GBP', 'CHF', 'CAD', 'GHS'].includes(cur) && raw < 1000 ? 2 : 0;
+  return `${raw.toLocaleString('fr-FR', { minimumFractionDigits: decimals, maximumFractionDigits: decimals })} ${label}`;
+};
+const fmt = formatMoqCurrency;
 
 export default function AlibabaMoqTradeBox({ product, onToast }) {
   const basePrice = Number(product?.priceXof || product?.price || product?.offers?.[0]?.priceXof || 0);
