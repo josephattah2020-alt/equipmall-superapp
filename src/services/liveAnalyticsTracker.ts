@@ -142,7 +142,7 @@ export async function trackLiveEvent(input: LiveAnalyticsEventInput): Promise<vo
       metadata: input.metadata || {},
     };
 
-    await fetch(`${cfg.url}/rest/v1/live_analytics_events`, {
+    await fetch(`${cfg.url}/rest/v1/site_analytics_events`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -166,7 +166,7 @@ export async function fetchLiveAnalyticsSummary(days = 30): Promise<{
   const cfg = getSupabaseConfig();
   if (!cfg) return { ok: false, error: 'VITE_SUPABASE_URL / VITE_SUPABASE_ANON_KEY manquants.' };
   try {
-    const res = await fetch(`${cfg.url}/rest/v1/rpc/get_live_analytics_summary`, {
+    const res = await fetch(`${cfg.url}/rest/v1/rpc/get_equipmall_live_analytics`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
