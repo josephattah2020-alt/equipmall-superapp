@@ -1,0 +1,544 @@
+/* ============================================================================
+   EQUIPMALL V14.2 — PREMIUM ADAPTIVE MARKETPLACE UI
+   Mobile-first, carrousels glissants gauche-droite, tiroirs haut-bas,
+   Bottom Sheets, signalement visuel clair, zero debordement horizontal.
+   ============================================================================ */
+
+:root {
+  --eqm14-navy: #0b1120;
+  --eqm14-indigo: #1e1b4b;
+  --eqm14-indigo-mid: #312e81;
+  --eqm14-orange: #ea580c;
+  --eqm14-orange-soft: #fff7ed;
+  --eqm14-emerald: #10b981;
+  --eqm14-bg: #f8fafc;
+  --eqm14-surface: #ffffff;
+  --eqm14-border: #e2e8f0;
+  --eqm14-text: #0f172a;
+  --eqm14-muted: #64748b;
+  --eqm14-shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+  --eqm14-shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+  --eqm14-shadow-hero: 0 12px 32px rgba(11, 17, 32, 0.22);
+}
+
+/* 0. ANTI-OVERFLOW GLOBAL */
+html,
+body,
+.eqm8-root,
+.eqm8-main {
+  max-width: 100%;
+  overflow-x: clip !important;
+  box-sizing: border-box;
+}
+
+.eqm8-root {
+  background: var(--eqm14-bg) !important;
+  color: var(--eqm14-text) !important;
+}
+
+.eqm8-root *,
+.eqm8-root *::before,
+.eqm8-root *::after {
+  box-sizing: border-box;
+}
+
+/* 1. HEADER COMPACT & ZERO COUPURE */
+.eqm8-header {
+  background: linear-gradient(180deg, #0b1120 0%, #111827 100%) !important;
+  border-bottom: 1.5px solid rgba(234, 88, 12, 0.72) !important;
+  box-shadow: 0 6px 20px rgba(11, 17, 32, 0.26) !important;
+}
+
+.eqm8-header-inner {
+  padding: 8px 10px !important;
+  gap: 6px !important;
+}
+
+.eqm8-header-top {
+  gap: 8px !important;
+  min-width: 0;
+}
+
+.eqm8-header-actions {
+  display: flex !important;
+  align-items: center !important;
+  gap: 5px !important;
+  overflow-x: auto !important;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  max-width: 100%;
+  padding-bottom: 1px;
+}
+
+.eqm8-header-actions::-webkit-scrollbar {
+  display: none;
+}
+
+.eqm8-header-actions > * {
+  flex-shrink: 0 !important;
+}
+
+/* Ligne controles (Pays / /tg / XOF / FR) sur 1 seule ligne glissante fluide */
+.eqm8-header-controls {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  gap: 6px !important;
+  overflow-x: auto !important;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 1px;
+}
+
+.eqm8-header-controls::-webkit-scrollbar {
+  display: none;
+}
+
+.eqm8-header-controls > * {
+  flex-shrink: 0 !important;
+}
+
+.eqm8-select-dark {
+  height: 32px !important;
+  font-size: 11.5px !important;
+  border-radius: 10px !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+}
+
+/* 2. BARRE PERSONAS EN RAIL GLISSANT GAUCHE-DROITE (1 LIGNE PROPRE) */
+.eqm8-persona-bar {
+  background: var(--eqm14-surface) !important;
+  border-bottom: 1px solid var(--eqm14-border) !important;
+  padding: 7px 10px !important;
+}
+
+.eqm8-persona-inner {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  overflow-x: auto !important;
+  scroll-snap-type: x proximity;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  gap: 6px !important;
+  background: #f1f5f9 !important;
+  padding: 4px !important;
+  border-radius: 13px !important;
+}
+
+.eqm8-persona-inner::-webkit-scrollbar {
+  display: none;
+}
+
+.eqm8-persona-btn {
+  flex: 0 0 auto !important;
+  scroll-snap-align: start;
+  padding: 7px 12px !important;
+  border-radius: 9px !important;
+  font-size: 11.5px !important;
+  font-weight: 700 !important;
+  white-space: nowrap !important;
+  transition: background 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.eqm8-persona-btn.active {
+  background: #ffffff !important;
+  color: var(--eqm14-indigo) !important;
+  box-shadow: 0 2px 8px rgba(30, 27, 75, 0.12) !important;
+}
+
+/* 3. HERO RECHERCHE PREMIUM — ZERO DEBORDEMENT + DOUBLE CROIX SUPPRIMEE */
+.eqm8-hero {
+  position: relative;
+  overflow: hidden !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  background: radial-gradient(circle at 88% 12%, rgba(234, 88, 12, 0.22), transparent 46%),
+    linear-gradient(135deg, #0f172a 0%, #1e1b4b 54%, #312e81 100%) !important;
+  border: 1px solid rgba(199, 210, 254, 0.18) !important;
+  border-radius: 20px !important;
+  padding: 16px 14px !important;
+  box-shadow: var(--eqm14-shadow-hero) !important;
+}
+
+.eqm8-hero-title {
+  font-size: clamp(16.5px, 4.4vw, 22px) !important;
+  line-height: 1.2 !important;
+  letter-spacing: -0.02em !important;
+  word-break: break-word;
+}
+
+.eqm8-hero-sub {
+  font-size: 12px !important;
+  color: #cbd5e1 !important;
+  line-height: 1.4 !important;
+}
+
+.eqm8-search-box {
+  width: 100% !important;
+  max-width: 100% !important;
+  overflow: hidden !important;
+  background: #ffffff !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.9) !important;
+  border-radius: 14px !important;
+  padding: 4px 4px 4px 11px !important;
+  gap: 6px !important;
+  box-shadow: 0 6px 18px rgba(11, 17, 32, 0.18) !important;
+}
+
+.eqm8-search-box input[type='search'] {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  width: 100% !important;
+  font-size: 13.5px !important;
+}
+
+/* Supprimer la double croix native Chrome/Android */
+.eqm8-search-box input[type='search']::-webkit-search-cancel-button,
+.eqm8-search-box input[type='search']::-webkit-search-decoration {
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  display: none !important;
+}
+
+.eqm8-search-btn {
+  flex-shrink: 0 !important;
+  padding: 9px 14px !important;
+  border-radius: 10px !important;
+  background: linear-gradient(135deg, #ea580c 0%, #f97316 100%) !important;
+  color: #ffffff !important;
+  font-size: 12.5px !important;
+  font-weight: 800 !important;
+  box-shadow: 0 4px 12px rgba(234, 88, 12, 0.34) !important;
+  white-space: nowrap !important;
+}
+
+.eqm8-universe-row {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 6px !important;
+  width: 100% !important;
+}
+
+.eqm8-uni-pill {
+  min-width: 0 !important;
+  padding: 7px 6px !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  border-radius: 10px !important;
+  text-overflow: ellipsis !important;
+  transition: all 0.15s ease;
+}
+
+.eqm8-uni-pill.active {
+  background: #0b1120 !important;
+  border-color: rgba(255, 255, 255, 0.35) !important;
+  color: #ffffff !important;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.22);
+}
+
+/* 4. SIGNALEMENT VISUEL DE GLISSEMENT (BADGE + FLECHES) */
+.eqm14-sec-head-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.eqm14-swipe-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: #eef2ff;
+  color: #3730a3;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+@keyframes eqm14NudgeX {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(3px); }
+}
+
+.eqm14-swipe-hint .eqm14-arrow {
+  display: inline-block;
+  animation: eqm14NudgeX 1.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eqm14-swipe-hint .eqm14-arrow {
+    animation: none;
+  }
+}
+
+/* 5. CARROUSEL HORIZONTAL MARKETPLACES (MOBILE SNAP + PEEK CARTE SUIVANTE) */
+@media (max-width: 899px) {
+  .eqm8-mkt-grid {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 10px !important;
+    padding: 4px 2px 8px !important;
+    margin: 0 -2px !important;
+  }
+
+  .eqm8-mkt-grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .eqm8-mkt-card {
+    flex: 0 0 184px !important;
+    scroll-snap-align: start;
+    min-height: 74px;
+    padding: 12px 11px !important;
+    border-radius: 16px !important;
+    border: 1px solid var(--eqm14-border) !important;
+    background: var(--eqm14-surface) !important;
+    box-shadow: var(--eqm14-shadow-sm) !important;
+    align-items: flex-start !important;
+    transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+}
+
+@media (min-width: 900px) {
+  .eqm8-mkt-grid {
+    display: grid !important;
+    grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+  }
+}
+
+.eqm8-mkt-card:active {
+  transform: scale(0.98);
+}
+
+.eqm8-mkt-card.active {
+  border-color: var(--eqm14-indigo-mid) !important;
+  background: linear-gradient(180deg, #eef2ff 0%, #ffffff 100%) !important;
+  box-shadow: 0 6px 18px rgba(49, 46, 129, 0.14) !important;
+}
+
+.eqm8-mkt-icon {
+  flex-shrink: 0 !important;
+  width: 38px !important;
+  height: 38px !important;
+  border-radius: 12px !important;
+  background: #eef2ff !important;
+  color: #3730a3 !important;
+}
+
+.eqm8-mkt-card.active .eqm8-mkt-icon {
+  background: #312e81 !important;
+  color: #ffffff !important;
+}
+
+/* Titres complets sans troncature agressive sur les cartes marketplace */
+.eqm8-mkt-title-full {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1.25;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  white-space: normal !important;
+}
+
+/* 6. CARROUSEL HORIZONTAL SERVICES & OUTILS CLES (FINI LA 5E CARTE ORPHELINE) */
+@media (max-width: 899px) {
+  .eqm8-pro-grid {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 10px !important;
+    padding: 4px 2px 8px !important;
+  }
+
+  .eqm8-pro-grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .eqm8-pro-card {
+    flex: 0 0 206px !important;
+    scroll-snap-align: start;
+    min-height: 86px;
+    align-content: start;
+  }
+}
+
+@media (min-width: 900px) {
+  .eqm8-pro-grid {
+    display: grid !important;
+    grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+  }
+}
+
+.eqm8-pro-card {
+  position: relative;
+  overflow: hidden;
+  background: var(--eqm14-surface) !important;
+  border: 1px solid var(--eqm14-border) !important;
+  border-top: 3px solid #312e81 !important;
+  border-radius: 16px !important;
+  padding: 12px 13px !important;
+  box-shadow: var(--eqm14-shadow-sm) !important;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.eqm8-pro-card.accent {
+  border-top-color: var(--eqm14-orange) !important;
+  background: linear-gradient(180deg, #fffaf5 0%, #ffffff 100%) !important;
+}
+
+.eqm8-pro-card:hover {
+  box-shadow: var(--eqm14-shadow-md) !important;
+}
+
+/* 7. BARRE DE NAVIGATION INFERIEURE — UN SEUL ETAT ACTIF SANS AMBIGUITE */
+.eqm8-bottom-nav {
+  background: rgba(255, 255, 255, 0.94) !important;
+  backdrop-filter: blur(16px) !important;
+  -webkit-backdrop-filter: blur(16px) !important;
+  border-top: 1px solid rgba(226, 232, 240, 0.9) !important;
+  box-shadow: 0 -6px 24px rgba(15, 23, 42, 0.08) !important;
+  padding: 6px 6px calc(8px + env(safe-area-inset-bottom, 0px)) !important;
+}
+
+.eqm8-nav-btn {
+  position: relative;
+  color: #64748b !important;
+  background: transparent !important;
+  border-radius: 12px !important;
+  padding: 6px 4px !important;
+  transition: color 0.15s ease, background 0.15s ease;
+}
+
+.eqm8-nav-btn.active {
+  color: var(--eqm14-orange) !important;
+  background: var(--eqm14-orange-soft) !important;
+  font-weight: 800 !important;
+}
+
+.eqm8-nav-btn.active::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 24%;
+  right: 24%;
+  height: 2.5px;
+  border-radius: 999px;
+  background: var(--eqm14-orange);
+}
+
+/* 8. POINT VERT PULSANT PORTAIL ACTIF */
+@keyframes eqm14PulseDot {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.65); }
+  50% { box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
+}
+
+.eqm14-live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: #10b981;
+  display: inline-block;
+  animation: eqm14PulseDot 2s infinite;
+}
+
+/* 9. BOTTOM SHEET COULISSANT DEPUIS LE BAS + BOUTON FLOTTANT CONTROLES */
+.eqm14-fab-ux {
+  position: fixed;
+  right: 12px;
+  bottom: 76px;
+  z-index: 580;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 13px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: linear-gradient(135deg, #0b1120 0%, #312e81 100%);
+  color: #ffffff;
+  font-size: 11.5px;
+  font-weight: 800;
+  box-shadow: 0 10px 24px rgba(11, 17, 32, 0.32);
+  cursor: pointer;
+}
+
+.eqm14-fab-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: #ea580c;
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 900;
+}
+
+.eqm14-sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 950;
+  background: rgba(11, 17, 32, 0.54);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+@keyframes eqm14SlideUp {
+  from { transform: translateY(100%); opacity: 0.7; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.eqm14-sheet-panel {
+  width: 100%;
+  max-width: 560px;
+  max-height: 82dvh;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  background: #ffffff;
+  border-radius: 24px 24px 0 0;
+  padding: 10px 16px calc(22px + env(safe-area-inset-bottom, 0px));
+  box-shadow: 0 -14px 40px rgba(11, 17, 32, 0.25);
+  animation: eqm14SlideUp 0.22s ease-out;
+}
+
+.eqm14-sheet-handle {
+  width: 44px;
+  height: 4.5px;
+  border-radius: 999px;
+  background: #cbd5e1;
+  margin: 0 auto 12px;
+}
+
+/* 10. MODE COMPACT (OPTION UTILISATEUR) */
+body.eqm14-compact .eqm8-hero {
+  padding: 12px 12px !important;
+  gap: 8px !important;
+}
+
+body.eqm14-compact .eqm8-mkt-card {
+  padding: 9px 10px !important;
+  min-height: 62px !important;
+}
+
+body.eqm14-compact .eqm8-pro-card {
+  padding: 9px 11px !important;
+  min-height: 72px !important;
+}

@@ -1,3 +1,5 @@
+import QuickUxControlCenter from './QuickUxControlCenter.jsx';
+import '../../styles/v14PremiumUx.css';
 import React, { Component, lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import '../../styles/v8Flagship.css';
 import {
@@ -1887,7 +1889,10 @@ export default function EquipmallV8Shell({
             {/* EXPLORER LES MARKETPLACES */}
             <section style={{ display: 'grid', gap: 10 }}>
               <div className="eqm8-sec-head">
-                <h2 className="eqm8-sec-title">{tV8(activeLang, 'exploreMarkets')}</h2>
+                <div className="eqm14-sec-head-meta">
+                  <h2 className="eqm8-sec-title">{tV8(activeLang, 'exploreMarkets')}</h2>
+                  <span className="eqm14-swipe-hint">Glisser <span className="eqm14-arrow">→</span></span>
+                </div>
                 <button
                   type="button"
                   className="eqm8-link-btn"
@@ -1912,7 +1917,7 @@ export default function EquipmallV8Shell({
                         <Icon name={MKT_ICON_MAP[m.slug] || 'grid'} size={18} />
                       </div>
                       <div style={{ minWidth: 0 }}>
-                        <div style={{ fontSize: 12.5, fontWeight: 800, color: '#0f172a', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                        <div className="eqm8-mkt-title-full">
                           {m.shortLabel}
                         </div>
                         <div style={{ fontSize: 11, color: '#64748b', marginTop: 1 }}>
@@ -1927,7 +1932,10 @@ export default function EquipmallV8Shell({
 
             {/* RACCOURCIS SERVICES ÉCOSYSTÈME V3.0 */}
             <section style={{ display: 'grid', gap: 10 }}>
-              <h2 className="eqm8-sec-title">{tV8(activeLang, 'servicesTitle')}</h2>
+              <div className="eqm8-sec-head">
+                <h2 className="eqm8-sec-title">{tV8(activeLang, 'servicesTitle')}</h2>
+                <span className="eqm14-swipe-hint">Glisser <span className="eqm14-arrow">→</span></span>
+              </div>
               <div className="eqm8-pro-grid">
                 <button type="button" className="eqm8-pro-card accent" onClick={() => setTab('directory')}>
                   <div style={{ fontSize: 13, fontWeight: 800, color: '#1e1b4b' }}>Annuaire Pro</div>
@@ -3535,6 +3543,19 @@ export default function EquipmallV8Shell({
       )}
 
       {/* 7. BARRE DE NAVIGATION MOBILE FIXE (5 PILIERS V3.0) */}
+      <QuickUxControlCenter
+        activeCountry={activeCountryObj}
+        currency={currency}
+        totalCartQty={totalCartQty}
+        offerModeFilter={offerModeFilter}
+        onSelectOfferMode={(mode) => setOfferModeFilter(mode)}
+        onNavigateTab={(t) => {
+          setTab(t);
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }}
+        onResetFilters={resetAllFilters}
+      />
+
       <nav className="eqm8-bottom-nav" aria-label="Navigation principale">
         <button type="button" className={`eqm8-nav-btn ${tab === 'home' ? 'active' : ''}`} onClick={() => { setTab('home'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>
           <Icon name="home" size={18} />
@@ -3549,10 +3570,9 @@ export default function EquipmallV8Shell({
           className={`eqm8-nav-btn ${showTradeMessenger ? 'active' : ''}`}
           onClick={() => setShowTradeMessenger(true)}
           aria-label="Messagerie B2B EQUIPMALL"
-          style={{ position: 'relative', background: '#fff7ed', borderRadius: 16, padding: '4px 10px', color: '#EA580C', fontWeight: 900 }}
         >
-          <span style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: 30, height: 26, borderRadius: 9, background: '#EA580C', color: '#fff', fontSize: 15, boxShadow: '0 4px 10px rgba(234,88,12,0.35)' }}>💬</span>
-          <span style={{ color: '#EA580C', fontWeight: 900 }}>Messages</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          <span>Messages</span>
         </button>
         <button type="button" className={`eqm8-nav-btn ${tab === 'elivret' ? 'active' : ''}`} onClick={() => { setTab('elivret'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>
           <Icon name="wallet" size={18} />
