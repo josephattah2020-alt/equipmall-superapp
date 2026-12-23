@@ -1,3 +1,4 @@
+import NetworkStatusBannerV15 from './NetworkStatusBannerV15.jsx';
 import ToolsAndAlertsSheetV15 from './ToolsAndAlertsSheetV15.jsx';
 import AdaptiveProfileShortcutsV15 from './AdaptiveProfileShortcutsV15.jsx';
 import UniversalSearchV15 from './UniversalSearchV15.jsx';
@@ -1480,6 +1481,7 @@ export default function EquipmallV8Shell({
   return (
     <div className="eqm8-root" dir={isRtlLang(activeLang) ? "rtl" : "ltr"}>
       {/* 1. HEADER FLAGSHIP V8.9 — Zéro chevauchement mobile + 249 Pays + Devises + 12 Langues & EULE */}
+      <NetworkStatusBannerV15 />
       <header className="eqm8-header">
         <div className="eqm8-header-inner">
           <div className="eqm8-header-top">
