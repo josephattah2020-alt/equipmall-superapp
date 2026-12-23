@@ -205,7 +205,7 @@ class SafeBoundary extends Component {
                 this.setState({ hasError: false });
                 this.props.onReset?.();
               }}
-              style={{ padding: '7px 12px', borderRadius: 9, border: 'none', background: '#4f46e5', color: '#fff', fontWeight: 700, cursor: 'pointer' }}
+              style={{ padding: '7px 12px', borderRadius: 9, border: 'none', background: '#5422A5', color: '#fff', fontWeight: 700, cursor: 'pointer' }}
             >
               Recharger le module
             </button>
@@ -2288,7 +2288,7 @@ export default function EquipmallV8Shell({
                     <button
                       type="button"
                       onClick={() => setTab('rfq')}
-                      style={{ padding: '8px 14px', borderRadius: 10, border: 'none', background: '#4f46e5', color: '#fff', fontSize: 12, fontWeight: 700, cursor: 'pointer' }}
+                      style={{ padding: '8px 14px', borderRadius: 10, border: 'none', background: '#5422A5', color: '#fff', fontSize: 12, fontWeight: 700, cursor: 'pointer' }}
                     >
                       Demander un sourcing / devis
                     </button>
@@ -2334,7 +2334,7 @@ export default function EquipmallV8Shell({
                             className="eqm8-prod-media"
                             style={
                               prod.marketplaceSlug && !['products', 'industrial'].includes(prod.marketplaceSlug)
-                                ? { padding: 0, overflow: 'hidden', background: '#0f172a' }
+                                ? { padding: 0, overflow: 'hidden', background: '#30106B' }
                                 : undefined
                             }
                           >
@@ -2505,7 +2505,7 @@ export default function EquipmallV8Shell({
                                   <button
                                     type="button"
                                     onClick={() => handleAddOfferToCart(prod, primary)}
-                                    style={{ padding: '6px 6px', borderRadius: 8, border: 'none', background: '#4f46e5', color: '#fff', fontSize: 11, fontWeight: 800, cursor: 'pointer' }}
+                                    style={{ padding: '6px 6px', borderRadius: 8, border: 'none', background: '#5422A5', color: '#fff', fontSize: 11, fontWeight: 800, cursor: 'pointer' }}
                                   >
                                     {vCfg ? vCfg.primaryCta : tV8(activeLang, 'addToCart')}
                                   </button>
@@ -2517,7 +2517,7 @@ export default function EquipmallV8Shell({
                                       setTab('rfq');
                                       window.scrollTo({ top: 0, behavior: 'smooth' });
                                     }}
-                                    style={{ padding: '6px 6px', borderRadius: 8, border: 'none', background: '#0f172a', color: '#fff', fontSize: 11, fontWeight: 800, cursor: 'pointer' }}
+                                    style={{ padding: '6px 6px', borderRadius: 8, border: 'none', background: '#30106B', color: '#fff', fontSize: 11, fontWeight: 800, cursor: 'pointer' }}
                                   >
                                     {vCfg ? vCfg.primaryCta : tV8(activeLang, 'quoteLoi')}
                                   </button>
@@ -3301,7 +3301,7 @@ export default function EquipmallV8Shell({
             style={{ width: '100%', maxWidth: 460, background: '#fff', borderRadius: 18, overflow: 'hidden', boxShadow: '0 20px 50px rgba(15,23,42,0.3)', display: 'flex', flexDirection: 'column', maxHeight: '82vh' }}
             onClick={(e) => e.stopPropagation()}
           >
-            <div style={{ background: '#0f172a', color: '#fff', padding: '12px 14px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 10 }}>
+            <div style={{ background: '#30106B', color: '#fff', padding: '12px 14px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 10 }}>
               <div style={{ minWidth: 0 }}>
                 <div style={{ fontSize: 13, fontWeight: 800, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                   💬 Chat Direct · {chatProduct.name}
@@ -3380,7 +3380,7 @@ export default function EquipmallV8Shell({
                 />
                 <button
                   type="submit"
-                  style={{ padding: '8px 13px', borderRadius: 10, border: 'none', background: '#4f46e5', color: '#fff', fontSize: 12, fontWeight: 800, cursor: 'pointer' }}
+                  style={{ padding: '8px 13px', borderRadius: 10, border: 'none', background: '#5422A5', color: '#fff', fontSize: 12, fontWeight: 800, cursor: 'pointer' }}
                 >
                   Envoyer
                 </button>
@@ -3414,7 +3414,7 @@ export default function EquipmallV8Shell({
 
       {/* 5b. BANDEAU RGPD / CONFORMITÉ UEMOA */}
       {v9Flags.rgpdBanner && !rgpdAccepted && (
-        <div style={{ position: 'fixed', bottom: 72, left: 12, right: 12, maxWidth: 680, margin: '0 auto', zIndex: 550, background: '#0f172a', color: '#f8fafc', padding: '10px 14px', borderRadius: 13, border: '1px solid #334155', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10, flexWrap: 'wrap', fontSize: 12, boxShadow: '0 10px 25px rgba(0,0,0,0.35)' }}>
+        <div style={{ position: 'fixed', bottom: 72, left: 12, right: 12, maxWidth: 680, margin: '0 auto', zIndex: 550, background: '#30106B', color: '#f8fafc', padding: '10px 14px', borderRadius: 13, border: '1px solid #334155', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10, flexWrap: 'wrap', fontSize: 12, boxShadow: '0 10px 25px rgba(0,0,0,0.35)' }}>
           <span>🛡️ Conformité RGPD & UEMOA : EQUIPMALL utilise le stockage local sécurisé pour votre panier, pays, devise et séquestre MTCN.</span>
           <button
             type="button"
@@ -3422,7 +3422,7 @@ export default function EquipmallV8Shell({
               try { localStorage.setItem('eqm_v9_rgpd_ok', '1'); } catch {}
               setRgpdAccepted(true);
             }}
-            style={{ padding: '6px 12px', borderRadius: 8, border: 'none', background: '#6d28d9', color: '#fff', fontWeight: 800, cursor: 'pointer' }}
+            style={{ padding: '6px 12px', borderRadius: 8, border: 'none', background: '#5422A5', color: '#fff', fontWeight: 800, cursor: 'pointer' }}
           >
             Accepter
           </button>
@@ -3594,7 +3594,7 @@ export default function EquipmallV8Shell({
                 overflow: 'hidden',
               }}
             >
-              <div style={{ position: 'relative', height: 210, background: '#0f172a' }}>
+              <div style={{ position: 'relative', height: 210, background: '#30106B' }}>
                 <img
                   src={termsModalProd.image}
                   alt={termsModalProd.name}

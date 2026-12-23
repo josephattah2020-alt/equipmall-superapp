@@ -459,38 +459,66 @@ body,
   color: var(--v15-indigo);
 }
 
-/* V15_2_CONTRAST_AND_HEADER_FIX */
-.eqm8-root {
-  background: #e9eef5 !important;
-  color: #0f172a !important;
+/* V15_5_OFFICIAL_BRAND_PALETTE */
+:root {
+  --eqm-royal: #30106b;
+  --eqm-electric: #5422a5;
+  --eqm-orange: #f36b16;
+  --eqm-amber: #ff9a36;
+  --eqm-white: #ffffff;
+  --eqm-bg: #f4f3f8;
+  --eqm-charcoal: #191625;
+  --eqm-slate: #777383;
+  --eqm-border: #e3e0ee;
+  --eqm-violet: #30106b !important;
+  --eqm-violet-bright: #5422a5 !important;
+  --eqm-accent: #f36b16 !important;
+  --eqm-hero-from: #30106b !important;
+  --eqm-hero-mid: #5422a5 !important;
+  --eqm-hero-to: #5422a5 !important;
+  --v15-bg: #f4f3f8;
+  --v15-surface: #ffffff;
+  --v15-surface-soft: #f4f3f8;
+  --v15-border: #e3e0ee;
+  --v15-text: #191625;
+  --v15-muted: #777383;
+  --v15-indigo: #30106b;
+  --v15-indigo-soft: #f0ecfa;
+  --v15-orange: #f36b16;
+  --v15-orange-soft: #fff4ec;
 }
 
+/* Fond & typographie globaux */
+.eqm8-root {
+  background: var(--eqm-bg) !important;
+  color: var(--eqm-charcoal) !important;
+}
+
+/* Header Royal Purple -> Electric Violet + filet Signature Orange */
 .eqm8-header {
-  background: linear-gradient(180deg, #0f172a 0%, #172038 100%) !important;
+  background: linear-gradient(135deg, #30106b 0%, #5422a5 100%) !important;
   color: #ffffff !important;
-  border-bottom: 2px solid #ea580c !important;
-  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.25) !important;
+  border-bottom: 2.5px solid #f36b16 !important;
+  box-shadow: 0 6px 20px rgba(48, 16, 107, 0.28) !important;
 }
 
 .v15-hdr-icon-btn {
-  background: rgba(255, 255, 255, 0.1) !important;
-  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  background: rgba(255, 255, 255, 0.14) !important;
+  border: 1px solid rgba(255, 255, 255, 0.26) !important;
   color: #ffffff !important;
 }
 
-.eqm8-header .eqm8-header-controls {
-  display: flex !important;
-  flex-wrap: nowrap !important;
-  align-items: center !important;
-  gap: 6px !important;
+.v15-hdr-badge {
+  background: #f36b16 !important;
+  color: #ffffff !important;
 }
 
 .eqm8-header .eqm8-select-dark {
   flex: 0 0 auto !important;
   width: auto !important;
   height: 32px !important;
-  background: rgba(255, 255, 255, 0.12) !important;
-  border: 1px solid rgba(255, 255, 255, 0.24) !important;
+  background: rgba(255, 255, 255, 0.14) !important;
+  border: 1px solid rgba(255, 255, 255, 0.28) !important;
   color: #ffffff !important;
   font-size: 12px !important;
   font-weight: 800 !important;
@@ -498,16 +526,13 @@ body,
 
 .eqm8-header .eqm8-select-dark option,
 .eqm8-header .eqm8-select-dark optgroup {
-  background: #0f172a !important;
+  background: #30106b !important;
   color: #ffffff !important;
 }
 
 .eqm8-header .eqm8-select-country {
   min-width: 126px !important;
   max-width: 155px !important;
-  background: rgba(16, 185, 129, 0.22) !important;
-  border-color: rgba(52, 211, 153, 0.55) !important;
-  color: #ecfdf5 !important;
 }
 
 .eqm8-header .eqm8-select-currency {
@@ -521,149 +546,142 @@ body,
 }
 
 .v15-hdr-tools-btn {
-  background: #ea580c !important;
-  border: 1px solid #fb923c !important;
+  background: linear-gradient(135deg, #f36b16 0%, #ff9a36 100%) !important;
+  border: none !important;
   color: #ffffff !important;
   height: 32px !important;
+  font-weight: 800 !important;
 }
 
-/* Profils strictement sur 1 ligne glissante (fini le bloc 2x2) */
+/* Profils sur 1 ligne glissante */
 .eqm8-persona-bar .eqm8-persona-inner {
   display: flex !important;
   grid-template-columns: none !important;
   flex-wrap: nowrap !important;
   overflow-x: auto !important;
   background: #ffffff !important;
-  border: 1px solid #cbd5e1 !important;
+  border: 1px solid #e3e0ee !important;
 }
 
-/* Cartes nettes et bien contrastees */
+/* Cartes Pure White uniformes */
 .v15-search-card,
-.v15-country-card {
-  background: #ffffff !important;
-  border: 1px solid #cbd5e1 !important;
-  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08) !important;
-}
-
-.v15-search-input-wrap {
-  background: #f1f5f9 !important;
-  border: 1.5px solid #cbd5e1 !important;
-}
-
-.v15-search-submit {
-  background: linear-gradient(135deg, #ea580c 0%, #f97316 100%) !important;
-  color: #ffffff !important;
-  box-shadow: 0 3px 10px rgba(234, 88, 12, 0.3) !important;
-}
-
-.v15-scope-pill {
-  background: #e2e8f0 !important;
-  color: #0f172a !important;
-}
-
-.v15-scope-pill.active {
-  background: #1e1b4b !important;
-  color: #ffffff !important;
-  border-color: #1e1b4b !important;
-}
-
-.v15-kpi-tile {
-  background: #f1f5f9 !important;
-  border: 1px solid #cbd5e1 !important;
-}
-
-/* V15_3_UNIFIED_PALETTE_FULL_PAGE */
-:root {
-  --eqm-violet: #0f172a !important;
-  --eqm-violet-bright: #1e293b !important;
-  --eqm-hero-from: #0f172a !important;
-  --eqm-hero-mid: #1e293b !important;
-  --eqm-hero-to: #334155 !important;
-}
-
-/* Uniformisation des filtres & selecteurs du milieu */
+.v15-country-card,
 .eqm8-filter-box,
 .eqm8-filters-panel,
 .eqm9-shelf-block,
-.eqm8-prod-card {
+.eqm8-prod-card,
+.eqm8-mkt-card,
+.eqm8-pro-card {
   background: #ffffff !important;
-  border: 1px solid #cbd5e1 !important;
-  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.06) !important;
+  border: 1px solid #e3e0ee !important;
+  color: #191625 !important;
+  box-shadow: 0 3px 14px rgba(48, 16, 107, 0.06) !important;
 }
 
-/* Boutons vue (Blocs 2D / Grille / Rail) — Bleu nuit au lieu de violet */
+.v15-search-card,
+.v15-country-card {
+  border-top: 3px solid #30106b !important;
+}
+
+.v15-search-input-wrap {
+  background: #f4f3f8 !important;
+  border: 1.5px solid #d9d4eb !important;
+}
+
+/* Actions prioritaires : Signature Orange -> Amber Orange */
+.v15-search-submit,
+.eqm8-search-btn {
+  background: linear-gradient(135deg, #f36b16 0%, #ff9a36 100%) !important;
+  color: #ffffff !important;
+  border: none !important;
+  box-shadow: 0 4px 12px rgba(243, 107, 22, 0.3) !important;
+}
+
+/* Etats actifs & navigation : Royal Purple -> Electric Violet */
+.v15-scope-pill,
+.v15-adv-chip,
+.v15-kpi-tile {
+  background: #f4f3f8 !important;
+  border: 1px solid #e3e0ee !important;
+  color: #191625 !important;
+}
+
+.v15-scope-pill.active,
+.v15-adv-chip.active,
+.eqm8-persona-btn.active,
 .eqm8-view-btn.active,
 .eqm8-mode-btn.active,
 .eqm8-pill.active,
 .eqm8-chip.active,
+.eqm9-shelf-all-btn,
 button[class*="view"].active {
-  background: #0f172a !important;
-  border-color: #0f172a !important;
+  background: linear-gradient(135deg, #30106b 0%, #5422a5 100%) !important;
+  border-color: #30106b !important;
   color: #ffffff !important;
 }
 
-/* Compteurs sur les categories (Agriculture 59, Construction 16) — Ardoise propre */
-.eqm8-chip span,
-.eqm8-cat-pill span,
-.eqm8-cat-count,
+.v15-kpi-tile.active,
+.eqm8-mkt-card.active {
+  background: #f0ecfa !important;
+  border-color: #5422a5 !important;
+}
+
+/* Icones, liens & badges harmonises */
+.eqm8-mkt-icon,
 .eqm14-swipe-hint,
-.eqm9-shelf-hint {
-  background: #e2e8f0 !important;
-  color: #0f172a !important;
-  border-color: #cbd5e1 !important;
-}
-
-/* Rayons produits (AlibabaShelfBlock) — Fin du violet */
-.eqm9-shelf-title-v96 {
-  color: #0f172a !important;
-}
-
-.eqm9-shelf-badge {
-  background: #fff7ed !important;
-  color: #c2410c !important;
-  border: 1px solid #fed7aa !important;
-}
-
+.eqm9-shelf-hint,
 .eqm9-shelf-drag-handle,
 .eqm9-shelf-mini-btn {
-  background: #f1f5f9 !important;
-  color: #0f172a !important;
-  border: 1px solid #cbd5e1 !important;
-}
-
-.eqm9-shelf-all-btn {
-  background: #0f172a !important;
-  color: #ffffff !important;
-  border: 1px solid #0f172a !important;
-}
-
-.eqm9-shelf-all-btn:hover {
-  background: #ea580c !important;
-  border-color: #ea580c !important;
-}
-
-/* Badges produits (Direct, fournisseur, provenance) — Bleu nuit / Ardoise */
-.eqm8-prod-badge,
-.eqm8-prod-channel,
-.eqm8-mkt-icon {
-  background: #f1f5f9 !important;
-  color: #0f172a !important;
-}
-
-.eqm8-mkt-card.active {
-  border-color: #0f172a !important;
-  background: #f8fafc !important;
+  background: #f0ecfa !important;
+  color: #30106b !important;
+  border: 1px solid #dcd6f2 !important;
 }
 
 .eqm8-mkt-card.active .eqm8-mkt-icon {
-  background: #0f172a !important;
+  background: #30106b !important;
   color: #ffffff !important;
 }
 
+.eqm8-link-btn {
+  color: #5422a5 !important;
+}
+
+.eqm9-shelf-badge {
+  background: #fff4ec !important;
+  color: #f36b16 !important;
+  border: 1px solid #ffd5b8 !important;
+}
+
 .eqm8-pro-card {
-  border-top-color: #0f172a !important;
+  border-top: 3px solid #5422a5 !important;
 }
 
 .eqm8-pro-card.accent {
-  border-top-color: #ea580c !important;
+  border-top: 3px solid #f36b16 !important;
+}
+
+/* Uniformisation des boutons produits (+ Panier / Devis / Soumissionner / Direct) */
+.eqm8-prod-card .eqm8-prod-badge,
+.eqm8-prod-card .eqm8-prod-channel {
+  background: #30106b !important;
+  color: #ffffff !important;
+}
+
+/* Barre inferieure : Signature Orange uniquement sur l'onglet actif */
+.eqm8-bottom-nav {
+  background: rgba(255, 255, 255, 0.96) !important;
+  border-top: 1px solid #e3e0ee !important;
+}
+
+.eqm8-nav-btn {
+  color: #777383 !important;
+}
+
+.eqm8-nav-btn.active {
+  color: #f36b16 !important;
+  background: #fff4ec !important;
+}
+
+.eqm8-nav-btn.active::before {
+  background: #f36b16 !important;
 }
