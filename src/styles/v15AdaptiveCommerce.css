@@ -571,3 +571,99 @@ body,
   background: #f1f5f9 !important;
   border: 1px solid #cbd5e1 !important;
 }
+
+/* V15_3_UNIFIED_PALETTE_FULL_PAGE */
+:root {
+  --eqm-violet: #0f172a !important;
+  --eqm-violet-bright: #1e293b !important;
+  --eqm-hero-from: #0f172a !important;
+  --eqm-hero-mid: #1e293b !important;
+  --eqm-hero-to: #334155 !important;
+}
+
+/* Uniformisation des filtres & selecteurs du milieu */
+.eqm8-filter-box,
+.eqm8-filters-panel,
+.eqm9-shelf-block,
+.eqm8-prod-card {
+  background: #ffffff !important;
+  border: 1px solid #cbd5e1 !important;
+  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.06) !important;
+}
+
+/* Boutons vue (Blocs 2D / Grille / Rail) — Bleu nuit au lieu de violet */
+.eqm8-view-btn.active,
+.eqm8-mode-btn.active,
+.eqm8-pill.active,
+.eqm8-chip.active,
+button[class*="view"].active {
+  background: #0f172a !important;
+  border-color: #0f172a !important;
+  color: #ffffff !important;
+}
+
+/* Compteurs sur les categories (Agriculture 59, Construction 16) — Ardoise propre */
+.eqm8-chip span,
+.eqm8-cat-pill span,
+.eqm8-cat-count,
+.eqm14-swipe-hint,
+.eqm9-shelf-hint {
+  background: #e2e8f0 !important;
+  color: #0f172a !important;
+  border-color: #cbd5e1 !important;
+}
+
+/* Rayons produits (AlibabaShelfBlock) — Fin du violet */
+.eqm9-shelf-title-v96 {
+  color: #0f172a !important;
+}
+
+.eqm9-shelf-badge {
+  background: #fff7ed !important;
+  color: #c2410c !important;
+  border: 1px solid #fed7aa !important;
+}
+
+.eqm9-shelf-drag-handle,
+.eqm9-shelf-mini-btn {
+  background: #f1f5f9 !important;
+  color: #0f172a !important;
+  border: 1px solid #cbd5e1 !important;
+}
+
+.eqm9-shelf-all-btn {
+  background: #0f172a !important;
+  color: #ffffff !important;
+  border: 1px solid #0f172a !important;
+}
+
+.eqm9-shelf-all-btn:hover {
+  background: #ea580c !important;
+  border-color: #ea580c !important;
+}
+
+/* Badges produits (Direct, fournisseur, provenance) — Bleu nuit / Ardoise */
+.eqm8-prod-badge,
+.eqm8-prod-channel,
+.eqm8-mkt-icon {
+  background: #f1f5f9 !important;
+  color: #0f172a !important;
+}
+
+.eqm8-mkt-card.active {
+  border-color: #0f172a !important;
+  background: #f8fafc !important;
+}
+
+.eqm8-mkt-card.active .eqm8-mkt-icon {
+  background: #0f172a !important;
+  color: #ffffff !important;
+}
+
+.eqm8-pro-card {
+  border-top-color: #0f172a !important;
+}
+
+.eqm8-pro-card.accent {
+  border-top-color: #ea580c !important;
+}
