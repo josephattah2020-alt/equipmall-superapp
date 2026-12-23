@@ -18,6 +18,7 @@ import { formatProductPrice } from '../../utils/pricingEngine.ts';
 import { isRtlLang, tV8 } from '../../services/v8I18n.ts';
 import { setEuleLanguage } from '../../eule/euleEngine.js';
 import { applyUniversalDomTranslation, matchesMultilingualSearch } from '../../services/universalDomTranslator';
+import { scoreSmartMultilingualSearch } from '../../services/smartSearchEngine';
 import {
   loadAuditEvents,
   loadDirectoryOrgs,
@@ -1050,8 +1051,17 @@ export default function EquipmallV8Shell({
         if (!hasMode) return false;
       }
       if (!q) return true;
-      const hay = `${p.name} ${p.brand} ${p.division} ${p.sector} ${p.category} ${p.subcategory} ${p.taxCode} ${primary?.sellerName || ''} ${originCode}`.toLowerCase();
-      return matchesMultilingualSearch(hay, q);
+      return scoreSmartMultilingualSearch({
+        name: p.name,
+        brand: p.brand,
+        division: p.division,
+        sector: p.sector,
+        category: p.category,
+        subcategory: p.subcategory,
+        taxCode: p.taxCode,
+        sellerName: primary?.sellerName || '',
+        originCode,
+      }, q) > 0;
     });
 
     if (sortBy === 'price_asc') {

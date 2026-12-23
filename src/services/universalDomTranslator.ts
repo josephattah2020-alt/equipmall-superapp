@@ -524,9 +524,9 @@ export function applyUniversalDomTranslation(langCode: string): void {
 
 // Dictionnaire croisé multilingue pour retrouver des produits français depuis des mots-clés EN/ES/PT/AR/DE
 const MULTILINGUAL_SYNONYMS: Record<string, string[]> = {
-  fridge: ['réfrigérateur', 'frigo', 'froid'],
-  refrigerator: ['réfrigérateur', 'frigo', 'froid'],
-  freezer: ['congélateur', 'froid'],
+  fridge: ['réfrigérateur', 'frigo'],
+  refrigerator: ['réfrigérateur', 'frigo'],
+  freezer: ['congélateur', 'bahut', 'surgélateur'],
   ac: ['climatiseur', 'climatisation', 'hvac'],
   'air conditioner': ['climatiseur', 'climatisation'],
   generator: ['groupe électrogène', 'générateur', 'perkins', 'cummins'],
