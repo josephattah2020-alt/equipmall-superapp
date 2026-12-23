@@ -1157,9 +1157,7 @@ export default function EquipmallV8Shell({
     () => MARKETPLACES_V8.filter((m) => mktToggles[m.slug] !== false),
     [mktToggles]
   );
-  const displayedMarkets = showAllMarkets
-    ? enabledMarkets
-    : enabledMarkets.filter((m) => QUICK_MARKETS.includes(m.slug));
+  const displayedMarkets = enabledMarkets;
 
     useEffect(() => {
     const syncSub = () => setActiveSub(loadActiveSubscription());
@@ -1486,7 +1484,7 @@ export default function EquipmallV8Shell({
         <div className="eqm8-header-inner">
           <div className="eqm8-header-top">
             <div className="eqm8-brand" onClick={() => setTab('home')} style={{ flexShrink: 0, cursor: 'pointer' }}>
-              <EquipmallLogo height={30} />
+              <EquipmallLogo light height={30} />
             </div>
 
             <div className="eqm8-header-actions">

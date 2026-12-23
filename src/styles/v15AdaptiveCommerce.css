@@ -458,3 +458,116 @@ body,
   border-color: var(--v15-indigo);
   color: var(--v15-indigo);
 }
+
+/* V15_2_CONTRAST_AND_HEADER_FIX */
+.eqm8-root {
+  background: #e9eef5 !important;
+  color: #0f172a !important;
+}
+
+.eqm8-header {
+  background: linear-gradient(180deg, #0f172a 0%, #172038 100%) !important;
+  color: #ffffff !important;
+  border-bottom: 2px solid #ea580c !important;
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.25) !important;
+}
+
+.v15-hdr-icon-btn {
+  background: rgba(255, 255, 255, 0.1) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  color: #ffffff !important;
+}
+
+.eqm8-header .eqm8-header-controls {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  gap: 6px !important;
+}
+
+.eqm8-header .eqm8-select-dark {
+  flex: 0 0 auto !important;
+  width: auto !important;
+  height: 32px !important;
+  background: rgba(255, 255, 255, 0.12) !important;
+  border: 1px solid rgba(255, 255, 255, 0.24) !important;
+  color: #ffffff !important;
+  font-size: 12px !important;
+  font-weight: 800 !important;
+}
+
+.eqm8-header .eqm8-select-dark option,
+.eqm8-header .eqm8-select-dark optgroup {
+  background: #0f172a !important;
+  color: #ffffff !important;
+}
+
+.eqm8-header .eqm8-select-country {
+  min-width: 126px !important;
+  max-width: 155px !important;
+  background: rgba(16, 185, 129, 0.22) !important;
+  border-color: rgba(52, 211, 153, 0.55) !important;
+  color: #ecfdf5 !important;
+}
+
+.eqm8-header .eqm8-select-currency {
+  min-width: 68px !important;
+  max-width: 78px !important;
+}
+
+.eqm8-header .eqm8-select-lang {
+  min-width: 66px !important;
+  max-width: 82px !important;
+}
+
+.v15-hdr-tools-btn {
+  background: #ea580c !important;
+  border: 1px solid #fb923c !important;
+  color: #ffffff !important;
+  height: 32px !important;
+}
+
+/* Profils strictement sur 1 ligne glissante (fini le bloc 2x2) */
+.eqm8-persona-bar .eqm8-persona-inner {
+  display: flex !important;
+  grid-template-columns: none !important;
+  flex-wrap: nowrap !important;
+  overflow-x: auto !important;
+  background: #ffffff !important;
+  border: 1px solid #cbd5e1 !important;
+}
+
+/* Cartes nettes et bien contrastees */
+.v15-search-card,
+.v15-country-card {
+  background: #ffffff !important;
+  border: 1px solid #cbd5e1 !important;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08) !important;
+}
+
+.v15-search-input-wrap {
+  background: #f1f5f9 !important;
+  border: 1.5px solid #cbd5e1 !important;
+}
+
+.v15-search-submit {
+  background: linear-gradient(135deg, #ea580c 0%, #f97316 100%) !important;
+  color: #ffffff !important;
+  box-shadow: 0 3px 10px rgba(234, 88, 12, 0.3) !important;
+}
+
+.v15-scope-pill {
+  background: #e2e8f0 !important;
+  color: #0f172a !important;
+}
+
+.v15-scope-pill.active {
+  background: #1e1b4b !important;
+  color: #ffffff !important;
+  border-color: #1e1b4b !important;
+}
+
+.v15-kpi-tile {
+  background: #f1f5f9 !important;
+  border: 1px solid #cbd5e1 !important;
+}
