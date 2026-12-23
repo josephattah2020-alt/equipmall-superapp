@@ -38,6 +38,11 @@ export default function AdminMissingDomainsAndStorefrontV15_6({
   const [toast, setToast] = useState('');
   const [syncingIndex, setSyncingIndex] = useState(false);
   const [auditRows, setAuditRows] = useState([]);
+  const [modTarget, setModTarget] = useState('');
+  const [modReason, setModReason] = useState('');
+  const [modHistory, setModHistory] = useState(() => {
+    try { return JSON.parse(localStorage.getItem('eqm_v15_8_mod_actions') || '[]'); } catch { return []; }
+  });
   const [loadingAudit, setLoadingAudit] = useState(false);
 
   const notify = (msg) => {
@@ -396,30 +401,114 @@ export default function AdminMissingDomainsAndStorefrontV15_6({
   }
 
   // --- 25. TRUST, COMPLIANCE & MODERATION (v11_audit_security) ---
+  // MODERATION_GOVERNANCE_V15_8
   if (sec === 'v11_audit_security') {
+    const runSanction = async (actionCode, actionLabel) => {
+      if (!modTarget.trim() || !modReason.trim()) {
+        notify('Indiquez la cible (produit ou vendeur) et le motif réglementaire.');
+        return;
+      }
+      const entry = {
+        at: new Date().toISOString(),
+        action: actionCode,
+        label: actionLabel,
+        target: modTarget.trim(),
+        reason: modReason.trim(),
+      };
+      const next = [entry, ...modHistory].slice(0, 100);
+      setModHistory(next);
+      try { localStorage.setItem('eqm_v15_8_mod_actions', JSON.stringify(next)); } catch {}
+      addLog?.(actionCode, `${entry.target} — ${entry.reason}`);
+      const cfg = getSupabaseConfig();
+      if (cfg) {
+        try {
+          await fetch(`${cfg.url}/rest/v1/audit_events`, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              apikey: cfg.anonKey,
+              Authorization: `Bearer ${cfg.anonKey}`,
+              Prefer: 'return=minimal',
+            },
+            body: JSON.stringify({
+              action: actionCode,
+              entity_type: actionCode.includes('LISTING') ? 'product' : 'seller_account',
+              entity_id: entry.target,
+              payload: entry,
+            }),
+          });
+        } catch {}
+      }
+      setModTarget('');
+      setModReason('');
+      notify(`✅ Action enregistrée : ${actionLabel} (${entry.target})`);
+    };
+
     return (
       <div>
         <div className="eqm-card-hero" style={{ background: 'linear-gradient(135deg, #30106B 0%, #5422A5 100%)', borderBottom: '3px solid #F36B16' }}>
-          <div style={{ fontSize: 12, fontWeight: 800, opacity: 0.9 }}>DOMAINE 25 · CONFIANCE, CONFORMITÉ & MODÉRATION</div>
+          <div style={{ fontSize: 12, fontWeight: 800, opacity: 0.9 }}>DOMAINE 25 · CONFIANCE, CONFORMITÉ & MODÉRATION VENDEURS</div>
           <h2 style={{ margin: '6px 0 6px', fontSize: 21, fontWeight: 900 }}>🛡️ Trust, Compliance & Moderation</h2>
           <p style={{ margin: 0, fontSize: 13, opacity: 0.92 }}>
-            Contrôle strict des 3 registres de provenance (direct_owned, admin_seed, third_party), vérification KYB marchands, anti-bot Cloudflare Turnstile et conformité UEMOA/RGPD.
+            Chaque vendeur (y compris EQUIPMALL Direct) publie son propre catalogue. L'administrateur vérifie la conformité et applique les décisions tracées : retrait d'offre, avertissement, restriction, blocage ou suppression de compte.
           </p>
         </div>
+
+        {toast && (
+          <div style={{ background: '#30106B', color: '#fff', padding: '10px 14px', borderRadius: 12, marginBottom: 14, fontWeight: 700, fontSize: 13, borderLeft: '4px solid #F36B16' }}>
+            {toast}
+          </div>
+        )}
+
         <div className="eqm-card">
-          <ul style={{ margin: 0, paddingLeft: 18, fontSize: 13, lineHeight: 1.8, color: '#191625' }}>
-            <li><strong>Séparation des 3 provenances</strong> : EQUIPMALL Direct, Presets Admin (admin_seed) et Marchands Tiers ne sont jamais fusionnés.</li>
-            <li><strong>Politique hors-ligne sécurisée</strong> : le Service Worker PWA (<code>eqm15-shell-v2</code>) force <code>Network-Only</code> sur tous les prix et stocks Supabase.</li>
-            <li><strong>Sécurité des clés API</strong> : zéro clé secrète stockée côté navigateur ; toutes les intégrations passent par Supabase Edge Functions.</li>
-          </ul>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, marginTop: 14 }}>
-            <button type="button" onClick={() => onNavigate?.('server_ops_10')} style={{ background: '#30106B', color: '#fff', border: 'none', borderRadius: 8, padding: '8px 14px', fontWeight: 800, fontSize: 12.5, cursor: 'pointer' }}>
-              🔍 File de validation KYB Marchands
+          <h3 style={{ marginTop: 0, fontSize: 15.5, fontWeight: 900 }}>⚖️ Décisions de Modération (Publications & Comptes Vendeurs)</h3>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(230px, 1fr))', gap: 10, marginBottom: 12 }}>
+            <input
+              placeholder="Cible (ID/nom produit ou vendeur / boutique)"
+              value={modTarget}
+              onChange={(e) => setModTarget(e.target.value)}
+              style={{ padding: 10, borderRadius: 8, border: '1px solid #d9d4eb', fontSize: 13 }}
+            />
+            <input
+              placeholder="Motif réglementaire obligatoire (ex: contrefaçon, prix trompeur...)"
+              value={modReason}
+              onChange={(e) => setModReason(e.target.value)}
+              style={{ padding: 10, borderRadius: 8, border: '1px solid #d9d4eb', fontSize: 13 }}
+            />
+          </div>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+            <button type="button" onClick={() => runSanction('MOD_REMOVE_LISTING', 'Retrait publication non conforme')} style={{ background: '#30106B', color: '#fff', border: 'none', borderRadius: 8, padding: '8px 12px', fontWeight: 800, fontSize: 12, cursor: 'pointer' }}>
+              🚫 Retirer la publication
             </button>
-            <button type="button" onClick={() => onNavigate?.('v6_audit')} style={{ background: '#f0ecfa', color: '#30106B', border: '1px solid #dcd6f2', borderRadius: 8, padding: '8px 14px', fontWeight: 800, fontSize: 12.5, cursor: 'pointer' }}>
-              📜 Journal d'Audit Immuable (REC-020)
+            <button type="button" onClick={() => runSanction('SELLER_WARNING', 'Avertissement officiel vendeur')} style={{ background: '#F36B16', color: '#fff', border: 'none', borderRadius: 8, padding: '8px 12px', fontWeight: 800, fontSize: 12, cursor: 'pointer' }}>
+              ⚠️ Envoyer avertissement
+            </button>
+            <button type="button" onClick={() => runSanction('SELLER_RESTRICT', 'Restriction compte vendeur')} style={{ background: '#5422A5', color: '#fff', border: 'none', borderRadius: 8, padding: '8px 12px', fontWeight: 800, fontSize: 12, cursor: 'pointer' }}>
+              🔒 Restreindre le compte
+            </button>
+            <button type="button" onClick={() => runSanction('SELLER_BLOCK', 'Blocage / Suspension compte vendeur')} style={{ background: '#b91c1c', color: '#fff', border: 'none', borderRadius: 8, padding: '8px 12px', fontWeight: 800, fontSize: 12, cursor: 'pointer' }}>
+              ⛔ Bloquer le compte
+            </button>
+            <button type="button" onClick={() => runSanction('SELLER_DELETE', 'Suppression définitive compte vendeur')} style={{ background: '#191625', color: '#fff', border: 'none', borderRadius: 8, padding: '8px 12px', fontWeight: 800, fontSize: 12, cursor: 'pointer' }}>
+              🗑️ Supprimer le compte
             </button>
           </div>
+        </div>
+
+        <div className="eqm-card">
+          <h3 style={{ marginTop: 0, fontSize: 15, fontWeight: 900 }}>📜 Historique des décisions de conformité ({modHistory.length})</h3>
+          {modHistory.length === 0 ? (
+            <div style={{ fontSize: 13, color: '#777383' }}>Aucune sanction ou retrait enregistré pour le moment.</div>
+          ) : (
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+              {modHistory.slice(0, 20).map((h, idx) => (
+                <div key={idx} style={{ padding: 10, borderRadius: 10, background: '#f4f3f8', border: '1px solid #e3e0ee', fontSize: 12.5 }}>
+                  <strong>{h.label}</strong> — <span style={{ color: '#30106B', fontWeight: 800 }}>{h.target}</span>
+                  <div style={{ color: '#777383', marginTop: 2 }}>Motif : {h.reason} · {String(h.at).slice(0, 19)}</div>
+                </div>
+              ))}
+            </div>
+          )}
         </div>
       </div>
     );

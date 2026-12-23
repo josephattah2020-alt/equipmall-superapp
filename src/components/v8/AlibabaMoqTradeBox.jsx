@@ -37,13 +37,16 @@ export default function AlibabaMoqTradeBox({ product, onToast }) {
 
   if (!product) return null;
 
-  const tiers = [
-    { label: '1 – 4 unités', min: 1, unitPrice: basePrice, badge: 'Prix standard' },
-    { label: '5 – 19 unités', min: 5, unitPrice: Math.round(basePrice * 0.92), badge: '-8 % Pro' },
-    { label: '20+ unités', min: 20, unitPrice: Math.round(basePrice * 0.85), badge: '-15 % Usine' },
+  const configuredTiers = Array.isArray(product?.moqTiers) && product.moqTiers.length > 0
+    ? product.moqTiers
+    : Array.isArray(product?.volumeTiers) && product.volumeTiers.length > 0
+      ? product.volumeTiers
+      : null;
+  const tiers = configuredTiers || [
+    { label: 'Tarif unitaire catalogue', min: 1, unitPrice: basePrice, badge: 'Défini par le vendeur' },
   ];
 
-  const activeTier = qty >= 20 ? tiers[2] : qty >= 5 ? tiers[1] : tiers[0];
+  const activeTier = [...tiers].reverse().find((t) => qty >= Number(t.min || 1)) || tiers[0];
   const totalXof = activeTier.unitPrice * qty;
 
   const handlePhotoChange = (e) => {
