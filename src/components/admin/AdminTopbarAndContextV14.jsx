@@ -56,7 +56,7 @@ export function AdminGlobalTopbarV14({ activeSec, onNavigate, darkMode, onToggle
         <button type="button" onClick={() => onNavigate('enterprise_approvals_4eyes')} style={{ padding: '6px 10px', borderRadius: 8, border: '1px solid #cbd5e1', background: 'transparent', color: 'inherit', cursor: 'pointer', fontSize: 12 }}>
           4-Eyes
         </button>
-        <button type="button" onClick={() => onNavigate('api_hub')} style={{ padding: '6px 10px', borderRadius: 8, border: '1px solid #ffd5b8', background: '#fff4ec', color: '#c2410c', fontWeight: 800, fontSize: 12, cursor: 'pointer' }}>🔌 22 API & Services</button>
+        <button type="button" onClick={() => onNavigate('api_hub')} style={{ padding: '6px 10px', borderRadius: 8, border: '1px solid #ffd5b8', background: '#fff4ec', color: '#c2410c', fontWeight: 800, fontSize: 12, cursor: 'pointer' }}>🔌 32 API & Flux</button>
         <button type="button" onClick={() => onNavigate('storefront_v15_live')} style={{ padding: '6px 10px', borderRadius: 8, border: '1px solid #dcd6f2', background: '#f0ecfa', color: '#30106b', fontWeight: 800, fontSize: 12, cursor: 'pointer' }}>🖥️ Vitrine V15</button>
         <button type="button" onClick={onToggleDark} style={{ padding: '6px 10px', borderRadius: 8, border: '1px solid #cbd5e1', background: 'transparent', color: 'inherit', cursor: 'pointer', fontSize: 12 }}>
           {darkMode ? 'Mode Clair' : 'Mode Sombre'}

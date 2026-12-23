@@ -5,15 +5,24 @@ import {
   togglePlatformFeature,
   testEdgeFunctionEndpoint,
 } from '../../services/apiIntegrationsHub.ts';
+import {
+  buildGoogleShoppingXml,
+  buildMetaCatalogCsv,
+  buildSitemapXml,
+  triggerFileDownload,
+  testWordPressPublicRest,
+} from '../../services/externalCatalogFeeds.ts';
 
 const CAT_LABELS = {
-  all: '🌐 Tous (22)',
-  payments: '💳 Paiements & Mobile Money',
-  messaging: '💬 WhatsApp, Email & SMS',
-  ai_media: '🤖 IA, Traduction & Médias',
-  logistics: '🚚 Logistique, Fret & Devises',
-  growth: '📣 Analytics & Pixels',
-  backend: '☁️ Backend, Recherche & Sécurité',
+  all: '🌐 Tous (32)',
+  google_suite: '🔍 Suite Google (4)',
+  commerce_bridges: '🛒 WordPress, WooCommerce & ERP (6)',
+  payments: '💳 Paiements & Mobile Money (6)',
+  messaging: '💬 WhatsApp, Email & SMS (5)',
+  ai_media: '🤖 IA, Traduction & Médias (4)',
+  logistics: '🚚 Logistique, Fret & Devises (3)',
+  growth: '📣 Analytics & Pixels (2)',
+  backend: '☁️ Backend & Sécurité (2)',
 };
 
 const HEALTH_BADGE = {
@@ -30,7 +39,7 @@ const STAGE_BADGE = {
   simulation: { label: 'SANDBOX', bg: '#f4f3f8', color: '#475569' },
 };
 
-export default function AdminApiIntegrationsHub({ addLog }) {
+export default function AdminApiIntegrationsHub({ addLog, products = [] }) {
   const [integrations, setIntegrations] = useState([]);
   const [features, setFeatures] = useState([]);
   const [source, setSource] = useState('merged_defaults');
@@ -41,6 +50,11 @@ export default function AdminApiIntegrationsHub({ addLog }) {
   const [draft, setDraft] = useState(null);
   const [testingKey, setTestingKey] = useState('');
   const [testResults, setTestResults] = useState({});
+
+  // Testeur WordPress / WooCommerce
+  const [wpUrl, setWpUrl] = useState('');
+  const [wpTesting, setWpTesting] = useState(false);
+  const [wpResult, setWpResult] = useState(null);
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -72,7 +86,7 @@ export default function AdminApiIntegrationsHub({ addLog }) {
       showToast(`Configuration "${draft.provider_key}" enregistrée dans Supabase.`);
       addLog?.('API_CONFIG_SAVED', `Intégration ${draft.provider_key} (${draft.mode})`);
     } else {
-      showToast(`Mise à jour appliquée en session (RPC Supabase : ${res.error || 'table à initialiser'}).`);
+      showToast(`Configuration mise à jour en session (RPC Supabase : ${res.error || 'table à initialiser'}).`);
     }
   };
 
@@ -109,6 +123,37 @@ export default function AdminApiIntegrationsHub({ addLog }) {
     }
   };
 
+  const handleDownloadGoogleFeed = () => {
+    const origin = typeof window !== 'undefined' ? window.location.origin : 'https://equipmall-superapp.phattah6.workers.dev';
+    const xml = buildGoogleShoppingXml(products, origin);
+    triggerFileDownload('equipmall-google-shopping-feed.xml', xml, 'application/xml;charset=utf-8');
+    addLog?.('FEED_EXPORT', `Google Shopping XML (${products.length} offres source)`);
+    showToast('✅ Flux Google Merchant Center XML téléchargé.');
+  };
+
+  const handleDownloadMetaFeed = () => {
+    const origin = typeof window !== 'undefined' ? window.location.origin : 'https://equipmall-superapp.phattah6.workers.dev';
+    const csv = buildMetaCatalogCsv(products, origin);
+    triggerFileDownload('equipmall-meta-whatsapp-catalog.csv', csv, 'text/csv;charset=utf-8');
+    addLog?.('FEED_EXPORT', `Meta / WhatsApp Catalog CSV (${products.length} offres source)`);
+    showToast('✅ Flux Meta / WhatsApp Business Catalog CSV téléchargé.');
+  };
+
+  const handleDownloadSitemap = () => {
+    const origin = typeof window !== 'undefined' ? window.location.origin : 'https://equipmall-superapp.phattah6.workers.dev';
+    const xml = buildSitemapXml(products, origin);
+    triggerFileDownload('equipmall-sitemap.xml', xml, 'application/xml;charset=utf-8');
+    addLog?.('FEED_EXPORT', 'Sitemap XML Google Search Console');
+    showToast('✅ Sitemap XML pour Google Search Console téléchargé.');
+  };
+
+  const handleTestWp = async () => {
+    setWpTesting(true);
+    const res = await testWordPressPublicRest(wpUrl);
+    setWpResult(res);
+    setWpTesting(false);
+  };
+
   const visible = activeCat === 'all' ? integrations : integrations.filter((i) => i.category === activeCat);
   const connectedCount = integrations.filter((i) => i.health_status === 'connected').length;
   const readyCount = integrations.filter((i) => i.health_status === 'ready_for_key').length;
@@ -123,14 +168,13 @@ export default function AdminApiIntegrationsHub({ addLog }) {
         }}
       >
         <div style={{ fontSize: 12, fontWeight: 800, letterSpacing: 1, opacity: 0.9 }}>
-          HUB API & SERVICES EXTÉRIEURS · ARCHITECTURE ZÉRO SECRET NAVIGATEUR
+          HUB API, SUITE GOOGLE, WORDPRESS / WOOCOMMERCE & SERVICES EXTÉRIEURS
         </div>
         <h2 style={{ margin: '6px 0 8px', fontSize: 22, fontWeight: 900 }}>
-          🔌 22 Intégrations API & Services Prêts-à-Brancher
+          🔌 32 Intégrations API & Flux Prêts-à-Brancher
         </h2>
         <p style={{ margin: 0, fontSize: 13.5, opacity: 0.92, lineHeight: 1.45 }}>
-          Tous les connecteurs (Mobile Money, WhatsApp, Email, SMS, IA, Traduction, Fret, Pixels, Sécurité) sont câblés et prêts.
-          Les clés secrètes ne sont jamais exposées dans le navigateur : elles se posent côté serveur Supabase via <code>supabase secrets set</code>.
+          Suite Google complète (Merchant Center, Search Console, OAuth, Business Profile, GA4, Maps, Gemini), ponts e-commerce (WooCommerce, WordPress, Shopify, PrestaShop/Odoo, Meta Catalog, Zapier/Make/n8n) et Mobile Money. Zéro secret exposé côté navigateur.
         </p>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, marginTop: 14 }}>
           <span style={{ background: 'rgba(255,255,255,0.16)', padding: '6px 12px', borderRadius: 999, fontSize: 12, fontWeight: 800 }}>
@@ -140,7 +184,7 @@ export default function AdminApiIntegrationsHub({ addLog }) {
             🔑 {readyCount} prêts en attente de clé
           </span>
           <span style={{ background: 'rgba(255,255,255,0.14)', padding: '6px 12px', borderRadius: 999, fontSize: 12, fontWeight: 700 }}>
-            Source : {source === 'supabase' ? 'Supabase Live' : 'Catalogue 22 Connecteurs V15.6'}
+            Source : {source === 'supabase' ? 'Supabase Live' : 'Catalogue 32 Connecteurs V15.7'}
           </span>
           <button
             type="button"
@@ -179,6 +223,82 @@ export default function AdminApiIntegrationsHub({ addLog }) {
         </div>
       )}
 
+      {/* BLOC IMMEDIAT : FLUX GOOGLE SHOPPING / META CATALOG / SITEMAP + TESTEUR WP/WC */}
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: 14, marginBottom: 16 }}>
+        <div className="eqm-card" style={{ marginBottom: 0, borderTop: '3px solid #F36B16' }}>
+          <h3 style={{ marginTop: 0, fontSize: 15, fontWeight: 900, color: '#30106B' }}>
+            📦 Flux Catalogue Immédiats (Sans Clé Requise)
+          </h3>
+          <p style={{ margin: '0 0 12px', fontSize: 12.5, color: '#777383' }}>
+            Générez vos fichiers officiels depuis les <strong>{products.length}</strong> offres actives (uniquement offres chiffrées et disponibles).
+          </p>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+            <button
+              type="button"
+              onClick={handleDownloadGoogleFeed}
+              style={{ background: '#30106B', color: '#fff', border: 'none', borderRadius: 8, padding: '8px 12px', fontSize: 12, fontWeight: 800, cursor: 'pointer' }}
+            >
+              ⬇️ Google Shopping XML
+            </button>
+            <button
+              type="button"
+              onClick={handleDownloadMetaFeed}
+              style={{ background: '#5422A5', color: '#fff', border: 'none', borderRadius: 8, padding: '8px 12px', fontSize: 12, fontWeight: 800, cursor: 'pointer' }}
+            >
+              ⬇️ Meta / WhatsApp CSV
+            </button>
+            <button
+              type="button"
+              onClick={handleDownloadSitemap}
+              style={{ background: '#F36B16', color: '#fff', border: 'none', borderRadius: 8, padding: '8px 12px', fontSize: 12, fontWeight: 800, cursor: 'pointer' }}
+            >
+              ⬇️ Sitemap XML (Google)
+            </button>
+          </div>
+        </div>
+
+        <div className="eqm-card" style={{ marginBottom: 0, borderTop: '3px solid #5422A5' }}>
+          <h3 style={{ marginTop: 0, fontSize: 15, fontWeight: 900, color: '#30106B' }}>
+            🔄 Testeur Pont WordPress / WooCommerce REST
+          </h3>
+          <p style={{ margin: '0 0 8px', fontSize: 12.5, color: '#777383' }}>
+            Testez la connectivité REST d'un site WordPress/WooCommerce avant de poser vos clés <code>ck_/cs_</code> sur la Edge Function <code>woocommerce-sync</code>.
+          </p>
+          <div style={{ display: 'flex', gap: 8 }}>
+            <input
+              type="url"
+              placeholder="https://votre-boutique.com"
+              value={wpUrl}
+              onChange={(e) => setWpUrl(e.target.value)}
+              style={{ flex: 1, padding: '8px 10px', borderRadius: 8, border: '1px solid #d9d4eb', fontSize: 12.5 }}
+            />
+            <button
+              type="button"
+              disabled={wpTesting}
+              onClick={handleTestWp}
+              style={{ background: '#30106B', color: '#fff', border: 'none', borderRadius: 8, padding: '8px 12px', fontSize: 12, fontWeight: 800, cursor: 'pointer', whiteSpace: 'nowrap' }}
+            >
+              {wpTesting ? 'Test...' : 'Tester REST'}
+            </button>
+          </div>
+          {wpResult && (
+            <div
+              style={{
+                marginTop: 8,
+                padding: '7px 10px',
+                borderRadius: 8,
+                fontSize: 12,
+                fontWeight: 700,
+                background: wpResult.ok ? '#dcfce7' : '#fff4ec',
+                color: wpResult.ok ? '#166534' : '#c2410c',
+              }}
+            >
+              {wpResult.message}
+            </div>
+          )}
+        </div>
+      </div>
+
       {/* Filtres par famille */}
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginBottom: 14 }}>
         {Object.entries(CAT_LABELS).map(([k, lbl]) => (
@@ -203,7 +323,7 @@ export default function AdminApiIntegrationsHub({ addLog }) {
       </div>
 
       {loading ? (
-        <div className="eqm-card">Chargement des 22 intégrations...</div>
+        <div className="eqm-card">Chargement des 32 intégrations...</div>
       ) : (
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: 14, marginBottom: 20 }}>
           {visible.map((item) => {
@@ -277,7 +397,7 @@ export default function AdminApiIntegrationsHub({ addLog }) {
                       </select>
                     </label>
                     <label style={{ fontSize: 12, fontWeight: 700 }}>
-                      Endpoint API
+                      Endpoint API / URL Boutique
                       <input
                         value={draft.endpoint_url || ''}
                         onChange={(e) => setDraft({ ...draft, endpoint_url: e.target.value })}

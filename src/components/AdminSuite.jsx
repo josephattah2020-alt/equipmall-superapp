@@ -101,7 +101,7 @@ const GROUPS = [
     'G. Confiance, Tech & Audit (25–27)',
     [
       ['v11_audit_security', '25. Trust, Compliance & Moderation'],
-      ['api_hub', '26. Technical Ops · 18 API & Feature Flags'],
+      ['api_hub', '26. Technical Ops · 32 API, Google, WP/WC & Flux'],
       ['studio_global_cfg', '26b. Global Configuration & MFA'],
       ['v6_audit', '27. Audit Trail Immuable (REC-020)'],
     ],
@@ -833,7 +833,7 @@ export default function AdminSuite({ products = [], setProducts, onExit, onClose
           {sec === 'v12_industrial_cloud' && <AdminV12IndustrialPanel addLog={addLog} />}
           {sec === 'v11_presets_10mkts' && <AdminMarketplacePresetsPanel addLog={addLog} />}
           {sec === 'server_ops_10' && <AdminServerOperationsCenter addLog={addLog} />}
-          {sec === 'api_hub_18' && <AdminApiIntegrationsHub addLog={addLog} />}
+          {sec === 'api_hub_18' && <AdminApiIntegrationsHub addLog={addLog} products={typeof products !== 'undefined' ? products : []} />}
           {sec === 'earn_affiliate' && <AdminEarnAffiliatePanel addLog={addLog} />}
           {sec === 'growth_automation' && <AdminGrowthMarketingPanel addLog={addLog} />}
           {sec === 'image_ai_studio' && (

@@ -7,7 +7,7 @@
 
 export interface PlatformIntegrationRow {
   provider_key: string;
-  category: 'payments' | 'messaging' | 'ai_media' | 'logistics' | 'growth' | 'backend';
+  category: 'payments' | 'messaging' | 'ai_media' | 'logistics' | 'growth' | 'backend' | 'google_suite' | 'commerce_bridges';
   display_name: string;
   description: string;
   mode: 'disabled' | 'sandbox' | 'live';
@@ -30,7 +30,7 @@ export interface PlatformFeatureRow {
   notes?: string;
 }
 
-export const DEFAULT_22_INTEGRATIONS: PlatformIntegrationRow[] = [
+export const DEFAULT_32_INTEGRATIONS: PlatformIntegrationRow[] = [
   // 1. PAIEMENTS & MOBILE MONEY (6)
   {
     provider_key: 'paygate_global',
@@ -299,7 +299,125 @@ export const DEFAULT_22_INTEGRATIONS: PlatformIntegrationRow[] = [
     secret_env_name: 'TURNSTILE_SECRET_KEY',
     health_status: 'ready_for_key',
   },
+
+  // 7. SUITE GOOGLE E-COMMERCE, SEO & AUTH (4)
+  {
+    provider_key: 'google_merchant_center',
+    category: 'google_suite',
+    display_name: 'Google Merchant Center (Google Shopping Feed)',
+    description: 'Diffusion automatique des offres chiffrées dans Google Shopping via flux XML conforme (disponible en export 1-clic ci-dessous).',
+    mode: 'sandbox',
+    endpoint_url: 'https://shoppingcontent.googleapis.com/content/v2.1',
+    public_config: { feed_format: 'RSS_2.0_XML', currency: 'XOF' },
+    secret_env_name: 'GOOGLE_MERCHANT_SERVICE_ACCOUNT_JSON',
+    health_status: 'ready_for_key',
+  },
+  {
+    provider_key: 'google_search_console',
+    category: 'google_suite',
+    display_name: 'Google Search Console & Sitemap XML',
+    description: 'Indexation SEO Google, soumission Sitemap XML dynamique et données structurées Schema.org Product.',
+    mode: 'sandbox',
+    endpoint_url: 'https://www.googleapis.com/webmasters/v3',
+    public_config: { sitemap_path: '/sitemap.xml' },
+    secret_env_name: 'GOOGLE_SEARCH_CONSOLE_KEY',
+    health_status: 'ready_for_key',
+  },
+  {
+    provider_key: 'google_oauth_supabase',
+    category: 'google_suite',
+    display_name: 'Google OAuth (Sign in with Google · Supabase Auth)',
+    description: 'Connexion et inscription en 1 clic des acheteurs et marchands avec leur compte Google.',
+    mode: 'disabled',
+    endpoint_url: 'https://accounts.google.com/o/oauth2/v2/auth',
+    public_config: { provider: 'google' },
+    secret_env_name: 'GOOGLE_OAUTH_CLIENT_SECRET',
+    health_status: 'ready_for_key',
+  },
+  {
+    provider_key: 'google_business_profile',
+    category: 'google_suite',
+    display_name: 'Google Business Profile (Lomé / Bamako & Avis)',
+    description: 'Synchronisation des fiches locales HORIZONXPERT / EQUIPMALL et remontée des avis clients vérifiés.',
+    mode: 'disabled',
+    endpoint_url: 'https://mybusinessbusinessinformation.googleapis.com/v1',
+    public_config: { cities: 'Lomé,Bamako' },
+    secret_env_name: 'GOOGLE_BUSINESS_API_KEY',
+    health_status: 'ready_for_key',
+  },
+
+  // 8. PONTS E-COMMERCE, WORDPRESS, WOOCOMMERCE, ERP & AUTOMATISATION (6)
+  {
+    provider_key: 'woocommerce_rest_api',
+    category: 'commerce_bridges',
+    display_name: 'WooCommerce REST API (Import & Sync Catalogue/Stock)',
+    description: 'Synchronise automatiquement produits, prix et stocks depuis une boutique WordPress/WooCommerce vers le registre choisi (direct_owned ou third_party).',
+    mode: 'sandbox',
+    endpoint_url: 'https://votre-boutique.com/wp-json/wc/v3/products',
+    edge_function: 'woocommerce-sync',
+    public_config: { default_provenance: 'third_party' },
+    secret_env_name: 'WOOCOMMERCE_CONSUMER_SECRET',
+    health_status: 'ready_for_key',
+  },
+  {
+    provider_key: 'wordpress_rest_api',
+    category: 'commerce_bridges',
+    display_name: 'WordPress REST API (Articles Blog & Guides SEO)',
+    description: 'Importe les articles et actualités WordPress (/wp-json/wp/v2/posts) vers le CMS EQUIPMALL.',
+    mode: 'sandbox',
+    endpoint_url: 'https://votre-site.com/wp-json/wp/v2/posts',
+    edge_function: 'woocommerce-sync',
+    public_config: { post_type: 'posts' },
+    secret_env_name: 'WORDPRESS_APP_PASSWORD',
+    health_status: 'ready_for_key',
+  },
+  {
+    provider_key: 'shopify_admin_api',
+    category: 'commerce_bridges',
+    display_name: 'Shopify Admin API (Marchands & Catalogues Externes)',
+    description: 'Import catalogue, variantes et stocks depuis une boutique Shopify partenaire.',
+    mode: 'disabled',
+    endpoint_url: 'https://votre-boutique.myshopify.com/admin/api/2026-01/products.json',
+    public_config: { api_version: '2026-01' },
+    secret_env_name: 'SHOPIFY_ADMIN_ACCESS_TOKEN',
+    health_status: 'ready_for_key',
+  },
+  {
+    provider_key: 'prestashop_odoo_erp',
+    category: 'commerce_bridges',
+    display_name: 'PrestaShop Webservice & Odoo ERP (B2B Grossistes)',
+    description: 'Connecteur ERP/PrestaShop pour synchronisation stocks industriels, références SKU et tarifs grossistes.',
+    mode: 'disabled',
+    endpoint_url: 'https://erp.votre-entreprise.com/jsonrpc',
+    public_config: { protocol: 'JSON-RPC / REST' },
+    secret_env_name: 'ODOO_PRESTASHOP_API_KEY',
+    health_status: 'ready_for_key',
+  },
+  {
+    provider_key: 'meta_commerce_catalog',
+    category: 'commerce_bridges',
+    display_name: 'Meta Commerce Manager (Facebook / Instagram / WhatsApp Catalog)',
+    description: 'Diffusion du catalogue vers WhatsApp Business Catalog et Facebook/Instagram Shopping (export CSV 1-clic prêt ci-dessous).',
+    mode: 'sandbox',
+    endpoint_url: 'https://graph.facebook.com/v21.0/catalog_id/products',
+    public_config: { feed_format: 'CSV_META' },
+    secret_env_name: 'META_CATALOG_ACCESS_TOKEN',
+    health_status: 'ready_for_key',
+  },
+  {
+    provider_key: 'webhooks_zapier_make_n8n',
+    category: 'commerce_bridges',
+    display_name: 'Webhooks Sortants (Zapier / Make / n8n)',
+    description: 'Déclenche automatiquement vos scénarios externes (Google Sheets, CRM, ERP, Slack) sur nouvelle commande, RFQ ou inscription marchand.',
+    mode: 'disabled',
+    endpoint_url: 'https://hooks.zapier.com/hooks/catch/',
+    public_config: { events: 'order.created,rfq.created,seller.registered' },
+    secret_env_name: 'OUTBOUND_WEBHOOK_SIGNING_SECRET',
+    health_status: 'ready_for_key',
+  },
 ];
+
+export const DEFAULT_22_INTEGRATIONS = DEFAULT_32_INTEGRATIONS;
 
 export const DEFAULT_FEATURES: PlatformFeatureRow[] = [
   { feature_key: 'v15_adaptive_home', domain: 'Vitrine V15', label: 'Accueil Adaptatif par Profil (4 profils)', is_enabled: true, operational_stage: 'live' },
