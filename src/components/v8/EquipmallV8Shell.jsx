@@ -1,3 +1,4 @@
+/* V15.13_SUSPENSE_WRAP */
 import NetworkStatusBannerV15 from './NetworkStatusBannerV15.jsx';
 import ToolsAndAlertsSheetV15 from './ToolsAndAlertsSheetV15.jsx';
 import AdaptiveProfileShortcutsV15 from './AdaptiveProfileShortcutsV15.jsx';
@@ -31,8 +32,8 @@ import {
   recordAuditEvent,
   resolveOfferModeV3,
 } from '../../services/v3NormativeEngine.ts';
-import OfferComparatorCard from './OfferComparatorCard.jsx';
-import AlibabaMoqTradeBox from './AlibabaMoqTradeBox.jsx';
+const OfferComparatorCard = lazy(() => import('./OfferComparatorCard.jsx'));
+const AlibabaMoqTradeBox = lazy(() => import('./AlibabaMoqTradeBox.jsx'));
 import { applyOgMultiFormatsToHead, loadOgMultiFormats } from '../../services/socialCatalogFeedEngine';
 
 /* Code-splitting React.lazy pour réactivité maximale sur mobile Android */
@@ -49,9 +50,9 @@ const SellerSpacePanel = lazy(() => import('./SellerSpacePanel.jsx'));
 const UnifiedAccountPortal = lazy(() => import('./UnifiedAccountPortal.jsx'));
 import { AUTH_EVENT, loadAuthUser } from '../../services/equipmallCloudSync';
 const DeliveryPodPanel = lazy(() => import('./DeliveryPodPanel.jsx'));
-import EquipmallProFooter from './EquipmallProFooter.jsx';
+const EquipmallProFooter = lazy(() => import('./EquipmallProFooter.jsx'));
 const EquipmallEarnHub = lazy(() => import('./EquipmallEarnHub.jsx'));
-import EquipmallGrowthLayer from './EquipmallGrowthLayer.jsx';
+const EquipmallGrowthLayer = lazy(() => import('./EquipmallGrowthLayer.jsx'));
 const IndustrialB2BHub = lazy(() => import('./IndustrialB2BHub.jsx'));
 import {
   computeLocalPriorityRank,
@@ -78,11 +79,11 @@ import { applyFullEcosystemSeo } from '../../services/seoSocialEngine.ts';
 const AdminSuiteLazy = lazy(() => import('../AdminSuite.jsx'));
 const TransversalHubPanel = lazy(() => import('./TransversalHubPanel.jsx'));
 const AlibabaTradeMessenger = lazy(() => import('./AlibabaTradeMessenger.jsx'));
-import PartnerLogoMarquee from './PartnerLogoMarquee.jsx';
+const PartnerLogoMarquee = lazy(() => import('./PartnerLogoMarquee.jsx'));
 import { VideoCommercialAdSlot, BannerCommercialAdSlot, DualPromoAdSlot } from './CommercialAdSlots.jsx';
 import AlibabaShelfBlock from './AlibabaShelfBlock.jsx';
 import { loadActiveAdminPresetsAsRawCatalog, MARKETPLACE_VERTICAL_CONFIG } from '../../services/marketplacePresetsEngine';
-import MarketplaceVerticalToolkit from './MarketplaceVerticalToolkit.jsx';
+const MarketplaceVerticalToolkit = lazy(() => import('./MarketplaceVerticalToolkit.jsx'));
 import {
   applyThemePaletteLive,
   createEscrowOrder,
@@ -1962,14 +1963,14 @@ export default function EquipmallV8Shell({
                   );
                 })()}
                 {activeMarket !== 'all' && MARKETPLACE_VERTICAL_CONFIG[activeMarket] && (
-                  <MarketplaceVerticalToolkit
+                  <Suspense fallback={null}><MarketplaceVerticalToolkit
                     slug={activeMarket}
                     onOpenRfq={() => { setTab('rfq'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
                     onOpenCrossBorder={() => { setTab('crossborder'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
                     onOpenChat={() => setShowTradeMessenger(true)}
                     onOpenAccount={() => { setTab('account'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
                     onNotify={showToast}
-                  />
+                  /></Suspense>
                 )}
               </div>
               <div className="eqm8-sec-head">
@@ -2639,21 +2640,21 @@ export default function EquipmallV8Shell({
                           />
 
                           {bIdx === 0 && (
-                            <PartnerLogoMarquee
+                            <Suspense fallback={null}><PartnerLogoMarquee
                               variant="brands"
                               brandsList={brandsList}
                               activeBrand={activeBrand}
                               countryCode={localCountry}
                               onSelectBrand={handleSelectBrand}
-                            />
+                            /></Suspense>
                           )}
                           {bIdx === 1 && <VideoCommercialAdSlot onAction={handleAdAction} />}
 
                           {bIdx === 3 && <BannerCommercialAdSlot onAction={handleAdAction} />}
                           {bIdx === 4 && (
-                            <PartnerLogoMarquee
+                            <Suspense fallback={null}><PartnerLogoMarquee
                               variant="payments"
-                            />
+                            /></Suspense>
                           )}
                           {bIdx === 5 && <DualPromoAdSlot onAction={handleAdAction} />}
                         </React.Fragment>
@@ -2661,13 +2662,13 @@ export default function EquipmallV8Shell({
 
                       {orderedShelfBlocks.length <= 1 && (
                         <>
-                          <PartnerLogoMarquee
+                          <Suspense fallback={null}><PartnerLogoMarquee
                             variant="brands"
                             brandsList={brandsList}
                             activeBrand={activeBrand}
                             countryCode={localCountry}
                             onSelectBrand={handleSelectBrand}
-                          />
+                          /></Suspense>
                           <VideoCommercialAdSlot onAction={handleAdAction} />
                         </>
                       )}
@@ -2752,13 +2753,13 @@ export default function EquipmallV8Shell({
                       </div>
                     ))}
                   </div>
-                  <PartnerLogoMarquee
+                  <Suspense fallback={null}><PartnerLogoMarquee
                     variant="brands"
                     brandsList={brandsList}
                     activeBrand={activeBrand}
                     countryCode={localCountry}
                     onSelectBrand={handleSelectBrand}
-                  />
+                  /></Suspense>
                   <VideoCommercialAdSlot onAction={handleAdAction} />
 
 
@@ -2897,7 +2898,7 @@ export default function EquipmallV8Shell({
               🔗 Copier le lien
             </button>
             <SafeBoundary onReset={() => setTab('home')}>
-            <OfferComparatorCard
+            <Suspense fallback={null}><OfferComparatorCard
               product={selectedProduct}
               lang={activeLang}
               currency={currency}
@@ -2929,8 +2930,8 @@ export default function EquipmallV8Shell({
                 }
               }}
               onNotify={showToast}
-            />
-            <AlibabaMoqTradeBox product={selectedProduct} onToast={showToast} />
+            /></Suspense>
+            <Suspense fallback={null}><AlibabaMoqTradeBox product={selectedProduct} onToast={showToast} /></Suspense>
             </SafeBoundary>
           </section>
         )}
@@ -3121,8 +3122,8 @@ export default function EquipmallV8Shell({
           </section>
         )}
         <Suspense fallback={null}><EquipmallEarnHub catalogV8={catalogV8} onOpenProduct={openProductComparator} /></Suspense>
-        <EquipmallGrowthLayer activeTab={tab} cartCount={Array.isArray(cartItems) ? cartItems.length : 0} onSelectCategory={(cat) => setTab(cat)} />
-        <EquipmallProFooter onNavigateTab={(t) => setTab(t)} onOpenAdmin={openAdminAction} />
+        <Suspense fallback={null}><EquipmallGrowthLayer activeTab={tab} cartCount={Array.isArray(cartItems) ? cartItems.length : 0} onSelectCategory={(cat) => setTab(cat)} /></Suspense>
+        <Suspense fallback={null}><EquipmallProFooter onNavigateTab={(t) => setTab(t)} onOpenAdmin={openAdminAction} /></Suspense>
       </main>
 
       {tab === 'hub' && (

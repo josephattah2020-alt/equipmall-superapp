@@ -1,28 +1,28 @@
 import AdminEnterpriseToolsV13_1 from './admin/AdminEnterpriseToolsV13_1.jsx';
 import { signInWithEmailPassword, startOAuthLogin, getSupabaseEnv } from '../services/equipmallCloudSync';
-import React, { useState, useEffect, useMemo, useRef } from 'react';
+import React, { useState, useEffect, useMemo, useRef, lazy, Suspense } from 'react';
 import '../styles/adminEnterprise.css';
 import { ADS_INIT, ADMINS_INIT, MKTS_INIT } from '../data/adminSeed.js';
 import { SERVICES_PRO, JOBS_LIST, DIGITAL_SAAS, COMPANIES_DIR } from '../data/ecosystemData.js';
 import { MODULE_CATALOG, loadModuleFlags } from '../utils/moduleFlags.js';
-import AdminEditModal from './AdminEditModal.jsx';
-import ImageLightbox from './admin/ImageLightbox.jsx';
-import AdminCatalogPanel from './admin/AdminCatalogPanel.jsx';
-import AdminGovernancePanel from './admin/AdminGovernancePanel.jsx';
-import AdminSiteBrandPanel from './admin/AdminSiteBrandPanel.jsx';
-import AdminGrowthStudioPanel from './admin/AdminGrowthStudioPanel.jsx';
-import AdminCommerceOpsPanel from './admin/AdminCommerceOpsPanel.jsx';
-import AdminFinanceV6Panel from './admin/AdminFinanceV6Panel.jsx';
-import AdminConnectPanel from './admin/AdminConnectPanel.jsx';
-import AdminEulePanel from './admin/AdminEulePanel.jsx';
-import AdminV6LegacySuitePanel from './admin/AdminV6LegacySuitePanel.jsx';
+const AdminEditModal = lazy(() => import('./AdminEditModal.jsx'));
+const ImageLightbox = lazy(() => import('./admin/ImageLightbox.jsx'));
+const AdminCatalogPanel = lazy(() => import('./admin/AdminCatalogPanel.jsx'));
+const AdminGovernancePanel = lazy(() => import('./admin/AdminGovernancePanel.jsx'));
+const AdminSiteBrandPanel = lazy(() => import('./admin/AdminSiteBrandPanel.jsx'));
+const AdminGrowthStudioPanel = lazy(() => import('./admin/AdminGrowthStudioPanel.jsx'));
+const AdminCommerceOpsPanel = lazy(() => import('./admin/AdminCommerceOpsPanel.jsx'));
+const AdminFinanceV6Panel = lazy(() => import('./admin/AdminFinanceV6Panel.jsx'));
+const AdminConnectPanel = lazy(() => import('./admin/AdminConnectPanel.jsx'));
+const AdminEulePanel = lazy(() => import('./admin/AdminEulePanel.jsx'));
+const AdminV6LegacySuitePanel = lazy(() => import('./admin/AdminV6LegacySuitePanel.jsx'));
 import AdminEnterpriseControlTower, { ENTERPRISE_ROLES_V9 } from './admin/AdminEnterpriseControlTower.jsx';
 import AdminEcosystem50Modules, { NATIVE_MODULES_50, loadNative50State } from './admin/AdminEcosystem50Modules.jsx';
 import { loadSecurityPolicy, saveSecurityPolicy } from '../services/transversalEngine.ts';
-import AdminV11TotalControlTower from './admin/AdminV11TotalControlTower.jsx';
-import AdminV6BridgePanel from './admin/AdminV6BridgePanel.jsx';
-import AdminV12IndustrialPanel from './admin/AdminV12IndustrialPanel.jsx';
-import AdminMarketplacePresetsPanel from './admin/AdminMarketplacePresetsPanel.jsx';
+const AdminV11TotalControlTower = lazy(() => import('./admin/AdminV11TotalControlTower.jsx'));
+const AdminV6BridgePanel = lazy(() => import('./admin/AdminV6BridgePanel.jsx'));
+const AdminV12IndustrialPanel = lazy(() => import('./admin/AdminV12IndustrialPanel.jsx'));
+const AdminMarketplacePresetsPanel = lazy(() => import('./admin/AdminMarketplacePresetsPanel.jsx'));
 import AdminControlCenterV13Modules from './admin/AdminControlCenterV13Modules.jsx';
 import AdminPremiumStudiosV14 from './admin/AdminPremiumStudiosV14.jsx';
 import { AdminGlobalTopbarV14, AdminContextPanelV14 } from './admin/AdminTopbarAndContextV14.jsx';
@@ -662,7 +662,7 @@ export default function AdminSuite({ products = [], setProducts, onExit, onClose
       <div className="eqm-adm-body">
         {renderSidebarNav(false)}
 
-        <main className="eqm-adm-main" style={darkModeV14 ? { background: "#0b1120", color: "#f1f5f9" } : undefined}>
+        <main className="eqm-adm-main" style={darkModeV14 ? { background: "#0b1120", color: "#f1f5f9" } : undefined}><Suspense fallback={<div style={{padding:20}}>Chargement du panneau admin...</div>}>
           <AdminGlobalTopbarV14 activeSec={sec} onNavigate={setSec} darkMode={darkModeV14} onToggleDark={() => setDarkModeV14((v) => !v)} showContext={showContextV14} onToggleContext={() => setShowContextV14((v) => !v)} />
           {sec === 'overview' && (
             <div>
@@ -883,11 +883,11 @@ export default function AdminSuite({ products = [], setProducts, onExit, onClose
               onNavigate={(target) => (typeof setSec === 'function' ? setSec(target) : setSecState(target))}
             />
           )}
-</main>
+</Suspense></main>
         {showContextV14 && <div style={{ width: 290, flexShrink: 0, padding: '12px 12px 12px 0' }}><AdminContextPanelV14 activeSec={sec} onNavigate={setSec} darkMode={darkModeV14} /></div>}
       </div>
 
-      <AdminEditModal
+      {editor && <Suspense fallback={null}><AdminEditModal
         item={editor?.item}
         title={editor?.title}
         subtitle={editor?.subtitle}
@@ -898,14 +898,14 @@ export default function AdminSuite({ products = [], setProducts, onExit, onClose
         onZoomImage={openZoom}
         onClose={() => setEditor(null)}
         onSave={handleModalSave}
-      />
+      /></Suspense>}
 
-      <ImageLightbox
+      {lightbox && <Suspense fallback={null}><ImageLightbox
         src={lightbox?.src}
         title={lightbox?.title}
         subtitle={lightbox?.subtitle}
         onClose={() => setLightbox(null)}
-      />
+      /></Suspense>}
       {showPinModal && (
         <div style={{ position: 'fixed', inset: 0, background: 'rgba(2,6,23,0.75)', zIndex: 9999, display: 'grid', placeItems: 'center', padding: 16 }}>
           <form

@@ -6,22 +6,22 @@ import { setAutoI18nLang } from './utils/autoI18nEngine.js';
 import { matchesProduct } from './utils/discoveryCore.js';
 const AdminAuthGate = React.lazy(() => import('./components/AdminAuthGate.jsx'));
 const AdminSuite = React.lazy(() => import('./components/AdminSuite.jsx'));
-import BrandsBar from './components/BrandsBar.jsx';
-import BrandLogo from './components/BrandLogo.jsx';
-import React, { useEffect, useMemo, useState } from 'react';
+const BrandsBar = lazy(() => import('./components/BrandsBar.jsx'));
+const BrandLogo = lazy(() => import('./components/BrandLogo.jsx'));
+import React, { useEffect, useMemo, useState, lazy, Suspense } from 'react';
 import { Home, LayoutGrid, MessageSquare, ShoppingCart, User, Search } from 'lucide-react';
 import { LOCAL_MARKETS, LANGS, getAll249Countries } from './data/markets.js';
 import { SERVICES_PRO, JOBS_LIST, DIGITAL_SAAS, COMPANIES_DIR } from './data/ecosystemData.js';
 import ProductDetailModal, { prodImg } from './components/ProductDetailModal.jsx';
-import Footer from './components/Footer.jsx';
-import ShowcaseSections from './components/ShowcaseSections.jsx';
-import AdvancedServicesBar from './components/AdvancedServicesBar.jsx';
+const Footer = lazy(() => import('./components/Footer.jsx'));
+const ShowcaseSections = lazy(() => import('./components/ShowcaseSections.jsx'));
+const AdvancedServicesBar = lazy(() => import('./components/AdvancedServicesBar.jsx'));
 const AdminDashboard = React.lazy(() => import('./components/AdminDashboard.jsx'));
-import VerifyModal from './components/VerifyModal.jsx';
-import PublicationModal from './components/PublicationModal.jsx';
+const VerifyModal = lazy(() => import('./components/VerifyModal.jsx'));
+const PublicationModal = lazy(() => import('./components/PublicationModal.jsx'));
 import { loadI18n } from './utils/i18nEngine.js';
-import AlibabaChat from './components/AlibabaChat.jsx';
-import LoiModal from './components/LoiModal.jsx';
+const AlibabaChat = lazy(() => import('./components/AlibabaChat.jsx'));
+const LoiModal = lazy(() => import('./components/LoiModal.jsx'));
 import { tr } from './data/uiI18n.js';
 import { AdsRail, ChatPanel, WalletPanel, PlansPanel } from './components/EcosystemHub.jsx';
 import { fmtCur } from './utils/logistics.js';
@@ -94,7 +94,7 @@ if(tax.country&&p.country!==tax.country)return false;if(tax.stock==='local'&&!lo
     );
   }
 
-  return (<div dir={lang==="ar"||lang==="he"?"rtl":"ltr"}>
+  return (<Suspense fallback={<div style={{padding:24,textAlign:"center"}}>Chargement...</div>}><div dir={lang==="ar"||lang==="he"?"rtl":"ltr"}>
     <div className="top-geo"><div className="wrap">
       <span>{market.flag} <b>{market.name}</b> · 10 locaux & 249 import</span>
       <div style={{display:'flex',gap:6}}>
@@ -203,5 +203,5 @@ if(tax.country&&p.country!==tax.country)return false;if(tax.stock==='local'&&!lo
           onAddToCart={typeof addToCart === 'function' ? addToCart : undefined}
         /></React.Suspense>
       )}
-</div>);
+</div></Suspense>);
 }
