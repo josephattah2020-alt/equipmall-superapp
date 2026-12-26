@@ -1977,3 +1977,10 @@ html {
     box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06) !important;
   }
 }
+
+
+/* === V15.12 INSTANT TOUCH REACTIVITY === */
+button, a, select, input, [role="button"] {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}

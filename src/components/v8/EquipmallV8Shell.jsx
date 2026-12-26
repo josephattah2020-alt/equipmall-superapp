@@ -513,7 +513,7 @@ export default function EquipmallV8Shell({
   useEffect(() => {
     const euleCode = activeLang === 'zh' ? 'zh-CN' : activeLang;
     setEuleLanguage(euleCode, localCountry);
-    applyUniversalDomTranslation(euleCode);
+    if (euleCode !== 'fr') applyUniversalDomTranslation(euleCode);
     syncCountryUrlAndSeo(getWorldCountry(localCountry));
   }, [activeLang, localCountry]);
 
@@ -563,12 +563,13 @@ export default function EquipmallV8Shell({
   }, []);
 
   useEffect(() => {
+    if (activeLang === 'fr') return;
     const t = window.setTimeout(() => {
       const euleCode = activeLang === 'zh' ? 'zh-CN' : activeLang;
       applyUniversalDomTranslation(euleCode);
-    }, 120);
+    }, 220);
     return () => window.clearTimeout(t);
-  }, [tab, activeMarket, query, activeLang, v11SyncTick]);
+  }, [tab, activeMarket, activeLang, v11SyncTick]);
 
   useEffect(() => {
     const bump = () => setV11SyncTick((n) => n + 1);
@@ -2950,7 +2951,7 @@ export default function EquipmallV8Shell({
         {tab === 'directory' && (
           <SafeBoundary>
             <Suspense fallback={<LazyFallback />}>
-              <DirectoryProPanel defaultCountry={localCountry} onRequireUpgrade={(fk) => setGateFeatureKey(fk)} onOpenPlans={() => { setTab('account'); setAccountSubView('plans'); }} onNotify={showToast} />
+              <Suspense fallback={null}><DirectoryProPanel defaultCountry={localCountry} onRequireUpgrade={(fk) => setGateFeatureKey(fk)} onOpenPlans={() => { setTab('account'); setAccountSubView('plans'); }} onNotify={showToast} /></Suspense>
             </Suspense>
           </SafeBoundary>
         )}
@@ -2959,13 +2960,13 @@ export default function EquipmallV8Shell({
         {tab === 'elivret' && (
           <SafeBoundary>
             <Suspense fallback={<LazyFallback />}>
-              <ELivretAndTontinePanel
+              <Suspense fallback={null}><ELivretAndTontinePanel
                 catalogProducts={catalogV8}
                 initialLocalProduct={elivretTarget}
                 defaultCountry={localCountry}
                 onOpenProduct={(p) => openProductComparator(p)}
                 onNotify={showToast}
-              />
+              /></Suspense>
             </Suspense>
           </SafeBoundary>
         )}
@@ -2992,7 +2993,7 @@ export default function EquipmallV8Shell({
         {tab === 'industrial' && (
           <SafeBoundary>
             <Suspense fallback={<LazyFallback />}>
-              <IndustrialB2BHub onBack={() => setTab('home')} />
+              <Suspense fallback={null}><IndustrialB2BHub onBack={() => setTab('home')} /></Suspense>
             </Suspense>
           </SafeBoundary>
         )}
@@ -3059,14 +3060,14 @@ export default function EquipmallV8Shell({
             {accountSubView === 'seller' && (
               <SafeBoundary>
                 <Suspense fallback={<LazyFallback />}>
-                  <SellerSpacePanel
+                  <Suspense fallback={null}><SellerSpacePanel
                   onOpenPlans={() => setAccountSubView('plans')}
                   onRequireUpgrade={(fk) => setGateFeatureKey(fk)}
                   onOpenProduct={(pid) => {
                     setSelectedProductId(pid);
                     setTab('home');
                   }}
-                />
+                /></Suspense>
                 </Suspense>
               </SafeBoundary>
             )}
@@ -3074,7 +3075,7 @@ export default function EquipmallV8Shell({
             {accountSubView === 'pod' && (
               <SafeBoundary>
                 <Suspense fallback={<LazyFallback />}>
-                  <DeliveryPodPanel />
+                  <Suspense fallback={null}><DeliveryPodPanel /></Suspense>
                 </Suspense>
               </SafeBoundary>
             )}
