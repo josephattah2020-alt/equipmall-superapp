@@ -35,6 +35,7 @@ import {
 const OfferComparatorCard = lazy(() => import('./OfferComparatorCard.jsx'));
 const AlibabaMoqTradeBox = lazy(() => import('./AlibabaMoqTradeBox.jsx'));
 const EquipmentTwinAndBankablePanel = lazy(() => import('../../modules/v16/EquipmentTwinAndBankablePanel.jsx'));
+const TradeTechInnovationHub = lazy(() => import('../../modules/v16/TradeTechInnovationHub.jsx'));
 import { applyOgMultiFormatsToHead, loadOgMultiFormats } from '../../services/socialCatalogFeedEngine';
 
 /* Code-splitting React.lazy pour réactivité maximale sur mobile Android */
@@ -1886,7 +1887,11 @@ export default function EquipmallV8Shell({
                   <div style={{ fontSize: 13, fontWeight: 800, color: '#5B21B6' }}>🏭 Suite Industrielle</div>
                   <div style={{ fontSize: 11, color: '#475569' }}>CIF Lomé, OHADA PDF, SAV & Leasing</div>
                 </button>
-              </div>
+                              <button type="button" className="eqm8-pro-card accent" onClick={() => setTab('v16_hub')} style={{ borderColor: '#f97316', background: 'linear-gradient(135deg,#eff6ff 0%,#fff7ed 100%)' }}>
+                  <div style={{ fontSize: 13, fontWeight: 900, color: '#1e3a8a' }}>🚀 Need-to-Solution &amp; LCL</div>
+                  <div style={{ fontSize: 11, color: '#9a3412', fontWeight: 700 }}>Pack IA, Conteneur partagé &amp; Trust</div>
+                </button>
+</div>
             </section>
 
             {/* FILTRE 4 MODES D'OFFRE (Ch. 07.1 & 28.2) */}
@@ -2973,6 +2978,26 @@ export default function EquipmallV8Shell({
             </Suspense>
           </SafeBoundary>
         )}
+        {/* VUE V16.3 : NEED-TO-SOLUTION, CO-IMPORTATION LCL & TRUST & TRACE */}
+        {tab === 'v16_hub' && (
+          <SafeBoundary onReset={() => setTab('home')}>
+            <Suspense fallback={<div style={{ padding: 24, textAlign: 'center' }}>Chargement TradeTech V16...</div>}>
+              <TradeTechInnovationHub
+                rawProducts={typeof normalizedCatalog !== 'undefined' ? normalizedCatalog : (typeof rawProducts !== 'undefined' ? rawProducts : [])}
+                buyerCountry={localCountry}
+                onBack={() => setTab('home')}
+                onSelectProduct={(prod) => {
+                  setSelectedProduct(prod);
+                  setTab('comparator');
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }}
+                onToast={showToast}
+              />
+            </Suspense>
+          </SafeBoundary>
+        )}
+
+
 
         {/* VUE DEVIS & LOI */}
         {tab === 'rfq' && (
