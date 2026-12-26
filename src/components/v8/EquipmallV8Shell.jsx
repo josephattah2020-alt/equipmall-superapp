@@ -34,6 +34,7 @@ import {
 } from '../../services/v3NormativeEngine.ts';
 const OfferComparatorCard = lazy(() => import('./OfferComparatorCard.jsx'));
 const AlibabaMoqTradeBox = lazy(() => import('./AlibabaMoqTradeBox.jsx'));
+const EquipmentTwinAndBankablePanel = lazy(() => import('../../modules/v16/EquipmentTwinAndBankablePanel.jsx'));
 import { applyOgMultiFormatsToHead, loadOgMultiFormats } from '../../services/socialCatalogFeedEngine';
 
 /* Code-splitting React.lazy pour réactivité maximale sur mobile Android */
@@ -2932,6 +2933,7 @@ export default function EquipmallV8Shell({
               onNotify={showToast}
             /></Suspense>
             <Suspense fallback={null}><AlibabaMoqTradeBox product={selectedProduct} onToast={showToast} /></Suspense>
+            <Suspense fallback={null}><EquipmentTwinAndBankablePanel product={selectedProduct} buyerCountry={localCountry} onToast={showToast} /></Suspense>
             </SafeBoundary>
           </section>
         )}
