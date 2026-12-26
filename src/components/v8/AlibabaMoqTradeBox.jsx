@@ -215,7 +215,7 @@ export default function AlibabaMoqTradeBox({ product, onToast }) {
               📎 Joindre photo / pièce justificative :
               <input type="file" accept="image/*" onChange={handlePhotoChange} style={{ marginLeft: 6, fontSize: 11.5 }} />
             </label>
-            {loi.photoDataUrl && <img src={loi.photoDataUrl} alt="Pièce LOI" style={{ width: 44, height: 44, objectFit: 'cover', borderRadius: 8, border: '1px solid #cbd5e1' }} />}
+            {loi.photoDataUrl && <img loading="lazy" decoding="async" src={loi.photoDataUrl} alt="Pièce LOI" style={{ width: 44, height: 44, objectFit: 'cover', borderRadius: 8, border: '1px solid #cbd5e1' }} />}
           </div>
           <button type="submit" disabled={sending} style={{ padding: '10px 16px', borderRadius: 10, border: 'none', background: '#5B21B6', color: '#fff', fontWeight: 900, fontSize: 13, cursor: 'pointer' }}>
             {sending ? '⏳ Envoi en cours...' : '✅ Transmettre la LOI à EQUIPMALL'}

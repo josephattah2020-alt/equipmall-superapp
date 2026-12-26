@@ -106,7 +106,7 @@ export default function SuperAppCloudCheckoutWidget({ productTitle, quantity = 1
               📎 Capture reçu paiement (optionnel) :
               <input type="file" accept="image/*" onChange={handleProof} style={{ marginLeft: 6, fontSize: 11.5 }} />
             </label>
-            {form.proofImageUrl && <img src={form.proofImageUrl} alt="Reçu" style={{ width: 42, height: 42, objectFit: 'cover', borderRadius: 6 }} />}
+            {form.proofImageUrl && <img loading="lazy" decoding="async" src={form.proofImageUrl} alt="Reçu" style={{ width: 42, height: 42, objectFit: 'cover', borderRadius: 6 }} />}
           </div>
           <button type="submit" disabled={submitting} style={{ padding: '10px 14px', borderRadius: 10, border: 'none', background: '#5B21B6', color: '#fff', fontWeight: 900, fontSize: 13, cursor: 'pointer' }}>
             {submitting ? '⏳ Enregistrement Cloud...' : '🔒 Valider & Obtenir mon Code Séquestre MTCN'}

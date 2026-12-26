@@ -83,7 +83,7 @@ function printElivretPassbook(goal) {
     </div>
   </div>
   <div class="box">
-    ${goal.productImage ? `<img src="${goal.productImage}" alt="${goal.productName}" />` : ''}
+    ${goal.productImage ? `<img loading="lazy" decoding="async" src="${goal.productImage}" alt="${goal.productName}" />` : ''}
     <div>
       <div style="font-size:15px;font-weight:900;">${goal.productName}</div>
       <div style="font-size:12px;color:#475569;margin-top:3px;">Vendeur : ${goal.sellerName} · Pays : ${goal.countryCode}</div>
@@ -430,7 +430,7 @@ export default function ELivretAndTontinePanel({
                   gap: 6,
                 }}
               >
-                <img src={p.image} alt={p.name} style={{ width: '100%', height: 92, objectFit: 'contain', borderRadius: 8, background: '#f8fafc' }} />
+                <img loading="lazy" decoding="async" src={p.image} alt={p.name} style={{ width: '100%', height: 92, objectFit: 'contain', borderRadius: 8, background: '#f8fafc' }} />
                 <div style={{ fontSize: 11.5, fontWeight: 800, color: '#0f172a', lineHeight: 1.25, height: 30, overflow: 'hidden' }}>{p.name}</div>
                 <div style={{ fontSize: 12.5, fontWeight: 900, color: '#5b21b6' }}>{price.toLocaleString('fr-FR')} FCFA</div>
                 <div style={{ fontSize: 10, color: '#059669', fontWeight: 800 }}>
@@ -448,7 +448,7 @@ export default function ELivretAndTontinePanel({
           return (
             <div style={{ background: '#f8fafc', border: '1px solid #cbd5e1', borderRadius: 14, padding: 12, display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: 12 }}>
               <div style={{ display: 'flex', gap: 10, alignItems: 'center', flex: '1 1 260px' }}>
-                <img src={selectedProd.image} alt={selectedProd.name} style={{ width: 64, height: 64, objectFit: 'contain', borderRadius: 10, background: '#fff', border: '1px solid #e2e8f0' }} />
+                <img loading="lazy" decoding="async" src={selectedProd.image} alt={selectedProd.name} style={{ width: 64, height: 64, objectFit: 'contain', borderRadius: 10, background: '#fff', border: '1px solid #e2e8f0' }} />
                 <div>
                   <div style={{ fontSize: 13.5, fontWeight: 900, color: '#0f172a' }}>{selectedProd.name}</div>
                   <div style={{ fontSize: 13, fontWeight: 900, color: '#5b21b6' }}>Prix bloqué : {price.toLocaleString('fr-FR')} FCFA</div>
@@ -511,7 +511,7 @@ export default function ELivretAndTontinePanel({
                 <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: 10 }}>
                   <div style={{ display: 'flex', gap: 12, alignItems: 'center' }}>
                     {g.productImage && (
-                      <img src={g.productImage} alt={g.productName} style={{ width: 64, height: 64, objectFit: 'contain', borderRadius: 10, background: '#f8fafc', border: '1px solid #e2e8f0' }} />
+                      <img loading="lazy" decoding="async" src={g.productImage} alt={g.productName} style={{ width: 64, height: 64, objectFit: 'contain', borderRadius: 10, background: '#f8fafc', border: '1px solid #e2e8f0' }} />
                     )}
                     <div>
                       <div style={{ fontSize: 14.5, fontWeight: 900, color: '#0f172a' }}>{g.productName}</div>

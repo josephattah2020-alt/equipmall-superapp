@@ -1954,3 +1954,26 @@ html {
     height: 155px;
   }
 }
+
+
+/* === V15.11 MOBILE SPEED & GPU CONTAINMENT === */
+.eqm9-shelf-block {
+  content-visibility: auto;
+  contain-intrinsic-size: 420px;
+}
+.eqm9-shelf-rail {
+  -webkit-overflow-scrolling: touch;
+  scroll-behavior: auto;
+}
+.eqm9-shelf-item {
+  contain: layout style paint;
+}
+@media (max-width: 768px) {
+  * {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+  .eqm9-shelf-block {
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06) !important;
+  }
+}

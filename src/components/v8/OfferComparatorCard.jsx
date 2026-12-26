@@ -273,7 +273,7 @@ export default function OfferComparatorCard({
                   overflow: 'hidden',
                 }}
               >
-                <img src={src} alt="" style={{ width: '100%', height: '100%', objectFit: 'contain' }} />
+                <img loading="lazy" decoding="async" src={src} alt="" style={{ width: '100%', height: '100%', objectFit: 'contain' }} />
               </button>
             ))}
           </div>
@@ -614,7 +614,7 @@ export default function OfferComparatorCard({
           onClick={() => setZoomPhoto(null)}
           style={{ position: 'fixed', inset: 0, zIndex: 900, background: 'rgba(0,0,0,.88)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 16 }}
         >
-          <img src={zoomPhoto} alt={product.name} style={{ maxWidth: '96%', maxHeight: '90vh', objectFit: 'contain', borderRadius: 12 }} />
+          <img loading="lazy" decoding="async" src={zoomPhoto} alt={product.name} style={{ maxWidth: '96%', maxHeight: '90vh', objectFit: 'contain', borderRadius: 12 }} />
         </div>
       )}
     </div>

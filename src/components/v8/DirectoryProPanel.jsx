@@ -814,7 +814,7 @@ export default function DirectoryProPanel({ onRequireUpgrade, onOpenPlans }) {
             >
               {cap.showPhoto ? (
                 <div style={{ position: 'relative', height: 132, background: '#0f172a' }}>
-                  <img src={o.photo} alt={o.name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                  <img loading="lazy" decoding="async" src={o.photo} alt={o.name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                   <span
                     style={{
                       position: 'absolute',

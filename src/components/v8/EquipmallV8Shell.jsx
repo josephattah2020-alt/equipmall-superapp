@@ -2610,7 +2610,7 @@ export default function EquipmallV8Shell({
                             title={block.title}
                             badge={block.badge}
                             totalCount={block.items.length}
-                            products={block.items.slice(0, 24)}
+                            products={block.items}
                             index={bIdx}
                             totalBlocks={orderedShelfBlocks.length}
                             onMoveUp={(i) => reorderShelves(i, i - 1)}
@@ -3176,7 +3176,7 @@ export default function EquipmallV8Shell({
                 cartItems.map((it) => (
                   <div key={it.key} style={{ border: '1px solid #e2e8f0', borderRadius: 12, padding: 10, display: 'flex', gap: 10, alignItems: 'center' }}>
                     {it.image && (
-                      <img src={it.image} alt={it.name} style={{ width: 48, height: 48, objectFit: 'contain', borderRadius: 8, background: '#f8fafc' }} />
+                      <img loading="lazy" decoding="async" src={it.image} alt={it.name} style={{ width: 48, height: 48, objectFit: 'contain', borderRadius: 8, background: '#f8fafc' }} />
                     )}
                     <div style={{ flex: 1, minWidth: 0 }}>
                       <div style={{ fontSize: 12.5, fontWeight: 800, color: '#0f172a' }}>{it.name}</div>

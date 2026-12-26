@@ -93,7 +93,7 @@ export default function AiSmartSourcingModal({ catalogProducts = [], onClose, on
 
         {photoPreview && (
           <div style={{ display: 'flex', gap: 10, alignItems: 'center', background: '#f8fafc', padding: 8, borderRadius: 10, border: '1px solid #e2e8f0' }}>
-            <img src={photoPreview} alt="Pièce" style={{ width: 64, height: 64, objectFit: 'cover', borderRadius: 8 }} />
+            <img loading="lazy" decoding="async" src={photoPreview} alt="Pièce" style={{ width: 64, height: 64, objectFit: 'cover', borderRadius: 8 }} />
             <div style={{ fontSize: 12, color: '#334155' }}>
               <strong>Photo chargée :</strong> {photoName}<br />
               Précisez le modèle ou la panne ci-dessous pour affiner la recherche ou envoyer une RFQ directe.
@@ -123,7 +123,7 @@ export default function AiSmartSourcingModal({ catalogProducts = [], onClose, on
                 }}
                 style={{ display: 'flex', gap: 10, alignItems: 'center', padding: 8, borderRadius: 10, border: '1px solid #e2e8f0', cursor: 'pointer', background: '#fff' }}
               >
-                <img src={p.image} alt={p.name} style={{ width: 46, height: 46, objectFit: 'cover', borderRadius: 8 }} />
+                <img loading="lazy" decoding="async" src={p.image} alt={p.name} style={{ width: 46, height: 46, objectFit: 'cover', borderRadius: 8 }} />
                 <div style={{ flex: 1 }}>
                   <div style={{ fontSize: 12.5, fontWeight: 800, color: '#0f172a' }}>{p.name}</div>
                   <div style={{ fontSize: 11, color: '#64748b' }}>{p.division}</div>

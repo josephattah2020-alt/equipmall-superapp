@@ -304,7 +304,7 @@ export function DualPromoAdSlot({ onAction }) {
         >
           {ad.imageUrl && (
             <div className="eqm9-ad-dual-visual">
-              <img src={ad.imageUrl} alt={ad.title} loading="lazy" />
+              <img decoding="async" src={ad.imageUrl} alt={ad.title} loading="lazy" />
               <div className="eqm9-ad-dual-visual-scrim" />
               <span className="eqm9-ad-dual-badge-float">{ad.badge}</span>
             </div>

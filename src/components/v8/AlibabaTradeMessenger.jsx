@@ -479,7 +479,7 @@ export default function AlibabaTradeMessenger({
           <div style={{ background: '#fff', borderBottom: '1px solid #e2e8f0', padding: '8px 12px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
             {product ? (
               <div style={{ display: 'flex', alignItems: 'center', gap: 8, minWidth: 0, flex: 1 }}>
-                {product.image && <img src={product.image} alt="" style={{ width: 38, height: 38, objectFit: 'contain', borderRadius: 8, border: '1px solid #e2e8f0', background: '#f8fafc' }} />}
+                {product.image && <img loading="lazy" decoding="async" src={product.image} alt="" style={{ width: 38, height: 38, objectFit: 'contain', borderRadius: 8, border: '1px solid #e2e8f0', background: '#f8fafc' }} />}
                 <div style={{ minWidth: 0 }}>
                   <div style={{ fontSize: 12, fontWeight: 800, color: '#0f172a', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                     {product.name}
@@ -558,7 +558,7 @@ export default function AlibabaTradeMessenger({
                     {m.sender} · {new Date(m.created_at || Date.now()).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })}
                   </div>
                   {m.mediaType === 'image' && m.mediaUrl && (
-                    <img src={m.mediaUrl} alt="Pièce jointe" style={{ maxWidth: '100%', maxHeight: 200, borderRadius: 10, marginBottom: 6, display: 'block' }} />
+                    <img loading="lazy" decoding="async" src={m.mediaUrl} alt="Pièce jointe" style={{ maxWidth: '100%', maxHeight: 200, borderRadius: 10, marginBottom: 6, display: 'block' }} />
                   )}
                   {m.mediaType === 'video' && m.mediaUrl && (
                     <a href={m.mediaUrl} target="_blank" rel="noreferrer" style={{ display: 'inline-block', marginBottom: 6, color: mine ? '#fde68a' : '#5b21b6', fontWeight: 800, textDecoration: 'underline' }}>

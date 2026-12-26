@@ -312,7 +312,7 @@ export default function DeliveryPodPanel() {
         <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
           <label style={{ fontSize: 11, fontWeight: 800, color: '#334155' }}>📷 Photo preuve de livraison (colis remis)</label>
           <input type="file" accept="image/*" capture="environment" onChange={handlePhoto} style={inpStyle} />
-          {photoData && <img src={photoData} alt="Preuve POD" style={{ maxHeight: 130, borderRadius: 10, objectFit: 'cover', marginTop: 4 }} />}
+          {photoData && <img loading="lazy" decoding="async" src={photoData} alt="Preuve POD" style={{ maxHeight: 130, borderRadius: 10, objectFit: 'cover', marginTop: 4 }} />}
         </div>
 
         <div>
