@@ -1,5 +1,5 @@
 import AdminImageAiStudio from './AdminImageAiStudio.jsx';
-import AdminMarketplacePresetsPanel from './AdminMarketplacePresetsPanel.jsx';
+const AdminMarketplacePresetsPanel = React.lazy(() => import('./AdminMarketplacePresetsPanel.jsx'));
 import { HD_AD_PRESET_IMAGES, loadAdCampaigns, resetAdCampaignsToDefaults, saveAdCampaigns } from '../v8/CommercialAdSlots.jsx';
 import React, { useEffect, useMemo, useState } from 'react';
 import {
@@ -258,7 +258,7 @@ export default function AdminEnterpriseControlTower({ sec, products = [], setPro
           )}
         </div>
       
-        <div style={{ marginTop: 18 }}><AdminMarketplacePresetsPanel addLog={addLog} /></div>
+        <div style={{ marginTop: 18 }}><React.Suspense fallback={null}><AdminMarketplacePresetsPanel addLog={addLog} /></React.Suspense></div>
       </div>
     );
   }
